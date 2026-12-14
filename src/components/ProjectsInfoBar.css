@@ -16,7 +16,7 @@
     gap: 10px;
     border-radius: 5px;
     padding: 5px 7px;
-    background-color: var(--lightRed);
+    background-color: var(--chipOnPage);
 }
 
 .projectInfoBarTools {
@@ -29,7 +29,7 @@
 .projectInfoBarToolsTitle {
     display: flex;
     padding: 10px;
-    background-color: var(--lightRed);
+    background-color: var(--chipOnPage);
     gap: 10px;
     border-radius: 5px;
 }
@@ -43,11 +43,11 @@
     text-wrap: nowrap;
     white-space: nowrap;
     font-size: 1rem;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .projectInfoBarElementIcon {
-color: var(--red);
+color: var(--chipIcon);
 }
 
 .projectInfoBarElement h3{
@@ -58,7 +58,7 @@ color: var(--red);
     font-weight: 400;
     text-wrap: nowrap;
     font-size: 1rem;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .projectInfoBarList {
@@ -69,8 +69,6 @@ color: var(--red);
     justify-content: flex-start;
     max-width: 100%;
     gap: 10px;
-    border-radius: 5px;
-    background-color: white;
     padding: 5px;
     border-radius: 5px;
 }
@@ -94,7 +92,7 @@ color: var(--red);
     gap: 10px;
     color: white;
     padding: 5px 10px;
-    background-image: linear-gradient(to bottom, #ff5656, #ff0000);
+    background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
     border-radius: 5px;
     font-weight: 300;
 }
@@ -104,9 +102,9 @@ color: var(--red);
     align-items: center;
     justify-content: flex-start;
     gap: 10px;
-    color: white;
+    color: var(--codingText);
     padding: 5px 10px;
-    background-image: linear-gradient(to bottom, #3c3c3c, #252525);
+    background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
     border-radius: 5px;
     font-weight: 300;
 }
@@ -115,7 +113,7 @@ color: var(--red);
     display: flex;
     min-width: 100%;
     align-items: center;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .ProjectBasicInfos {

@@ -74,7 +74,7 @@ function AboutMeEducation() {
   };
 
   return (
-    <motion.div layout key={0 + "-container"} className="container">
+    <motion.div key={0 + "-container"} className="container">
       <div className="AboutMeEducationtitleContainer">
         <h1 className="title">
           <SchoolIcon fontSize="2rem" style={{ color: "var(--red)" }} />
@@ -95,22 +95,10 @@ function AboutMeEducation() {
                   <motion.li
                     layout
                     variants={variantsResponsive}
-                    whileHover={
-                      isSmallScreen
-                        ? null
-                        : item.id > 6
-                        ? null
-                        : {
-                            x: 5,
-                            transition: { duration: 0.3 },
-                          }
-                    }
-                    whileTap={isSmallScreen ? { y: 2 } : { x: -2 }}
-                    initial={{ x: 0 }}
                     animate={"show"}
                     exit={"exit"}
                     key={index + "-item"}
-                    className={"item item" + index}
+                    className={"item item" + index + (item.id > 6 ? "" : " listRow")}
                     onClick={
                       isVisible === undefined
                         ? () => {
@@ -141,12 +129,12 @@ function AboutMeEducation() {
                           : "itemTitle itemTitle" + index
                       }
                     >
-                      <p className="itemTitleIcon">{item.icon}</p>
-                      <p className="itemTitleText">{item.title}</p>
+                      <p className="itemTitleIcon listRowSlide">{item.icon}</p>
+                      <p className="itemTitleText listRowSlide">{item.title}</p>
                       {index > 4 && index < 7 ? (
-                        <p className="EducationHighScore">🔥</p>
+                        <p className="EducationHighScore listRowSlide">🔥</p>
                       ) : null}
-                      <div className="openCloseIconContainer">
+                      <div className="openCloseIconContainer listRowSlide">
                         {item.id > 6 ? (
                           <p className="lockedIcon">🔒</p>
                         ) : (
@@ -180,12 +168,6 @@ function AboutMeEducation() {
                           educationDatas[isVisible].id === index
                             ? "block"
                             : "none",
-                        borderRadius:
-                          educationDatas[isVisible].id === 0
-                            ? "15px 15px 0px 0px"
-                            : educationDatas[isVisible].id === 7
-                            ? "0px 0px 15px 15px"
-                            : null,
                       }}
                     >
                       <AnimatePresence>

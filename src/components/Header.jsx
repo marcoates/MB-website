@@ -3,12 +3,10 @@ import "./Header.css";
 import { Link } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useMediaQuery } from "@mui/material";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Modal from "./Modal";
+import ThemeToggle from "./ThemeToggle";
 import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown';
-
-// STILL TO DO
-// - Make list items in responsive menu animate consequentially
 
 function Header() {
 
@@ -46,8 +44,20 @@ function Header() {
       transition: {
         ease: "easeOut",
         duration: 0.3,
-        delayChildren: 0.8
+        delayChildren: 0.1,
+        staggerChildren: 0.08
       },
+    },
+  };
+
+  // The items of the responsive menu come in one after the other.
+  // 0.9 is the opacity they have in Header.css.
+  const itemAnimation = {
+    hidden: { opacity: 0, y: -8 },
+    show: {
+      opacity: 0.9,
+      y: 0,
+      transition: { ease: "easeOut", duration: 0.25 },
     },
   };
 
@@ -127,26 +137,29 @@ function Header() {
 
         {isSmallScreen && <Modal/>} 
 
-        <button className="hamburgerButton" onClick={() => clickUpdate()}>
-          <MenuIcon />
-        </button>
+        <div className="headerActions">
+          <ThemeToggle />
+          <button className="hamburgerButton" onClick={() => clickUpdate()}>
+            <MenuIcon />
+          </button>
+        </div>
         </div>
       </header>
 
-      <div className="menuResponsive">
-        <AnimatePresence>
+      {/* Closed, the menu must not catch taps: it used to leave an invisible band under the header */}
+      <div className={"menuResponsive" + (show && click ? " menuResponsiveOpen" : "")}>
           <motion.ul
-            layout
             variants={containerAnimation}
+            initial="hidden"
             animate={show && click ? "show" : "hidden"}
             style={{
-              backgroundColor: "#3C3C3C"
+              backgroundColor: "var(--contrast)"
             }}
           >
             {menuItems.map((items, index) => (
               <motion.li
-                layout
                 key={items.id}
+                variants={itemAnimation}
                 className="menuItemResponsive"
               >
                 <Link
@@ -159,7 +172,6 @@ function Header() {
               </motion.li>
             ))}
           </motion.ul>
-        </AnimatePresence>
       </div>
     </>
   );

@@ -3,9 +3,14 @@ import KeyboardDoubleArrowDownIcon from "@mui/icons-material/KeyboardDoubleArrow
 import "./AboutMeIntro.css";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "@mui/material";
+import { useThemedImage } from "../theme";
+
+const lightMascot = require("../assets/About-Me.gif");
+const darkMascot = require("../assets/About-Me.dark.png");
 
 function AboutMeIntro() {
   const isSmallScreen = useMediaQuery("(max-width:600px)");
+  const mascot = useThemedImage(lightMascot, darkMascot);
 
   return (
     <div className="aboutMeIntro-Wrapper">
@@ -16,9 +21,13 @@ function AboutMeIntro() {
       <div className="aboutMeIntro-Container">
         <div className="aboutMeIntro-Box1">
           <img
-            className="aboutMeIntroAnimation"
+            className={
+              mascot === darkMascot
+                ? "aboutMeIntroAnimation aboutMeIntroAnimationDark"
+                : "aboutMeIntroAnimation"
+            }
             alt="animation"
-            src={require("../assets/About-Me.gif")}
+            src={mascot}
           />
         </div>
         <div className="aboutMeIntro-Box2">
@@ -108,8 +117,6 @@ function AboutMeIntro() {
           />
         </motion.div>
       </div>
-        <img alt="logo-bg" src={require("../assets/Stondato.png")} className="logoBG1" />
-        <img alt="logo-bg" src={require("../assets/Stondato.png")} className="logoBG2" />
       </div>
   );
 }

@@ -13,7 +13,7 @@
 .header {
         width: 100%;
         height: 75px;
-        color: var(--gray);
+        color: var(--text);
         padding: 20px 10%;
         text-align: center;
         font-weight: 400;
@@ -22,8 +22,8 @@
         align-items: center;
         position: fixed;
         inset: 0px;
-        background-image: linear-gradient(to bottom, var(--lightRed), var(--midLightRed));
-        box-shadow: 0px 5px 10px var(--lightGray);
+        background-image: linear-gradient(to bottom, var(--headerTop), var(--headerBottom));
+        box-shadow: var(--headerLine);
         z-index: 5000;
         transform: translateY(0);
         transition: transform 0.35s ease, box-shadow 0.25s ease;
@@ -31,7 +31,7 @@
 
 .header--hide {
         transform: translateY(-120%);
-        box-shadow: 0px 2px 6px rgba(0,0,0,0.12);
+        box-shadow: none;
 }
 
 .hidden {
@@ -43,6 +43,11 @@ header img {
    float: left;
    width: 3em;
    border-radius: 5px;
+}
+
+/* Dark theme: the header is red, so the red logo is drawn in white. */
+[data-theme="dark"] header img {
+    filter: brightness(0) invert(1);
 }
 
 header ul {
@@ -57,12 +62,12 @@ header ul {
     display: inline;
     text-decoration: none;
     font-size: 0.85em;
-    color: var(--gray);
+    color: var(--text);
     transition: 0.3s;
 }
 
 .menuItemPortfolio {
-    background-color: var(--lighterGray);
+    background-color: var(--headerChip);
     padding: 10px 15px;
     border-radius: 5px;
     display: flex;
@@ -71,47 +76,75 @@ header ul {
     gap: 5px;
     transition: 0.3s;
     cursor: pointer;
-    color: var(--gray);
+    color: var(--text);
         font-size: 0.85em;
 }
 
 .menuItemPortfolioIcon {
-    color: var(--red);
+    color: var(--onTintAccent);
 }
 
 .menuItemPortfolio:hover {
-    background-color: var(--gray);
-    color: white;
+    background-color: var(--contrast);
+    color: var(--contrastText);
+}
+
+/* Under the pointer the chip changes colour: the arrows keep the brand red so they stay visible. */
+.menuItemPortfolio:hover .menuItemPortfolioIcon {
+    color: var(--red);
 }
 
 .menuItem:visited{
-    color: var(--gray);
+    color: var(--text);
 }
 
 .menuItem:hover{
-    color: var(--red);
+    color: var(--onTintHover);
 }
 
-.menuItem:focus, :active{
-    color: var(--red);
+/* The header is a tinted band: its links need their own hover colour on the dark theme. */
+.menuItem a:hover,
+.menuItem a:focus,
+.menuItem a:active {
+    color: var(--onTintHover);
+}
+
+/* Dark theme: red and white are already taken on the red header, so the link under the pointer
+   stays white and gets a soft plate behind it (drawn with a shadow: nothing moves). */
+[data-theme="dark"] .menuItem a:hover,
+[data-theme="dark"] .menuItem a:focus-visible {
+    background-color: #ffffff38;
+    box-shadow: 0 0 0 8px #ffffff38;
+    border-radius: 2px;
+}
+
+.menuItem:focus, .menuItem:active{
+    color: var(--accent);
 }
 
 .contactButton {
     float: right;
     font-family: 'Dosis', sans-serif;
-    color: var(--red);
+    color: var(--ctaText);
     padding: 10px;
-    border: 1px solid var(--red);
+    border: 1px solid var(--ctaBorder);
     border-radius: 5px;
-    background-color: transparent;
+    background-color: var(--ctaBg);
     transition: 0.3s;
     cursor: pointer;
 }
 
+/* After a click the button keeps the focus: it must not take the red of the global :focus rule
+   (red on the red header of the dark theme would hide it). */
+.contactButton:focus {
+    color: var(--ctaText);
+}
+
 .contactButton:hover {
     transform: scale(1.1);
-    background-color: var(--red);
-    color: var(--white);
+    border-color: var(--ctaHoverBg);
+    background-color: var(--ctaHoverBg);
+    color: var(--ctaHoverText);
 }
 
 .hamburgerButton {
@@ -145,13 +178,17 @@ header {
 
     display: block;
     font-family: 'Dosis', sans-serif;
-    color: var(--white);
+    color: var(--ctaFillText);
     padding: 10px;
     border-radius: 5px;
     border: 0;
-    background-image: linear-gradient(to bottom, #ff5656, #ff0000);
+    background-image: linear-gradient(to bottom, var(--ctaFillTop), var(--ctaFillBottom));
     transition: 0.3s;
     }
+
+.contactButton:focus {
+    color: var(--ctaFillText);
+}
 
 .contactButtonResponsive:active {
     transform: scale(0.9);
@@ -163,11 +200,11 @@ header {
 }
 
 .hamburgerButton {
-    background-color: var(--lightGray);
+    background-color: var(--headerChipStrong);
     display: flex;
     align-items: center;
     float: right;
-    color: var(--red);
+    color: var(--onTintAccent);
     padding: 5px;
     border: 0px;
     border-radius: 5px;
@@ -190,6 +227,17 @@ header {
     justify-content: center;
     z-index: 1002;
     top: 75px;
+    /* closed: invisible AND out of the way of taps and of the keyboard
+       (the delay lets the closing animation finish first) */
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.4s;
+}
+
+.menuResponsiveOpen {
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
 }
 
 .menuResponsive ul {
@@ -199,10 +247,10 @@ header {
 }
 
 .menuItemResponsive {
-    background-color: var(--gray);
+    background-color: var(--contrast);
     opacity: .9;
     width: 100%;
-    color: var(--white);
+    color: var(--contrastText);
     padding: 10px 5px;
     text-decoration: none;
     text-align: center;
@@ -211,7 +259,7 @@ header {
 }   
 
 .menuItemLink {
-    color: var(--white);
+    color: var(--contrastText);
 }
 
 .menuItemLink:hover {
@@ -219,7 +267,7 @@ header {
 }
 
 .menuItemLink:visited {
-    color: var(--white);
+    color: var(--contrastText);
 }
 
 }

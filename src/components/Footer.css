@@ -1,7 +1,7 @@
 /* ---------------------------------------> FOOTER */
 
 .itemText {
-    color: var(--gray);
+    color: var(--text);
 }
 
 .footer {
@@ -32,7 +32,7 @@
 
 .infoList {
     padding: 10px;
-    background-color: var(--lightRed);
+    background-color: var(--chipOnPage);
     list-style-type: none;
     display: flex;
     justify-content:flex-start;
@@ -69,7 +69,7 @@
 }
 
 .footerItemIcon {
-    color: var(--red);
+    color: var(--chipIcon);
 }
 
 .social {
@@ -77,11 +77,11 @@
     align-items: center;
     justify-items: center;
     transition: 0.3s;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .social:hover {
-    color: var(--red);
+    color: var(--accent);
 }
 
 @media only screen and (max-width: 1000px) {
@@ -113,7 +113,7 @@
 
     .info {
         padding: 10px;
-    background-color: var(--lightRed);
+    background-color: var(--chipOnPage);
     border-radius: 5px;
     }
 

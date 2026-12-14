@@ -42,7 +42,7 @@ function AboutMeLanguages() {
           alt="UK flag"
         />,
         <StarIcon key={3} style={{ color: "var(--red)" }} />,
-        <StarIcon key={4} style={{ color: "var(--lightRed)" }} />,
+        <StarIcon key={4} style={{ color: "var(--starOff)" }} />,
       ],
       level: "Professional Level",
     },
@@ -51,15 +51,15 @@ function AboutMeLanguages() {
       icon: require("../assets/Spanish.gif"),
       title: [
         <StarIcon key={0} style={{ color: "var(--red)" }} />,
-        <StarIcon key={1} style={{ color: "var(--lightRed)" }} />,
+        <StarIcon key={1} style={{ color: "var(--starOff)" }} />,
         <img
           key={2}
           className="LanguageFlag"
           src={require("../assets/spainFlag.png")}
           alt="Spanish flag"
         />,
-        <StarIcon key={3} style={{ color: "var(--lightRed)" }} />,
-        <StarIcon key={4} style={{ color: "var(--lightRed)" }} />,
+        <StarIcon key={3} style={{ color: "var(--starOff)" }} />,
+        <StarIcon key={4} style={{ color: "var(--starOff)" }} />,
       ],
       level: "Basic Level",
     },
@@ -108,36 +108,26 @@ function AboutMeLanguages() {
 
   return (
     <div className="LanguagesContainer">
-      <motion.div
-        className="arrowRight"
+      <div
+        className="arrowRight pressable"
         value="right"
         onClick={() => handleNext("right")}
-        whileTap={{
-          backgroundColor: ["#ffffff59", "#ff0000", "#ffffff59"],
-          scale: [1, 0.9, 1],
-        }}
-        transition={{ duration: 0.3, times: [0, 0.3, 0.6, 1] }}
       >
         <ArrowForwardIosIcon
           style={{ color: "var(--gray)" }}
           fontSize="small"
         />
-      </motion.div>
-      <motion.div
-        className="arrowLeft"
+      </div>
+      <div
+        className="arrowLeft pressable"
         value="left"
         onClick={() => handleNext("left")}
-        whileTap={{
-          backgroundColor: ["#ffffff59", "#ff0000", "#ffffff59"],
-          scale: [1, 0.9, 1],
-        }}
-        transition={{ duration: 0.3, times: [0, 0.3, 0.6, 1] }}
       >
         <ArrowForwardIosIcon
           style={{ color: "var(--gray)" }}
           fontSize="small"
         />
-      </motion.div>
+      </div>
       <h1 className="LanguagesTitle">
         <TranslateIcon
           style={{

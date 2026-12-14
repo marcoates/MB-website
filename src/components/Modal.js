@@ -10,6 +10,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useMediaQuery } from "@mui/material";
 import emailjs from "@emailjs/browser";
 import PrivacyPolicyModal from "./PrivacyPolicyModal";
+import { useThemedImage } from "../theme";
+
+// The mascot of the "message sent" view, in the version for the current theme.
+function SentMascot() {
+  const src = useThemedImage(
+    require("../assets/At-the-desk.gif"),
+    require("../assets/At-the-desk.dark.png")
+  );
+
+  return <img className="bodySendImg" alt="bodySendImg" src={src}></img>;
+}
 
 export default function Modal(props) {
   const [popupClick, popupClickSet] = useState(false);
@@ -69,7 +80,7 @@ export default function Modal(props) {
                 </div>
                 <div className="popupContainerBodySend">
                 <div className="bodySendImgContainer">
-                  <img className="bodySendImg" alt="bodySendImg" src={require("../assets/At-the-desk.gif")}></img>
+                  <SentMascot />
                 </div>
                 <div className="bodySendMsg">
                 <h1>Thanks for your Message!</h1>

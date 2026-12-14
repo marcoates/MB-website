@@ -16,8 +16,8 @@
 
 .aboutMeIntro-Title h1 {
   font-size: 3.5rem;
-  text-shadow: 0.05em 0.05em var(--lightRed);
-  color: var(--gray);
+  text-shadow: 0.05em 0.05em var(--titleShadow);
+  color: var(--text);
 }
 
 .aboutMeIntro-Container {
@@ -26,23 +26,6 @@
   grid-template-rows: auto;
   gap: 75px;
   row-gap: 100px;
-}
-
-.logoBG1 {
-  position: absolute;
-  height: 100%;
-  transform: translateX(-50%);
-  opacity: 5%;
-  z-index: -1;
-}
-
-.logoBG2 {
-  position: absolute;
-  height: 100%;
-  right: 0;
-  transform: translateX(50%);
-  opacity: 5%;
-  z-index: -1;
 }
 
 .aboutMeIntro-Box1 {
@@ -58,6 +41,13 @@
   border-radius: 25px;
 }
 
+/* The dark version of the animation has an empty border of 10px around the 600px picture
+   (room for the light line around the mascot):
+   620 / 600 brings the figure back to the size it has in the light theme. */
+.aboutMeIntroAnimationDark {
+  transform: scale(1.0333);
+}
+
 .aboutMeIntro-Box2 {
   width: 100%;
   display: flex;
@@ -66,7 +56,7 @@
 
 .aboutMeIntro-Box2 p {
   font-size: 1.5rem;
-  color: var(--gray);
+  color: var(--text);
 }
 
 .aboutMeIntro-Box2-List {
@@ -92,27 +82,27 @@
 .aboutMeIntro-Box2-ListItemText1 {
   font-weight: 300;
   padding: 10px;
-  color: var(--gray);
+  color: var(--text);
   border-radius: 10px;
-  background-color: var(--lightRed);
+  background-color: var(--tintSoft);
   font-weight: 500;
 }
 
 .aboutMeIntro-Box2-ListItemText1:active {
-  color: var(--gray);
+  color: var(--text);
 }
 
 .aboutMeIntro-Box2-ListItemText2 {
   font-weight: 300;
   padding: 10px;
-  color: white;
+  color: var(--codingText);
   border-radius: 10px;
-  background-color: var(--gray);
+  background-color: var(--coding);
   font-weight: 500;
 }
 
 .aboutMeIntro-Box2-ListItemText2:active {
-  color: white;
+  color: var(--codingText);
 }
 
 .aboutMeIntro-Box2-ListItemText3 {
@@ -129,7 +119,7 @@
 }
 
 .aboutMeIntro-Box2-ListItemText:active {
-  color: var(--gray);
+  color: var(--text);
 }
 
 .downContainer {
@@ -145,7 +135,7 @@
 .downContainer h1 {
   font-size: 1.5rem;
   font-weight: 300;
-  color: var(--gray);
+  color: var(--text);
 }
 
 /* AboutMeIntro [[[[[[[[[[Responsive]]]]]]]]]] */
@@ -175,13 +165,14 @@
 
   .aboutMeIntro-Title h1 {
     font-size: 2rem;
-    text-shadow: 0.05em 0.05em var(--lightRed);
-    color: var(--gray);
+    text-shadow: 0.05em 0.05em var(--titleShadow);
+    color: var(--text);
     text-align: center;
     padding: 20px;
-    background-color: white;
-    box-shadow: 0px 15px 15px var(--lightGray);
-    border-radius: 10px;
+    background-color: var(--surface);
+    /* a speech bubble, with the same outline as the blocks of the site */
+    box-shadow: 0 0 0 var(--keylineWidth) var(--keyline);
+    border-radius: var(--radiusBlock);
   }
 
   .downContainer {
@@ -210,27 +201,22 @@
 
   .aboutMeIntro-Box2-ListItemText {
     border: none;
-    color: var(--gray);
+    color: var(--text);
     background-image: none;
     border-radius: none;
     box-shadow: none;
   }
 
-  .logoBG1 {
-    display: none;
-  }
-  
-  .logoBG2 {
-    display: none;
-  }
-
+  /* The tip of the bubble: a square turned by 45 degrees, half inside the bubble (so it hides
+     the line where they join) and outlined on its two lower sides. */
   .cloudPointer {
-    width: 0; 
-    height: 0; 
-    border-left: 20px solid transparent;
-    border-right: 20px solid transparent;
-    
-    border-top: 20px solid white;
+    width: 24px;
+    height: 24px;
+    background-color: var(--surface);
+    border-right: var(--keylineWidth) solid var(--keyline);
+    border-bottom: var(--keylineWidth) solid var(--keyline);
+    transform: translateY(-50%) rotate(45deg);
+    margin-bottom: -12px; /* the half that sits inside the bubble takes no room */
   }
 
   .aboutMeIntroAnimation {

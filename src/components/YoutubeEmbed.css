@@ -3,7 +3,10 @@
   padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
   position: relative;
   height: 0;
-  border-radius: 15px;
+  border-radius: var(--radiusBlock);
+  box-shadow: var(--ringShadow);
+  outline: var(--ringOutline);
+  outline-offset: -1px;
 }
 
 .video-responsive iframe {

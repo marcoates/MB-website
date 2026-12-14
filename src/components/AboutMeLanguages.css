@@ -1,21 +1,21 @@
 .LanguagesContainer {
-    background-image: linear-gradient(to bottom, #3c3c3c, #252525);
+    background-image: linear-gradient(to bottom, var(--contrastTop), var(--contrastBottom));
     padding: 50px 100px;
     display: flex;
-    box-shadow: 0 15px 35px var(--lightGray);
+    box-shadow: 0 15px 35px var(--shadow);
 }
 
 .LanguagesTitle {
     gap: 15px;
     display: flex;
     align-items: center;
-    color: white;
+    color: var(--contrastText);
     font-size: 4rem;
     text-shadow: 3px 3px rgba(255, 0, 0, 0.237);
 }
 
 .LanguagesTitle:active {
-    color: white;
+    color: var(--contrastText);
 }
 
 .LanguagesList {
@@ -38,8 +38,8 @@
     padding: 5px;
     background-color: white;
     border-radius: 50%;
-    border: 3px solid var(--lightRed);
-    box-shadow: 0px 5px 10px var(--gray);
+    border: 3px solid var(--discRing);
+    box-shadow: 0px 5px 10px var(--contrastShadow);
 }
 
 .LanguageContent {
@@ -48,7 +48,7 @@
     border-radius: 5px;
     font-weight: 500;
     color: var(--gray);
-    box-shadow: 0px 5px 10px var(--gray);
+    box-shadow: 0px 5px 10px var(--contrastShadow);
 }
 
 .LanguageScore {
@@ -97,7 +97,7 @@ display: none;
     border-radius: 50%;
     justify-content: center;
     align-items: center;
-    background-color: #ffffff4e;
+    background-color: var(--contrastControl);
 }
 
 .arrowLeft {
@@ -111,7 +111,13 @@ display: none;
     border-radius: 50%;
     justify-content: center; 
     align-items: center;
-    background-color: #ffffff4e;
+    background-color: var(--contrastControl);
+}
+
+/* Under the finger (the movement is in src/animations.css) */
+.arrowRight:active,
+.arrowLeft:active {
+    background-color: var(--red);
 }
 
 .LanguagesContainer{

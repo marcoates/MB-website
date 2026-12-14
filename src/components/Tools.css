@@ -2,6 +2,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 100px;
+    align-items: start; /* each card is as tall as its own list, so its outline fits it */
 }
 
 .AboutMeSkillsAndTools-Box {
@@ -14,9 +15,8 @@
     display: flex;
     align-items: center;
     padding: 15px 25px;
-    background-image: linear-gradient(to bottom, #ff5656, #ff0000);
+    background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
     width: 100%;
-    border-radius: 10px 10px 0px 0px;
     justify-content: space-between;
 }
 
@@ -42,14 +42,13 @@
     align-items: center;
     justify-content: space-between;
     padding: 15px 25px;
-    background-image: linear-gradient(to bottom, #3c3c3c, #252525);
+    background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
     width: 100%;
-    border-radius: 10px 10px 0px 0px;
 }
 
 .AboutMeSkillsAndTools-BoxTitle2 {
     font-weight: 500;
-    color: white;
+    color: var(--codingText);
     font-size: 1rem;
     font-weight: 700;
 }
@@ -64,9 +63,9 @@
     list-style-type: none;
     gap: 15px;
     padding: 50px;
-    background-color: white;
-    box-shadow: 0px 5px 15px var(--lightGray);
-    border-radius: 0px 0px 10px 10px;
+    background-color: var(--surface);
+    box-shadow: 0px 5px 15px var(--shadow);
+    background-image: var(--surfaceImage);
 }
 
 .AboutMeSkillsAndTools-Item {
@@ -80,40 +79,40 @@
     width: 200px;
     padding: 10px;
     border-radius: 5px;
-    color: var(--gray);
+    color: var(--text);
     font-weight: 500;
     font-size: 0.9rem;
     text-align: right;
-    background-color: var(--lightRed);
+    background-color: var(--tintSoft);
 }
 
 .CodingTools-ItemIcon {
     width: 200px;
     padding: 10px;
     border-radius: 5px;
-    color: var(--gray);
+    color: var(--text);
     font-weight: 500;
     font-size: 0.9rem;
     text-align: right;
-    background-color: var(--lightGray);
+    background-color: var(--codingSoft);
 }
 
 .loadBar1 {
     position: relative;
     width: 100%;
-    background-color: var(--lightRed);
+    background-color: var(--trackRed);
     border-radius: 15px;
     height: 20px;
-    border: 3px solid var(--lightRed);
+    border: 3px solid var(--trackRed);
 }
 
 .loadBar2 {
     position: relative;
     width: 100%;
-    background-color: #ebebeb;
+    background-color: var(--codingTrack);
     border-radius: 15px;
     height: 20px;
-    border: 3px solid #ebebeb;
+    border: 3px solid var(--codingTrack);
 }
 
 .AboutMeSkillsAndTools-toolIcon1 {
@@ -150,7 +149,7 @@
     padding: 5px;
     border-radius: 50%;
     background-color: white;
-    box-shadow: 0px 5px 10px var(--lightGray);
+    box-shadow: 0px 5px 10px var(--shadow);
 }
 
 @media only screen and (max-width: 1000px) {
@@ -185,9 +184,8 @@
     flex-direction: row-reverse;
     align-items: center;
     padding: 15px 25px;
-    background-image: linear-gradient(to bottom, #ff5656, #ff0000);
+    background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
     width: 100%;
-    border-radius: 10px 10px 0px 0px;
     justify-content: space-between;
 }
 
@@ -197,9 +195,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 15px 25px;
-    background-image: linear-gradient(to bottom, #3c3c3c, #252525);
+    background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
     width: 100%;
-    border-radius: 10px 10px 0px 0px;
 }
 
     .AboutMeSkillsAndTools-BoxTitle2 {
@@ -227,20 +224,20 @@
         display: flex;
         position: relative;
         width: 100%;
-        background-color: var(--lightRed);
+        background-color: var(--trackRed);
         border-radius: 15px;
         height: 25px;
-        border: 3px solid var(--lightRed);
+        border: 3px solid var(--trackRed);
     }
     
     .loadBar2 {
         display: flex;
         position: relative;
         width: 100%;
-        background-color: #ebebeb;
+        background-color: var(--codingTrack);
         border-radius: 15px;
         height: 25px;
-        border: 3px solid #ebebeb;
+        border: 3px solid var(--codingTrack);
     }
 
     .seeItonIGIcon {

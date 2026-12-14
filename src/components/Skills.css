@@ -21,13 +21,13 @@
 
 .SkillsItem h1{
   display: flex;
-  color: var(--gray);
+  color: var(--text);
   font-weight: 700;
   font-size: 1rem;
   padding: 10px 15px;
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 5px;
-  box-shadow: 0px 5px 15px var(--lightGray);
+  box-shadow: 0px 5px 15px var(--shadow);
 }
 
 /* .SkillsItem:nth-child(1) h1{
@@ -56,17 +56,17 @@
 } */
 
 .skillsWrapper{
-  background-color: var(--lightRed);
+  background-color: var(--tintSoft);
   padding: 10px;
   border-radius: 50%;
 }
 
 .skillsWrapper4{
-  background-color: var(--lightGray);
+  background-color: var(--codingSoft);
 }
 
 .skillsWrapper5{
-  background-color: var(--lightGray);
+  background-color: var(--codingSoft);
 }
 
 .circularSkills {
@@ -85,9 +85,9 @@
   position: absolute;
   height: 110px;
   width: 110px;
-  background-color: #fff0f0;
+  background-color: var(--skillCore);
   border-radius: 50%;
-  box-shadow: 0px 1px 0 var(--lightGray);
+  box-shadow: 0px 1px 0 var(--shadow);
 }
 
 .circularSkills4::before{
@@ -95,9 +95,9 @@
   position: absolute;
   height: 110px;
   width: 110px;
-  background-color: #efefef;
+  background-color: var(--codingCore);
   border-radius: 50%;
-  box-shadow: 0px 1px 0 var(--lightGray);
+  box-shadow: 0px 1px 0 var(--shadow);
 }
 
 .circularSkills5::before{
@@ -105,16 +105,16 @@
   position: absolute;
   height: 110px;
   width: 110px;
-  background-color: #efefef;
+  background-color: var(--codingCore);
   border-radius: 50%;
-  box-shadow: 0px 1px 0 var(--lightGray);
+  box-shadow: 0px 1px 0 var(--shadow);
 }
 
 .progressValue {
   position: relative;
   font-weight: 600;
   font-size: 2rem;
-  color: var(--gray);
+  color: var(--text);
 }
 
 .progressValue p{
@@ -141,11 +141,11 @@
 }
 
 .ballOne4 {
-  background-color: var(--gray);
+  background-color: var(--coding);
 }
 
 .ballOne5 {
-  background-color: var(--gray);
+  background-color: var(--coding);
 
 }
 
@@ -159,11 +159,11 @@
 }
 
 .ballTwo4 {
-  background-color: var(--gray);
+  background-color: var(--coding);
 }
 
 .ballTwo5 {
-  background-color: var(--gray);
+  background-color: var(--coding);
 }
 
 @media only screen and (max-width: 900px) {

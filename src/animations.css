@@ -1,0 +1,106 @@
+/* All the shared motion of the site is written here, once, so that the lists cannot drift apart.
+   The component files say WHAT each state looks like (colours, sizes);
+   this file says HOW the change from one state to the other moves. */
+
+:root {
+  --motion: 0.3s; /* the rhythm of the site: hover, slide, open and close */
+  --flip: 0.08s;  /* inside that time, the moment when a text swaps between dark and light */
+  --pageIn: 0.35s; /* a page coming in */
+}
+
+/* ---------- Rows of the lists: Education, Work experience, FAQ ---------- */
+
+/* Movement. Under the pointer the content of a row (.listRow) slides a little to the right:
+   every part marked .listRowSlide moves by the same amount, chevron included.
+   The row itself stays still, so it never crosses the line around the list.
+   The slide is done with "left", NOT with "transform": while a transform animates, the browser
+   moves that row to a layer of its own and redraws the text of the other rows with a different
+   smoothing, so all the labels of the list flickered every time the pointer entered a row. */
+.listRowSlide {
+  position: relative;
+  left: 0;
+  transition: left var(--motion);
+}
+
+/* Colours. A row changes look as one piece, and only the properties listed here are animated,
+   so nothing moves by accident.
+   - Fills dissolve from one colour to the other.
+   - Texts do not dissolve. When a row goes from "dark text on a light fill" to "light text on a
+     red fill", a text that fades meets its own fill halfway (same brightness), disappears and
+     comes back: it reads as a blink. So the text swaps colour in one go, at the moment (--flip)
+     when the fill is about halfway: readable before, readable after.
+   This rule comes after the one above on purpose: some parts both slide and change colour. */
+.itemTitle,
+.itemTitleClicked,
+.openCloseIconContainer,
+.school,
+.AboutMeWorkitemTitle,
+.AboutMeWorkitemTitleClicked,
+.position,
+.CompanyLogosContainer,
+.FaqItem,
+.FaqItemClicked {
+  transition: background-color var(--motion), border-color var(--motion), padding var(--motion),
+    left var(--motion), color 0s linear var(--flip);
+}
+
+@media (hover: hover) and (min-width: 1001px) {
+  .listRow:hover .listRowSlide {
+    left: 5px;
+  }
+
+  .listRow:active .listRowSlide {
+    left: 2px;
+  }
+}
+
+/* ---------- Round arrows of the carousels (small screens) ---------- */
+
+/* They give way under the finger and come back. The colour they take while pressed is in the
+   component file, written with the colours of the theme. */
+.pressable {
+  transition: transform 0.15s, background-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pressable:active {
+  transform: scale(0.9);
+}
+
+/* ---------- Change of page ---------- */
+
+/* A page comes in lightly: a veil in the colour of the page lies over it (under the header)
+   and fades away. The veil is made and removed by src/components/PageTransition.jsx. */
+.pageVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 4000; /* over the page, under the header and the pop-ups */
+  background-color: var(--pageBgBottom);
+  pointer-events: none;
+  animation: pageVeil var(--pageIn) ease-out forwards;
+}
+
+@keyframes pageVeil {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageVeil {
+    display: none;
+  }
+}
+
+/* ---------- Theme switch ---------- */
+
+/* While the theme changes nothing animates its colours: light and dark swap in one go
+   (the circle that opens from the button is drawn by src/theme.js). */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}

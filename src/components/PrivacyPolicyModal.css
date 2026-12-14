@@ -16,7 +16,7 @@
 
 .privacyLastUpdated {
     font-size: 0.85rem;
-    color: var(--midGray);
+    color: var(--textMuted);
     margin-bottom: 20px;
 }
 
@@ -26,7 +26,7 @@
 
 .privacySection h2 {
     font-size: 1.1rem;
-    color: var(--darkGray);
+    color: var(--textStrong);
     margin-bottom: 6px;
     font-weight: 600;
 }
@@ -35,7 +35,7 @@
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 8px;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .privacySection ul {
@@ -46,20 +46,20 @@
 .privacySection li {
     font-size: 0.95rem;
     line-height: 1.8;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .privacySection a {
-    color: var(--red);
+    color: var(--accent);
     text-decoration: underline;
 }
 
 .privacySection a:hover {
-    color: var(--darkRed);
+    color: var(--accentHover);
 }
 
 .privacySection code {
-    background-color: var(--lightGray);
+    background-color: var(--neutralTint);
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 0.85rem;
@@ -70,16 +70,16 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--midGray);
+    color: var(--textMuted);
     font-family: "Dosis", sans-serif;
     font-size: 0.85rem;
-    font-weight: 200;
+    font-weight: 300;
     padding: 0;
     transition: color 0.3s;
 }
 
 .privacyPolicyTrigger:hover {
-    color: var(--red);
+    color: var(--accent);
     text-decoration: underline;
 }
 
@@ -88,7 +88,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--red);
+    color: var(--accent);
     text-decoration: underline;
     font-family: "Dosis", sans-serif;
     font-size: inherit;
@@ -97,7 +97,7 @@
 }
 
 .privacyLinkButton:hover {
-    color: var(--darkRed);
+    color: var(--accentHover);
 }
 
 @media only screen and (max-width: 768px) {

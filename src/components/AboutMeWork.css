@@ -22,13 +22,18 @@
     display: flex;
     flex-direction: column;
     border-radius: 10px;
+    overflow: hidden; /* the rows tile inside the outline set in styles.css */
+    background-color: var(--surface); /* a block like the cards */
+    background-image: var(--surfaceImage);
+}
+
+.AboutMeWorklist > :last-child .AboutMeWorkitemTitle {
+    border-bottom-color: transparent;
 }
 
 .AboutMeWorkitem {
     display: flex;
     font-size: 1rem;
-    border-radius: 10px;
-    position: relative;
 }
 
 .AboutMeLogoTitleWrapper {
@@ -39,35 +44,10 @@
     gap: 15px;
 }
 
-.AboutMeWorkitemTitle {
-    width: 100%;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    font-size: 1rem;
-    font-weight: 500;
-    gap: 15px;
-    color: var(--gray);
-    transition: 0.3s;
-    cursor: pointer;
-    border-bottom: 1px solid var(--red);
-    border-radius: 10px;
-}
-
-.AboutMeWorkitemTitle:hover{
-    background-color: var(--lightRed);
-    border-radius: 10px;
-}
-
-.AboutMeWorkitemTitle:hover .AboutMeWorkopenCloseIconContainer .position{
-    background-color: var(--lightGray);
-    color: var(--red);
-}
-
-.AboutMeWorkitemTitle:hover .CompanyLogosContainer {
-    background-color: var(--lightRed);
-}
-
+/* A row has three looks: at rest, under the pointer (soft fill) and selected (red fill, white
+   text). The box is the same in all three, so nothing below it moves.
+   HOW the change moves is written once for every list, in src/animations.css. */
+.AboutMeWorkitemTitle,
 .AboutMeWorkitemTitleClicked {
     width: 100%;
     padding: 15px 20px;
@@ -76,31 +56,40 @@
     font-size: 1rem;
     font-weight: 500;
     gap: 15px;
-    transition: 0.3s;
     cursor: pointer;
-    background-image: linear-gradient(to bottom, #ff5656, #ff0000) ;
-    color: white;
-    box-shadow: 0px 1px 3px var(--lightGray);
-    border-radius: 10px;
+    color: var(--text);
+    /* a full colour, never a transparent one: text drawn over a see-through row is redrawn
+       with a weaker smoothing whenever something nearby animates, and it flickers */
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--tintLine);
 }
 
-.AboutMeWorkitemTitleClicked .AboutMeWorkopenCloseIconContainer .position{
-    color: white;
-    background-color: var(--lightGray);
+.AboutMeWorkitemTitle:hover {
+    background-color: var(--rowHover);
 }
 
-.AboutMeWorkitemTitleClicked .CompanyLogosContainer{
-    background-color: white;
+.AboutMeWorkitemTitle:hover .position {
+    background-color: var(--labelChipHover);
 }
 
-.AboutMeWorkitemTitle:hover .AboutMeWorkopenCloseIconContainer{
-    transition: 0.3s;
+.AboutMeWorkitemTitleClicked {
+    background-color: var(--redFillTop);
+    border-bottom-color: var(--redFillTop);
+    color: var(--white);
+}
+
+.AboutMeWorkitemTitleClicked .position {
+    color: var(--white);
+    background-color: #00000026;
+}
+
+.AboutMeWorkitemTitleClicked .CompanyLogosContainer {
+    background-color: var(--white);
 }
 
 .AboutMeWorkitemTitleIcon {
     object-fit: cover;
     width: 35px;
-    transition: 0.3s;
     border-radius: 5px;
 }
 
@@ -110,16 +99,17 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    transition: 0.3s;
     padding: 5px;
+    background-color: var(--logoPlate);
 }
 
 .AboutMeWorkitemTitleInnerIcon {
-    object-fit: cover;
-    width: 55px;
-    padding: 5px;
-    background-color: white;
-    border-radius: 5px;
+    object-fit: contain;
+    width: 60px;
+    aspect-ratio: 1;
+    padding: 10px;
+    background-color: white; /* a white disc, like the one in the list */
+    border-radius: 50%;
 }
 
 .AboutMeWorkopenCloseIconContainer {
@@ -133,12 +123,20 @@
 }
 
 .position {
-    color: var(--red);
+    color: var(--accent);
     font-size: 0.75rem;
     padding: 5px;
-    background-color: var(--lighterGray);
+    background-color: var(--labelChip);
     border-radius: 5px;
     text-align: right;
+}
+
+/* The message and the detail panel animate (framer-motion). Drawn above the list in the stacking
+   order, their animation cannot make the browser redraw the text of the list. */
+.AboutMeWorkmessageContainer,
+.AboutMeWorkitemContentContainer {
+    position: relative;
+    z-index: 1;
 }
 
 .AboutMeWorkmessageContainer {
@@ -153,9 +151,10 @@
 .AboutMeWorkitemContentContainer {
     padding: 50px;
     display: flex;
-    background-color: white;
+    background-color: var(--surface);
     border-radius: 15px;
-    box-shadow: 0 5px 10px var(--lightGray);
+    box-shadow: 0 5px 10px var(--shadow);
+    background-image: var(--surfaceImage);
 }
 
 .AboutMeWorkitemContentList {
@@ -171,14 +170,14 @@
 }
 
 .AboutMeWorkitemContentTitleList .AboutMeWorkitemTitleIcon{
-    background-color: var(--lightRed);
+    background-color: var(--tint);
     font-size: 3rem;
 }
 
 .AboutMeWorkitemContentTitleItem {
     display: flex;
-    text-shadow: 2px 2px var(--lightRed);
-    color: var(--gray);
+    text-shadow: 2px 2px var(--titleShadow);
+    color: var(--text);
 }
 
 .AboutMeWorkitemContentItemList{
@@ -191,7 +190,7 @@
     display: flex;
     gap: 10px;
     align-items: center;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .AboutMeWorkitemContentItemListContent:nth-of-type(3) {
@@ -216,20 +215,20 @@
     display: flex;
     flex-direction: column;
     gap: 25px;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .AboutMeWorkdescriptionContainer:active {
-    color: var(--gray);
+    color: var(--text);
 }
 
 .AboutMeWorkdescriptionTitle {
     font-weight: 500;
     padding: 5px 7px;
     border-radius: 5px;
-    background-color: var(--lightGray);
+    background-color: var(--chipBg);
     margin-right: auto;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .itemContentItemListContentTools {
@@ -255,35 +254,7 @@
     }
 
     .AboutMeWorkitem {
-        display: flex;
-        flex-direction: row;
-        font-size: 1rem;
-        border-radius: 10px;
-        position: relative;
-    }
-
-    .AboutMeWorkitem {
-        display: flex;
         justify-content: space-between;
-        align-items: space-between;
-        font-size: 1rem;
-        border-radius: 10px;
-        position: relative;
-    }
-
-    .AboutMeWorkitemTitle {
-        width: 100%;
-        padding: 15px 20px;
-        display: flex;
-        align-items: center;
-        font-size: 1rem;
-        font-weight: 500;
-        gap: 15px;
-        color: var(--gray);
-        transition: 0.3s;
-        cursor: pointer;
-        border-bottom: 1px solid var(--red);
-        border-radius: 10px;
     }
 
     .AboutMeWorkitemTitleTextsContainer {
@@ -299,12 +270,6 @@
     .position {
         text-wrap: nowrap;
         margin-left: auto;
-        color: var(--red);
-        font-size: 0.75rem;
-        padding: 5px;
-        background-color: var(--lighterGray);
-        border-radius: 5px;
-        text-align: right;
     }
 
     .AboutMeWorkopenCloseIconContainer {
@@ -315,13 +280,8 @@
     .AboutMeWorkitemContentContainer {
         padding: 25px;
         display: flex;
-        background-color: white;
+        background-color: var(--surface);
         border-radius: 0px 0px 15px 15px;
-        box-shadow: 0 5px 10px var(--lightGray);
+        box-shadow: 0 5px 10px var(--shadow);
     }
-
-.AboutMeWorkitemTitleClicked {
-    border-radius: 10px 10px 0px 0px;
-    transition: 0.3s;
-}
 }

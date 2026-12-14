@@ -62,11 +62,11 @@ function Skills() {
             progressValueElement.textContent = progressStartValue + "%";
 
             i < 4 ? 
-            circularSkillsElement.style.background = `conic-gradient( #fe5353, ${
+            circularSkillsElement.style.background = `conic-gradient(var(--skillRing), ${
               progressStartValue * 3.6
             }deg, transparent 0deg)`
             :
-            circularSkillsElement.style.background = `conic-gradient(#7e7e7e, ${
+            circularSkillsElement.style.background = `conic-gradient(var(--coding), ${
               progressStartValue * 3.6
             }deg, transparent 0deg)`;
 

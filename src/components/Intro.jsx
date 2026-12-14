@@ -1,8 +1,14 @@
 import React from "react";
 import "./Intro.css";
 import { motion } from "framer-motion";
+import { useThemedImage } from "../theme";
 
 function Intro() {
+  const mascot = useThemedImage(
+    require("../assets/Laptop-Run.gif"),
+    require("../assets/Laptop-Run.dark.png")
+  );
+
   return (
     <div className="introContainer">
       <div className="intro">
@@ -24,7 +30,7 @@ function Intro() {
         </motion.h1>
         <motion.img
           alt="animation"
-          src={require("../assets/Laptop-Run.gif")}
+          src={mascot}
           animate={{
             scale: [1, 0.9, 1.05, 1.05, 0.9, 1],
           }}

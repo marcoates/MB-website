@@ -24,7 +24,7 @@ function ProjectsInfoBar(props) {
               <div className="projectInfoBarElement" key={`client-${index}`}>
               <AccountCircleIcon
                     fontSize="small"
-                    style={{ color: "#ff0000" }}
+                    style={{ color: "var(--chipIcon)" }}
                   />
                 <h3>
                   Client:
@@ -45,7 +45,7 @@ function ProjectsInfoBar(props) {
               <div className="projectInfoBarElement" key={`location-${index}`}>
               <LocationOnIcon
                     fontSize="small"
-                    style={{ color: "#ff0000" }}
+                    style={{ color: "var(--chipIcon)" }}
                   />
                 <h3>
                   Location:
@@ -67,7 +67,7 @@ function ProjectsInfoBar(props) {
 
               <LocalOfferIcon
                     fontSize="small"
-                    style={{ color: "#ff0000" }}
+                    style={{ color: "var(--chipIcon)" }}
                   />
                 <h3>
                   Tag:
@@ -94,7 +94,7 @@ function ProjectsInfoBar(props) {
               <div className="projectInfoBarToolsTitle">
               <AutoFixHighIcon
                     fontSize="small"
-                    style={{ color: "#ff0000" }}
+                    style={{ color: "var(--chipIcon)" }}
                   />
                 <h3>
                   Tools Used:

@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import "./Faq.css";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
-import { motion, AnimatePresence } from "framer-motion";
 
 function Faq() {
-  const [isShown, setIsShown] = useState();
+  const [isShown, setIsShown] = useState(null);
 
   const faqs = [
     {
@@ -33,56 +32,62 @@ function Faq() {
     },
   ];
 
-  return (
-    <>
-      <motion.div layout className="FaqContainer" key={0 + "-FaqContainer"}>
-        <div key={0 + "-title"} className="title">
-          <h1 className="FaqTitleIcon">?</h1>
-          FAQ
-        </div>
-        <motion.ul layout key={0 + "-FaqList"} className="FaqList">
-          <AnimatePresence>
-            {faqs.map((item, index) => (
-              <motion.li
-                className={isShown === index ? "FaqItemClicked" : "FaqItem"}
-                key={index + "-FaqItem"}
-                onClick={() => setIsShown(index === isShown ? null : index)}
-                transition={{ duration: 0.3 }}
-              >
-                <motion.div
-                  layout
-                  key={index + "-FaqTitle"}
-                  className="FaqTitle"
-                >
-                  {item.title}{" "}
-                  <ArrowBackIosIcon
-                    fontSize="1rem"
-                    className={
-                      isShown === index ? "IconOpenOpen" : "IconOpenClose"
-                    }
-                  />
-                </motion.div>
+  const toggle = (index) =>
+    setIsShown((current) => (current === index ? null : index));
 
-                <AnimatePresence>
-                  <motion.div
-                    className={
-                      isShown === item.id ? "FaqContentShow" : "FaqContentHide"
-                    }
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 50 }}
-                    transition={{delay: 0.15}}
-                    key={index + "-FaqContent"}
-                  >
-                    {item.content}
-                  </motion.div>
-                </AnimatePresence>
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
-      </motion.div>
-    </>
+  return (
+    <div className="FaqContainer">
+      <div className="title">
+        <h1 className="FaqTitleIcon">?</h1>
+        FAQ
+      </div>
+      <ul className="FaqList">
+        {faqs.map((item, index) => {
+          const isOpen = isShown === index;
+
+          return (
+            <li
+              className={isOpen ? "FaqItemClicked" : "FaqItem"}
+              key={item.id}
+              onClick={() => toggle(index)}
+            >
+              <div
+                className="FaqTitle"
+                role="button"
+                tabIndex={0}
+                aria-expanded={isOpen}
+                aria-controls={"faq-answer-" + item.id}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggle(index);
+                  }
+                }}
+              >
+                {item.title}{" "}
+                <ArrowBackIosIcon
+                  fontSize="1rem"
+                  className={isOpen ? "IconOpenOpen" : "IconOpenClose"}
+                />
+              </div>
+
+              {/* Only the answer moves: it opens and closes with a CSS transition
+                  (see .FaqAnswer in Faq.css), so the items below slide with it
+                  and the title of the section stays still. */}
+              <div
+                className={isOpen ? "FaqAnswer FaqAnswerOpen" : "FaqAnswer"}
+                id={"faq-answer-" + item.id}
+                aria-hidden={!isOpen}
+              >
+                <div className="FaqAnswerClip">
+                  <div className="FaqContentShow">{item.content}</div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 

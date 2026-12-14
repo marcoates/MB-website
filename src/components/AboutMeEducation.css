@@ -28,7 +28,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 10px;
-  box-shadow: 0px 5px 10px var(--lightGray);
+  box-shadow: 0px 5px 10px var(--shadow);
 }
 
 .item {
@@ -48,17 +48,13 @@
   gap: 15px;
   background-color: var(--gray);
   color: white;
-  transition: 0.3s;
   cursor: pointer;
 }
 
+/* How the rows move between their looks is written once, in src/animations.css. */
 .itemTitle:hover {
-  background-color: white;
-  color: var(--gray);
-}
-
-.itemTitle:hover .itemTitleText {
-  color: var(--gray);
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 .itemTitleClicked {
@@ -69,97 +65,90 @@
   font-size: 1rem;
   font-weight: 500;
   gap: 15px;
-  transition: 0.3s;
   cursor: pointer;
-  background-color: white;
-  color: var(--gray);
-}
-
-.itemTitleClicked0 {
-  border-radius: 10px 10px 0 0;
-}
-
-.itemTitleClicked8 {
-  border-radius: 0 0 10px 10px;
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 .itemTitleClicked .openCloseIconContainer {
-  color: var(--red);
-}
-
-.itemTitleClicked .itemTitleText {
-  color: var(--gray);
+  color: var(--accent);
 }
 
 .itemTitle:hover .openCloseIconContainer {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .itemTitleClicked .openCloseIconContainer .school {
-  background-color: var(--lightRed);
+  background-color: var(--tintSoft);
+  color: var(--text);
 }
 
 .itemTitle:hover .openCloseIconContainer .school {
-  background-color: var(--lightRed);
+  background-color: var(--tintSoft);
+  color: var(--text);
 }
 
 .itemTitle0 {
-  border-radius: 10px 10px 0 0;
-  background-color: #ffcece;
+  background-color: var(--ramp0);
   color: var(--gray);
 }
 
 .itemTitle1 {
-  background-color: #ffa6a6;
+  background-color: var(--ramp1);
   color: var(--gray);
 }
 
 .itemTitle2 {
-  background-color: #ff6f6f;
+  background-color: var(--ramp2);
   color: white;
 }
 
 .itemTitle3 {
-  background-color: #ff0000;
+  background-color: var(--ramp3);
   color: white;
 }
 
 .itemTitle4 {
-  background-color: #b30000;
+  background-color: var(--ramp4);
   color: white;
 }
 
+/* The development steps: shades of the coding cyan, with dark text. */
 .itemTitle5 {
-  background-color: var(--gray);
-  color: white;
+  background-color: var(--ramp5);
+  color: var(--codingText);
 }
 
 .itemTitle6 {
-  background-color: var(--darkGray);
-  color: white;
+  background-color: var(--ramp6);
+  color: var(--codingText);
 }
 
+/* The two locked steps lie under a veil (white on the light theme, dark on the dark one):
+   their text takes the colour that is read through it. */
 .itemTitle7 {
-  background-color: var(--darkGray);
-  color: white;
+  background-color: var(--ramp7);
+  color: var(--text);
 }
 
 .itemTitle8 {
-  border-radius: 0 0 10px 10px;
-  background-color: var(--darkGray);
-  color: white;
+  background-color: var(--ramp8);
+  color: var(--text);
+}
+
+/* Their title is drawn above the veil, so it stays readable; avatar and colour stay dimmed under it.
+   (It lets the pointer through: the whole row keeps behaving as one locked row.) */
+.itemTitle7 .itemTitleText,
+.itemTitle8 .itemTitleText {
+  z-index: 2;
+  pointer-events: none;
 }
 
 .itemTitleIcon {
   font-size: 1.5rem;
-  transition: 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.itemTitleText {
-  transition: 0.3s;
 }
 
 .openCloseIconContainer {
@@ -167,7 +156,6 @@
   margin-left: auto;
   display: flex;
   justify-content: flex-end;
-  transition: 0.3s;
   align-items: center;
   gap: 15px;
   font-weight: 300;
@@ -188,7 +176,7 @@
   align-items: center;
   gap: 50px;
   font-size: 1.5rem;
-  color: var(--gray);
+  color: var(--text);
   justify-content: center;
   overflow: hidden;
 }
@@ -214,7 +202,7 @@
   border-radius: 50%;
   justify-content: center;
   align-items: center;
-  box-shadow: 0px 5px 10px var(--lightGray);
+  box-shadow: 0px 5px 10px var(--shadow);
   background-color: var(--lightRed);
   padding: 0;
 }
@@ -227,9 +215,10 @@
   display: flex;
   flex-direction: column;
   gap: 25px;
-  background-color: white;
-  box-shadow: 0 5px 10px var(--lightGray);
+  background-color: var(--surface);
+  box-shadow: 0 5px 10px var(--shadow);
   border-radius: 15px;
+  background-image: var(--surfaceImage);
 }
 
 .itemContentTitleList {
@@ -237,8 +226,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 15px 20px;
-  border-radius: 15px 15px 0 0;
-  color: var(--white);
+  color: var(--white); /* no corners of its own: the panel clips it */
 }
 
 .itemContentTitleList:active {
@@ -246,36 +234,50 @@
 }
 
 .itemContentTitleList0 {
-  background-image: linear-gradient(to bottom, #ffe5e5, #ffb8b8);
+  background-image: linear-gradient(var(--ramp0), var(--ramp0));
 }
 
 .itemContentTitleList1 {
-  background-image: linear-gradient(to bottom, #ffcece, #ff9191);
+  background-image: linear-gradient(var(--ramp1), var(--ramp1));
+}
+
+/* On these two pink headers the title is dark, like the text of their rows in the list. */
+.itemContentTitleList0,
+.itemContentTitleList1 {
+  color: var(--gray);
 }
 
 .itemContentTitleList2 {
-  background-image: linear-gradient(to bottom, #ffb1b1, #ff5656);
+  background-image: linear-gradient(var(--ramp2), var(--ramp2));
 }
 
 .itemContentTitleList3 {
-  background-image: linear-gradient(to bottom, #ff5656, #ff0000);
+  background-image: linear-gradient(var(--ramp3), var(--ramp3));
 }
 
 .itemContentTitleList4 {
-  background-image: linear-gradient(to bottom, #de0202, #b30000);
+  background-image: linear-gradient(var(--ramp4), var(--ramp4));
 }
 .itemContentTitleList5 {
-  background-image: linear-gradient(to bottom, #3c3c3c, #252525);
+  background-image: linear-gradient(var(--ramp5), var(--ramp5));
 }
 
 .itemContentTitleList6 {
-  background-image: linear-gradient(to bottom, #2f2f2f, #131313);
-  color: white;
+  background-image: linear-gradient(var(--ramp6), var(--ramp6));
 }
 
 .itemContentTitleList7 {
-  background-image: linear-gradient(to bottom, #2f2f2f, #131313);
-  color: white;
+  background-image: linear-gradient(var(--ramp7), var(--ramp7));
+}
+
+.itemContentTitleList8 {
+  background-image: linear-gradient(var(--ramp8), var(--ramp8));
+}
+
+/* On the two light cyan headers the title is dark; on the two deep ones it stays white. */
+.itemContentTitleList5,
+.itemContentTitleList6 {
+  color: var(--codingText);
 }
 
 .itemContentTitleList .itemTitleIcon {
@@ -292,7 +294,7 @@
 }
 
 .itemContentTitleItem:active {
-  color: white;
+  color: inherit;
 }
 
 .itemContentItemList {
@@ -306,43 +308,41 @@
   display: flex;
   gap: 5px;
   align-items: center;
-  color: var(--gray);
+  color: var(--text);
   padding: 5px;
-  background-color: var(--lightRed);
+  background-color: var(--chipBg);
   border-radius: 5px;
 }
 
 .itemContentItemListContent p {
-  color: var(--gray);
+  color: var(--text);
   padding: 5px 10px;
-  background-color: white;
-  border-radius: 5px;
 }
 
 .itemContentItemListContent:active {
-  color: var(--gray);
+  color: var(--text);
 }
 
 .itemContentItemListContentTools {
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  color: var(--gray);
+  color: var(--text);
   border-radius: 5px;
   justify-content: center;
 }
 
 .EducationDatasIcon {
   font-size: 1.5rem;
-  color: var(--red);
+  color: var(--chipIcon);
 }
 
 .EducationDatasToolIcon {
   padding: 5px;
   border-radius: 5px;
-  color: var(--red);
+  color: var(--chipIcon);
   font-size: 2rem;
-  background-color: var(--lightRed);
+  background-color: var(--chipBg);
 }
 
 .toolList {
@@ -359,15 +359,15 @@
   color: white;
   padding: 5px 10px;
   border-radius: 5px;
-  background-image: linear-gradient(to bottom, #ff5656, #ff0000);
+  background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
   font-weight: 300;
 }
 
 .CodingTool {
-  color: white;
+  color: var(--codingText);
   padding: 5px 10px;
   border-radius: 5px;
-  background-image: linear-gradient(to bottom, #3c3c3c, #252525);
+  background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
   font-weight: 300;
 }
 
@@ -381,17 +381,17 @@
   font-weight: 500;
   padding: 5px 7px;
   border-radius: 5px;
-  background-color: var(--lightGray);
+  background-color: var(--chipBg);
   margin-right: auto;
-  color: var(--gray);
+  color: var(--text);
 }
 
 .description {
-  color: var(--gray);
+  color: var(--text);
 }
 
 .description:active {
-  color: var(--gray);
+  color: var(--text);
 }
 
 .locked {
@@ -402,7 +402,7 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  background-color: white;
+  background-color: var(--lockedVeil);
   cursor: pointer;
   z-index: 1;
 }
@@ -446,7 +446,7 @@
 
 .bornText {
   font-weight: 500;
-  color: var(--gray);
+  color: var(--text);
 }
 
 .itemContentContainer-Resposive {
@@ -472,7 +472,7 @@
   padding: 5px;
   border-radius: 50%;
   background-color: white;
-  box-shadow: 0px 5px 10px var(--lightGray);
+  box-shadow: 0px 5px 10px var(--shadow);
 }
 
 @media only screen and (max-width: 1000px) {
@@ -482,7 +482,7 @@
 
   .itemContentContainer-Responsive {
     display: block;
-    background-color: white;
+    background-color: var(--surface);
   }
 
   .itemContentList-Responsive {
@@ -494,7 +494,7 @@
   }
 
   .container .itemContentList-Responsive:nth-of-type(1) {
-    border-radius: 15px 15px 0px 0px;
+    border-radius: 0;
   }
 
   .itemContentItem-Responsive {
@@ -521,8 +521,8 @@
     border-radius: 0px;
     display: flex;
     padding: 10px;
-    color: var(--gray);
-    text-shadow: 2px 2px var(--lightRed);
+    color: var(--text);
+    text-shadow: 2px 2px var(--titleShadow);
   }
 
   .itemTitleIcon-Responsive {
@@ -586,10 +586,10 @@
   }
 
   .CodingTool {
-    color: white;
+    color: var(--codingText);
     padding: 5px 10px;
     border-radius: 5px;
-    background-color: var(--gray);
+    background-color: var(--coding);
     font-weight: 300;
   }
 }

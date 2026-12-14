@@ -25,87 +25,121 @@
     flex-direction: column;
     list-style-type: none;
     font-weight: 500;
-    color: var(--gray);
+    color: var(--text);
     width: 100%;
-    transition: 0.3s;
-    border: 1px solid var(--lightRed);
-    border-radius: 10px;
+    border-radius: 10px; /* the line around the list is the ring set in styles.css */
+    background-color: var(--surface); /* a block like the cards */
+    background-image: var(--surfaceImage);
 
 }
 
-.FaqItem {
+/* How the rows move between their looks is written once, in src/animations.css. */
+.FaqItem,
+.FaqItemClicked {
     padding: 15px;
-    border-bottom: 1px solid var(--lightRed);
-    transition: 0.3s;
+    border-bottom: 1px solid var(--tintLine);
     cursor: pointer;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .FaqItemClicked {
-    padding: 15px;
-    border-bottom: 1px solid var(--lightRed);
-    transition: 0.3s;
-    cursor: pointer;
-    color: var(--gray);
-    background-image: linear-gradient(to bottom, var(--lightRed), var(--midLightRed));
+    background-color: var(--faqOpenTop);
 }
 
-.FaqItemClicked:first-child {
-border-radius: 5px 5px 0px 0px;
-}
-
+.FaqItem:last-child,
 .FaqItemClicked:last-child {
-    border-radius: 0px 0px 5px 5px;
-    }
+    border-bottom-color: transparent;
+}
 
 .FaqItem:hover {
-    background-color: var(--lightRed);
+    background-color: var(--rowHover);
 }
 
 .FaqItem:active {
-    background-color: var(--lightRed);
+    background-color: var(--rowHover);
 }
 
 .FaqItem:focus {
-    background-color: var(--lightRed);
+    background-color: var(--rowHover);
 }
 
-.FaqItem:first-child {
-    border-radius: 10px 10px 0px 0px;
-}
-
-.FaqItem:last-child {
-    border-radius: 0px 0px 10px 10px;
-    border-bottom: none;
-}
 
 .FaqTitle {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--gray);
+    color: var(--text);
 }
 
 .FaqTitle:active{
-    color: var(--gray);
+    color: var(--text);
 }
 
+/* The title can be reached with the keyboard: it keeps its colour when focused
+   (the global :focus rule would turn it red) and shows a ring only for keyboard users. */
+.FaqTitle:focus {
+    color: var(--text);
+}
+
+.FaqTitle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+    border-radius: 5px;
+}
+
+/* Opening and closing of an answer.
+   The row of this one-row grid goes from 0fr (closed) to 1fr (as tall as the answer):
+   the browser animates the real height, nothing is measured by scripts, so there are no jumps.
+   While an item is open its bottom padding becomes the margin below the answer,
+   so the two movements add up to exactly the height of the text. */
+.FaqAnswer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows var(--motion), opacity var(--motion), visibility 0s var(--motion);
+}
+
+.FaqAnswerOpen {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows var(--motion), opacity var(--motion), visibility 0s;
+}
+
+.FaqAnswerClip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.FaqAnswerClip > .FaqContentShow {
+    margin: 8px 0 15px;
+}
+
+.FaqList .FaqItemClicked {
+    padding-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .FaqAnswer,
+    .FaqAnswerOpen {
+        transition: none;
+    }
+}
+
+/* The answer is plain text under its question: the lighter weight is what tells them apart. */
 .FaqContentShow {
     margin-top: 15px;
-    padding: 15px;
     display: flex;
     flex-direction: column;
     list-style-type: none;
     font-weight: 300;
-    color: var(--gray);
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0px 5px 10px var(--lightGray);
+    color: var(--text);
     margin-right: auto;
 }
 
 .FaqContentShow:active {
-    color: var(--gray);
+    color: var(--text);
 }
 
 .FaqContentHide {

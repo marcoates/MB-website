@@ -25,7 +25,7 @@ function FeaturesWithIcons() {
     {
       id: "features1",
       // icon: "👔",
-      icon: <DiamondIcon fontSize="medium" sx={{ color: "var(--red)" }} />,
+      icon: <DiamondIcon fontSize="medium" sx={{ color: "var(--chipIcon)" }} />,
       title: "BRANDING",
       content: [
         "I can also design your logo!",
@@ -36,7 +36,7 @@ function FeaturesWithIcons() {
     {
       id: "features2",
       // icon: "✏️",
-      icon: <CreateIcon fontSize="medium" sx={{ color: "var(--red)" }} />,
+      icon: <CreateIcon fontSize="medium" sx={{ color: "var(--chipIcon)" }} />,
       title: "ILLUSTRATION",
       content: [
         "What about an illustration?",
@@ -47,7 +47,7 @@ function FeaturesWithIcons() {
     { 
       id: "features3",
       // icon: "📱",
-      icon: <WebIcon fontSize="medium" sx={{ color: "var(--red)" }} />,
+      icon: <WebIcon fontSize="medium" sx={{ color: "var(--chipIcon)" }} />,
       title: "WEB DESIGN",
       content: [
         "Your new e-commerce?",
@@ -67,38 +67,20 @@ function FeaturesWithIcons() {
 
   return (
     <motion.div className="FeaturesWithIconsContainer">
-      <motion.div
-        className="FeaturesWithIconsArrowRight"
+      <div
+        className="FeaturesWithIconsArrowRight pressable"
         value="right"
         onClick={() => handleNext("right")}
-        whileTap={{
-          color: ["#ffffff", "#3c3c3c", "#ffffff"],
-          backgroundColor: ["#ff0000", "#ffe8e8", "#ff0000"],
-          scale: [1, 0.9, 1],
-        }}
-        transition={{ duration: 0.3, times: [0, 0.3, 0.6, 1] }}
       >
-        <ArrowForwardIosIcon
-          style={{ color: "white" }}
-          fontSize="small"
-        />
-      </motion.div>
-      <motion.div
-        className="FeaturesWithIconsArrowLeft"
+        <ArrowForwardIosIcon fontSize="small" />
+      </div>
+      <div
+        className="FeaturesWithIconsArrowLeft pressable"
         value="left"
         onClick={() => handleNext("left")}
-        whileTap={{
-          color: ["#ffffff", "#3c3c3c", "#ffffff"],
-          backgroundColor: ["#ff0000", "#ffe8e8", "#ff0000"],
-          scale: [1, 0.9, 1],
-        }}
-        transition={{ duration: 0.3, times: [0, 0.3, 0.6, 1] }}
       >
-        <ArrowForwardIosIcon
-          style={{ color: "white" }}
-          fontSize="small"
-        />
-      </motion.div>
+        <ArrowForwardIosIcon fontSize="small" />
+      </div>
       {/* {isSmallScreen && (
           <h1 className="FeaturesWithIconsTitle">What can I do for you?</h1>
         )} */}

@@ -28,14 +28,18 @@ function ProjectEmbeds({ name }) {
       {embeds.map((embed, index) => (
         <div className="projectEmbedCard" key={index}>
           <a
-            className="projectEmbedThumb"
+            className="projectEmbedBox"
             href={embed.url}
             target="_blank"
             rel="noopener noreferrer"
-            style={embed.thumbnail ? { backgroundImage: `url(${embed.thumbnail})` } : undefined}
           >
-            <div className="projectEmbedPlay" aria-hidden="true" />
-            <div className="projectEmbedOverlay">
+            <div
+              className="projectEmbedThumb"
+              style={embed.thumbnail ? { backgroundImage: `url(${embed.thumbnail})` } : undefined}
+            >
+              <div className="projectEmbedPlay" aria-hidden="true" />
+            </div>
+            <div className="projectEmbedCaption">
               {embed.title && <h3 className="projectEmbedTitle">{embed.title}</h3>}
               {embed.subtitle && <p className="projectEmbedSubtitle">{embed.subtitle}</p>}
             </div>

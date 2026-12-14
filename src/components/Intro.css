@@ -21,15 +21,15 @@
 
 .intro h1{
     font-size: 12em;
-    text-shadow: .05em .05em var(--lightRed);
-    color: var(--gray);
+    text-shadow: .05em .05em var(--titleShadow);
+    color: var(--text);
     font-weight: 900;
 }
 
 .intro h2{
-    text-shadow: .05em .05em var(--lightRed);
+    text-shadow: .05em .05em var(--titleShadow);
     font-size: 3em;
-    color: var(--gray);
+    color: var(--text);
     font-weight: 500;
 }
 

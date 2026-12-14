@@ -25,26 +25,26 @@
   display: flex;
   align-items: flex-start;
   justify-content: baseline;
-  background-color: white;
+  background-color: var(--surface);
   /* background-image: linear-gradient(to bottom, white, var(--lightRed)); */
   border-radius: 10px;
-  box-shadow: 0px 5px 15px var(--lightGray);
-  color: var(--gray);
+  box-shadow: 0px 5px 15px var(--shadow);
+  color: var(--text);
   flex-wrap: wrap;
+  background-image: var(--surfaceImage);
 }
 
 .titleContainer:active p{
-  color: var(--gray);
+  color: var(--text);
 }
 
 .FeatureTitletopBar { 
   display: flex;
   padding: 10px;
-  background-image: linear-gradient(to bottom, var(--lightRed), var(--midLightRed));
+  background-image: linear-gradient(to bottom, var(--redBarTop), var(--redBarBottom)); /* red: the colour of graphics */
   /* background-image: linear-gradient(to bottom, #3c3c3c, #292625); */
   width: 100%;
   align-items: center;
-  border-radius: 10px 10px 0px 0px;
 }
 
 .FeatureContent {
@@ -55,31 +55,42 @@
 }
 
 .titleContainer:nth-of-type(1) {
-  color: white;
+  color: var(--codingCardText);
   border-radius: 15px;
-  background-image: linear-gradient(to bottom, #3c3c3c, #292625);
+  background-color: var(--codingCard);
+  background-image: none;
   border: 5px solid #00f7ff;
+  overflow: hidden; /* like the other cards: the bar follows the corners of the card */
+  outline: 2px solid #00f7ff; /* the same cyan drawn across the inner edge of the border: no hairline between bar and border */
+  outline-offset: -6px;
   /* box-shadow: 0px 5px 20px #00f7ffad; */
 }
 
 .titleContainer:nth-of-type(1):active p{
-  color: white;
+  color: var(--codingCardText);
+}
+
+/* Dark theme: on the grey Coding card the chip is darker than the card, so it still stands out. */
+[data-theme="dark"] .titleContainer:nth-of-type(1) .subtitle {
+  background-color: #2b2b2b;
 }
 
 .titleContainer:nth-of-type(1):active .FeatureContent .subtitle p{
-  color: var(--gray);
+  color: var(--text);
 }
 
 .titleContainer:nth-of-type(1) .introSubtitleIcon {
   font-size: 1.5rem;
 }
 
+/* cyan: the colour of coding */
 .titleContainer:nth-of-type(1) .FeatureTitletopBar{
-  background-image: linear-gradient(to bottom, var(--red), var(--darkRed) );
+  background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
 }
 
-.titleContainer:nth-of-type(1) .FeatureTitletopBar .servicesTitle{
-  color: white;
+.titleContainer:nth-of-type(1) .FeatureTitletopBar .servicesTitle,
+.titleContainer:nth-of-type(1):active .FeatureTitletopBar .servicesTitle{
+  color: var(--codingText);
 }
 
 .servicesContainerNew {
@@ -111,13 +122,13 @@
   border-radius: 5px;
   font-weight: 700;
   text-wrap: nowrap;
-  color: var(--gray);
-  /* color: white; */
+  color: var(--white); /* on the red bar */
   font-size: 1rem;
 }
 
-.servicesTitle:active {
-  color: var(--gray);
+.servicesTitle:active,
+.titleContainer:active .servicesTitle {
+  color: var(--white);
 }
 
 .introSubtitleIcon {
@@ -134,17 +145,15 @@
   align-items: center;
   font-weight: 400;
   padding: 5px;
-  background-color: var(--lightRed);
+  background-color: var(--chipBg);
   margin-right: auto;
   border-radius: 5px;
-  color: var(--red);
+  color: var(--chipIcon);
 }
 
 .subtitleText {
   padding: 5px;
-  border-radius: 5px;
-  color: var(--gray);
-  background-color: white;
+  color: var(--text);
 }
 
 .FeaturesWithIconsArrowRight {
@@ -196,14 +205,14 @@
   }
 
   .FeaturesWithIconsTitle {
-    color: var(--gray);
+    color: var(--text);
     text-align: center;
     padding: 10px;
     z-index: 1;
     padding: 15px;
-    background-color: var(--lightRed);
+    background-color: var(--tint);
     border-radius: 10px;
-    box-shadow: 0px 5px 10px var(--lightGray);
+    box-shadow: 0px 5px 10px var(--shadow);
     font-weight: 500;
     display: flex;
     justify-content: center;
@@ -241,7 +250,7 @@
     justify-content: center;
     align-items: center;
     background-color: var(--red);
-    box-shadow: 0px 5px 5px var(--lightGray);
+    color: var(--white);
   }
 
   .FeaturesWithIconsArrowLeft {
@@ -256,7 +265,14 @@
     justify-content: center;
     align-items: center;
     background-color: var(--red);
-    box-shadow: 0px 5px 5px var(--lightGray);
+    color: var(--white);
+  }
+
+  /* Under the finger (the movement is in src/animations.css) */
+  .FeaturesWithIconsArrowRight:active,
+  .FeaturesWithIconsArrowLeft:active {
+    background-color: var(--lightRed);
+    color: var(--gray);
   }
 
   .FeatureTitletopBar {
@@ -278,11 +294,11 @@
     align-items: center;
     font-weight: 400;
     padding: 5px;
-    background-color: var(--lightRed);
+    background-color: var(--chipBg);
     margin-left: auto;
     margin-right: auto;
     border-radius: 5px;
-    color: var(--red);
+    color: var(--chipIcon);
   }
 }
 

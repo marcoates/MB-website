@@ -123,10 +123,10 @@ function AboutMeWork() {
                         <CalendarMonthIcon
                           style={{
                             fontSize: "2rem",
-                            color: "var(--red)",
-                            border: "5px solid var(--lightRed)",
+                            color: "var(--chipIcon)",
+                            border: "5px solid var(--chipBg)",
                             borderRadius: "50%",
-                            backgroundColor: "var(--lightRed)",
+                            backgroundColor: "var(--chipBg)",
                           }}
                         />
                         <p>{workDatas[isVisible].date}</p>
@@ -137,10 +137,10 @@ function AboutMeWork() {
                         <LocationOnIcon
                           style={{
                             fontSize: "2rem",
-                            color: "var(--red)",
-                            border: "5px solid var(--lightRed)",
+                            color: "var(--chipIcon)",
+                            border: "5px solid var(--chipBg)",
                             borderRadius: "50%",
-                            backgroundColor: "var(--lightRed)",
+                            backgroundColor: "var(--chipBg)",
                           }}
                         />
                         <p>{workDatas[isVisible].location}</p>
@@ -193,16 +193,7 @@ function AboutMeWork() {
                 <div key={item.id}>
                   <motion.li
                     key={item.id}
-                    whileHover={
-                      item.id > 5
-                        ? null
-                        : {
-                            x: 5,
-                            transition: { duration: 0.3 },
-                          }
-                    }
-                    whileTap={{ x: -2 }}
-                    className={"AboutMeWorkitem"}
+                    className={"AboutMeWorkitem listRow"}
                     onClick={() =>
                       setIsVisible(isVisible === item.id ? undefined : item.id)
                     }
@@ -215,7 +206,7 @@ function AboutMeWork() {
                           : "AboutMeWorkitemTitle AboutMeWorkitemTitle" + index
                       }
                     >
-                    <div className="AboutMeLogoTitleWrapper">
+                    <div className="AboutMeLogoTitleWrapper listRowSlide">
                       <div className="CompanyLogosContainer">
                         <img
                           alt="work-logo-img"
@@ -227,7 +218,7 @@ function AboutMeWork() {
                         <p className="AboutMeWorkitemTitleText">{item.title}</p>
                       </div>
                     </div>
-                      <div className="AboutMeWorkopenCloseIconContainer">
+                      <div className="AboutMeWorkopenCloseIconContainer listRowSlide">
                         {item.position === "" ? null : (
                           <p className="position">{item.position}</p>
                         )}
@@ -274,10 +265,10 @@ function AboutMeWork() {
                                   <CalendarMonthIcon
                                     style={{
                                       fontSize: "2rem",
-                                      color: "var(--red)",
-                                      border: "5px solid var(--lightRed)",
+                                      color: "var(--chipIcon)",
+                                      border: "5px solid var(--chipBg)",
                                       borderRadius: "50%",
-                                      backgroundColor: "var(--lightRed)",
+                                      backgroundColor: "var(--chipBg)",
                                     }}
                                   />
                                   <p>{item.date}</p>
@@ -288,10 +279,10 @@ function AboutMeWork() {
                                   <LocationOnIcon
                                     style={{
                                       fontSize: "2rem",
-                                      color: "var(--red)",
-                                      border: "5px solid var(--lightRed)",
+                                      color: "var(--chipIcon)",
+                                      border: "5px solid var(--chipBg)",
                                       borderRadius: "50%",
-                                      backgroundColor: "var(--lightRed)",
+                                      backgroundColor: "var(--chipBg)",
                                     }}
                                   />
                                   <p>{item.location}</p>
@@ -341,17 +332,8 @@ function AboutMeWork() {
               ))
             : workDatas.map((item, index) => (
                 <motion.li
-                  whileHover={
-                    item.id > 7
-                      ? null
-                      : {
-                          x: 5,
-                          transition: { duration: 0.3 },
-                        }
-                  }
-                  whileTap={{ x: -2 }}
                   key={item.id}
-                  className={"AboutMeWorkitem AboutMeWorkitem" + index}
+                  className={"AboutMeWorkitem listRow AboutMeWorkitem" + index}
                   onClick={() => setIsVisible(item.id)}
                 >
                   <div
@@ -362,13 +344,13 @@ function AboutMeWork() {
                         : "AboutMeWorkitemTitle AboutMeWorkitemTitle" + index
                     }
                   >
-                    <div className="AboutMeWorkopenCloseIconContainer">
+                    <div className="AboutMeWorkopenCloseIconContainer listRowSlide">
                       <ArrowBackIosIcon fontSize="1rem" />
                       {item.position === "" ? null : (
                         <p className="position">{item.position}</p>
                       )}
                     </div>
-                    <div className="AboutMeLogoTitleWrapper">
+                    <div className="AboutMeLogoTitleWrapper listRowSlide">
                     <p className="AboutMeWorkitemTitleText">{item.title}</p>
                     <div className="CompanyLogosContainer">
                       <img

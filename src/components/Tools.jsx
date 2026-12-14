@@ -28,10 +28,10 @@ function Tools() {
                         ? "white"
                         : null,
                   backgroundImage: item.rate >= "75%"
-                        ? "linear-gradient(to bottom, #ff5656, #ff0000)"
+                        ? "linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom))"
                         : null,
                   boxShadow: item.rate >= "75%"
-                        ? "0px 5px 5px var(--lightGray)"
+                        ? "0px 5px 5px var(--shadow)"
                         : null,
                 }}
               >
@@ -55,7 +55,7 @@ function Tools() {
                     alignItems: "center",
                     justifyContent: "center",
                     fontSize: "0.6rem",
-                    color: "var(--lightRed)",
+                    color: "var(--white)",
                     fontWeight: "500",
                   }}
                   initial={{ width: 0, opacity: 0 }}
@@ -102,13 +102,13 @@ function Tools() {
                 className="CodingTools-ItemIcon"
                 style={{
                   color: item.rate >= "65%"
-                        ? "white"
+                        ? "var(--codingText)"
                         : null,
                   backgroundImage: item.rate >= "65%"
-                        ? "linear-gradient(to bottom, #3c3c3c, #252525)"
+                        ? "linear-gradient(to bottom, var(--codingTop), var(--codingBottom))"
                         : null,
                   boxShadow: item.rate >= "65%"
-                        ? "0px 5px 5px var(--lightGray)"
+                        ? "0px 5px 5px var(--shadow)"
                         : null,
                 }}
               >
@@ -121,9 +121,9 @@ function Tools() {
                     backgroundColor:
                       item.rate > "50%"
                         ? item.rate > "75%"
-                          ? "#2d2d2d"
-                          : "#3c3c3c"
-                        : "#8e8e8e",
+                          ? "var(--codingBarHigh)"
+                          : "var(--codingBarMid)"
+                        : "var(--codingBarLow)",
                     width: item.rate,
                     height: "100%",
                     // position: "absolute",
@@ -132,7 +132,7 @@ function Tools() {
                     alignItems: "center",
                     justifyContent: "center",
                     fontSize: "0.6rem",
-                    color: "#ffffff",
+                    color: "var(--codingBarText)",
                     fontWeight: "500",
                   }}
                   initial={{ width: 0, opacity: 0 }}

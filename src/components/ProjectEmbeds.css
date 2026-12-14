@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   justify-content: center;
-  align-items: center;
+  align-items: stretch; /* the cards of a row are equally tall */
   gap: 25px;
 }
 
@@ -31,65 +31,66 @@
   grid-column-end: 8;
 }
 
+/* A link to a video: an outlined block like the cards of the site.
+   Picture with the play button on top, title and short text below (the text used to sit ON the
+   picture, under the play button). Flat: no shadows, no gradients. */
+.projectEmbedBox {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radiusBlock);
+  overflow: hidden;
+  background-color: var(--surface);
+  box-shadow: var(--ringShadow);
+  outline: var(--ringOutline);
+  outline-offset: -1px;
+  text-decoration: none;
+  text-align: left;
+}
+
 .projectEmbedThumb {
   position: relative;
-  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #0a66c2 0%, #083a70 100%);
+  background-color: var(--gray);
   background-size: cover;
   background-position: center;
-  overflow: hidden;
-  box-shadow: 0 0 40px var(--lightGray);
-  color: #fff;
-  text-decoration: none;
 }
 
-.projectEmbedThumb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.0) 20%, rgba(0,0,0,0.45) 100%);
-}
-
-.projectEmbedOverlay {
-  position: absolute;
-  bottom: 14px;
-  left: 16px;
-  right: 16px;
-  z-index: 2;
-}
-
-.projectEmbedSubtitle {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: #dce8f5;
+.projectEmbedCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 15px 15px;
 }
 
 .projectEmbedTitle {
-  margin: 2px 0 0;
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.projectEmbedSubtitle {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--textMuted);
 }
 
 .projectEmbedPlay {
   position: absolute;
-  z-index: 2;
   top: 50%;
   left: 50%;
   width: 50px;
   height: 50px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: var(--lightRed);
+  background-color: var(--lightRed);
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .projectEmbedPlay::before {
@@ -104,40 +105,18 @@
   transition: border-left-color 0.2s ease;
 }
 
-.projectEmbedThumb:hover .projectEmbedPlay {
+.projectEmbedBox:hover .projectEmbedPlay {
   transform: translate(-50%, -50%) scale(1.15);
-  background: var(--red);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  background-color: var(--red);
 }
 
-.projectEmbedThumb:hover {
-  transform: scale(1.02);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.406);
-}
-
-.projectEmbedThumb:hover .projectEmbedPlay::before {
+.projectEmbedBox:hover .projectEmbedPlay::before {
   border-left-color: var(--lightRed);
 }
 
-.projectEmbedLink {
-  align-self: flex-start;
-  padding: 10px 14px;
-  border-radius: 12px;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 10px 30px rgba(10, 102, 194, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.projectEmbedLink:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 34px rgba(10, 102, 194, 0.33);
-}
-
-.projectEmbedLink:active {
-  transform: translateY(0);
-  box-shadow: 0 8px 20px rgba(10, 102, 194, 0.25);
+.projectEmbedBox:hover .projectEmbedTitle,
+.projectEmbedBox:focus-visible .projectEmbedTitle {
+  color: var(--accent);
 }
 
 @media only screen and (max-width: 900px) {
@@ -155,11 +134,4 @@
     grid-column-end: 9;
   }
 
-  .projectEmbedTitle {
-    font-size: 16px;
-  }
-
-  .projectEmbedSubtitle {
-    font-size: 12px;
-  }
 }

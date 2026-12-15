@@ -55,6 +55,17 @@ export const codingTools = [
     rate: "85%",
   },
   {
+    name: "WordPress",
+    icon: (
+      <img
+        alt="tool-icon-img"
+        className="AboutMeSkillsAndTools-toolIcon2"
+        src={require("../assets/Wordpress-Logo.svg").default}
+      ></img>
+    ),
+    rate: "75%",
+  },
+  {
     name: "Python",
     icon: (
       <img

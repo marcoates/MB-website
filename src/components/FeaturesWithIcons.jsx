@@ -17,9 +17,9 @@ function FeaturesWithIcons() {
       icon: "🔮",
       title: "CODING",
       content: [
-        "I'm a Software Developer",
+        "I'm a Front-End Developer",
         <br />,
-        "Working mainly on front-end development, while contributing to back-end features. Learn more in the About Me section.",
+        "I design and build interfaces at Ation Tech, from our products to the company website. Learn more in the About Me section.",
       ],
     },
     {

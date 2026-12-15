@@ -1,6 +1,7 @@
 import React from "react";
 import { projects } from "../components/projects";
 import "./ProjectEmbeds.css";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
 function ProjectEmbeds({ name }) {
   const project = projects.find((item) => item.url === name);
@@ -37,7 +38,13 @@ function ProjectEmbeds({ name }) {
               className="projectEmbedThumb"
               style={embed.thumbnail ? { backgroundImage: `url(${embed.thumbnail})` } : undefined}
             >
-              <div className="projectEmbedPlay" aria-hidden="true" />
+              {/* a video gets the play button, a post ("post: true" in projects.js) the LinkedIn mark */}
+              <div
+                className={"projectEmbedPlay" + (embed.post ? " projectEmbedPlay--post" : "")}
+                aria-hidden="true"
+              >
+                {embed.post ? <LinkedInIcon /> : null}
+              </div>
             </div>
             <div className="projectEmbedCaption">
               {embed.title && <h3 className="projectEmbedTitle">{embed.title}</h3>}

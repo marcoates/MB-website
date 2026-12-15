@@ -12,6 +12,7 @@
    "box-shadow: none; outline: none"), because the line around a figure is the figure's own.
    When you add a project, give those two lines only to the transparent pictures. */
 .projectImages {
+  display: block; /* no strip of 4px under the picture, so it is never trimmed to fill it */
   object-fit: cover;
   width: 100%;
   height: 100%;
@@ -44,26 +45,16 @@
   outline-offset: -1px;
 }
 
-/* Safari seems to have a bug with object-fit (in small screens) so I had to give this class to project pages with single image displayed */
-
-.projectImagesItemSafari {
-  width: 100%;
-  min-height: 100%;
-  border-radius: var(--radiusBlock);
-  box-shadow: var(--ringShadow);
-  outline: var(--ringOutline);
-  outline-offset: -1px;
-  background-color: var(--imagePlate);
-}
-
-.projectImagesSafari {
-  object-fit: cover;
-  min-height: 100%;
-  border-radius: var(--radiusBlock);
-  background-color: transparent;
+/* A YouTube video, as wide as the full-width pictures. The outline is on the video itself (YoutubeEmbed.css). */
+.projectYoutubeItem {
+  grid-column: 2 / 8;
 }
 
 @media only screen and (max-width: 900px) {
+  .projectYoutubeItem {
+    grid-column: 1 / 9;
+  }
+
   .projectImagesContainer {
     width: 100%;
     display: grid;
@@ -87,13 +78,6 @@
   border-radius: var(--radiusBlock);
 }
 
-  .projectImagesSafari {
-    object-fit: cover;
-    width: 100%;
-    max-height: 100%;
-    border-radius: var(--radiusBlock);
-  }
-
   .projectImagesItem {
     width: 100%;
     height: 100%;
@@ -104,11 +88,62 @@
   }
 }
 
-/* YSBR: Detonately Illustration id 21 */
+/* Websites and software: Service Platform id 21, YSBR website id 22, Ation website id 23.
+   Full-width pages first, then two pages side by side. The pictures of a pair must have the same
+   size, or "object-fit: cover" trims the sides of one of them and the margins no longer match. */
 
-.projectImagesItem21:first-child {
+.projectImagesItem21:first-child,
+.projectImagesItem23:first-child,
+.projectImagesItem23:nth-child(2) {
   grid-column-start: 2;
   grid-column-end: 8;
+}
+
+.projectImagesItem21:nth-child(2),
+.projectImagesItem22:nth-child(2),
+.projectImagesItem23:nth-child(3) {
+  grid-column-start: 2;
+  grid-column-end: 5;
+}
+
+.projectImagesItem21:nth-child(3),
+.projectImagesItem22:nth-child(3),
+.projectImagesItem23:nth-child(4) {
+  grid-column-start: 5;
+  grid-column-end: 8;
+}
+
+/* Ation Flow id 24: two full-width pages. */
+.projectImagesItem24 {
+  grid-column-start: 2;
+  grid-column-end: 8;
+}
+
+/* YSBR logo id 25: the negative in full width, positive and pattern side by side, the logo in use. */
+.projectImagesItem25 {
+  grid-column-start: 2;
+  grid-column-end: 8;
+}
+
+.projectImagesItem25:nth-child(2) {
+  grid-column-start: 2;
+  grid-column-end: 5;
+}
+
+.projectImagesItem25:nth-child(3) {
+  grid-column-start: 5;
+  grid-column-end: 8;
+}
+
+@media only screen and (max-width: 900px) {
+  .projectImagesItem22:nth-child(n),
+  .projectImagesItem23:nth-child(n),
+  .projectImagesItem21:nth-child(n),
+  .projectImagesItem25:nth-child(n),
+  .projectImagesItem24 {
+    grid-column-start: 1;
+    grid-column-end: 9;
+  }
 }
 
 .projectVideoItem21 {
@@ -726,36 +761,6 @@
   }
 }
 
-/* ToDoList App: Web Application id 13 */
-
-.projectImagesItem13:first-child {
-  grid-column-start: 2;
-  grid-column-end: 8;
-  grid-row-start: 1;
-}
-
-@media only screen and (max-width: 900px) {
-  .projectImagesItem13:first-child {
-    grid-column-start: 1;
-    grid-column-end: 9;
-    grid-row-start: 1;
-  }
-}
-
-.projectImagesItemSafari13:first-child {
-  grid-column-start: 2;
-  grid-column-end: 8;
-  grid-row-start: 1;
-}
-
-@media only screen and (max-width: 900px) {
-  .projectImagesItemSafari13:first-child {
-    grid-column-start: 1;
-    grid-column-end: 9;
-    grid-row-start: 1;
-  }
-}
-
 /* Dupli-Color Il Copri Macchie: Product Label id 12 */
 
 .projectImagesItem12:first-child {
@@ -929,123 +934,30 @@
   }
 }
 
-/* Paola and Filippo: Animated Wedding Invitation id 9 */
+/* Paola and Filippo: Animated Wedding Invitation id 9
+   The film in full width (.projectYoutubeItem, the first child), then the six animations:
+   three per row, two per row on small screens. */
 
-.projectImagesItem9:nth-child(1) {
-  grid-column-start: 2;
-  grid-column-end: 4;
-  grid-row-start: 3;
-  grid-row-end: 4;
-  background-color: white;
-
+.projectImagesItem9:nth-child(3n + 2) {
+  grid-column: 2 / 4;
 }
 
-.projectImagesItem9:nth-child(2) {
-  grid-column-start: 4;
-  grid-column-end: 6;
-  grid-row-start: 3;
-  grid-row-end: 4;
-  background-color: white;  
+.projectImagesItem9:nth-child(3n) {
+  grid-column: 4 / 6;
 }
 
-.projectImagesItem9:nth-child(3) {
-  grid-column-start: 6;
-  grid-column-end: 8;
-  grid-row-start: 3;
-  grid-row-end: 4;
-  background-color: white;  
+.projectImagesItem9:nth-child(3n + 1) {
+  grid-column: 6 / 8;
 }
-
-.projectImagesItem9:nth-child(4) {
-  grid-column-start: 2;
-  grid-column-end: 4;
-  grid-row-start: 4;
-  grid-row-end: 5;
-  background-color: white;  
-}
-
-.projectImagesItem9:nth-child(5) {
-  grid-column-start: 4;
-  grid-column-end: 6;
-  grid-row-start: 4;
-  grid-row-end: 5;
-  background-color: white;
-}
-.projectImagesItem9:nth-child(6) {
-  grid-column-start: 6;
-  grid-column-end: 8;
-  grid-row-start: 4;
-  grid-row-end: 5;
-}
-
-.projectImagesItem9:nth-child(7) {
-  grid-column-start: 2;
-  grid-column-end: 8;
-  grid-row-start: 1;
-  grid-row-end: 2;
-  opacity: 1;
-}
-
-.projectImagesItem9:nth-child(7):hover {
-  opacity: 0.75;
-}
-
 
 @media only screen and (max-width: 900px) {
-
-  .projectImagesItem9:nth-child(1) {
-    grid-column-start: 1;
-    grid-column-end: 5;
-    grid-row-start: 2;
-    grid-row-end: 3;
-  
-  }
-  
-  .projectImagesItem9:nth-child(2) {
-    grid-column-start: 5;
-    grid-column-end: 9;
-    grid-row-start: 2;
-    grid-row-end: 3;
-    
-  }
-  
-  .projectImagesItem9:nth-child(3) {
-    grid-column-start: 1;
-    grid-column-end: 5;
-    grid-row-start: 3;
-    grid-row-end: 4;
-    
-  }
-  
-  .projectImagesItem9:nth-child(4) {
-    grid-column-start: 5;
-    grid-column-end: 9;
-    grid-row-start: 3;
-    grid-row-end: 4;
-    
-  }
-  
-  .projectImagesItem9:nth-child(5) {
-    grid-column-start: 1;
-    grid-column-end: 5;
-    grid-row-start: 4;
-    grid-row-end: 5;
+  .projectImagesItem9:nth-child(even) {
+    grid-column: 1 / 5;
   }
 
-  .projectImagesItem9:nth-child(6) {
-    grid-column-start: 5;
-    grid-column-end: 9;
-    grid-row-start: 4;
-    grid-row-end: 5;
+  .projectImagesItem9:nth-child(odd) {
+    grid-column: 5 / 9;
   }
-
-  .projectImagesItem9:nth-child(7) {
-    grid-column-start: 1;
-    grid-column-end: 9;
-    grid-row-start: 1;
-    grid-row-end: 2;
-  }
-
 }
 
 /* DRV: Logo id 8 */
@@ -1381,23 +1293,6 @@
     grid-row-start: 4;
     grid-column-start: 1;
     grid-column-end: 9; 
-  }
-}
-
-/* Urmet: Iuvs Plus App id 3 */
-
-.projectImagesItemSafari3:first-child {
-  grid-column-start: 2;
-  grid-column-end: 8;
-  background-color: transparent;
-  box-shadow: none; /* the outline is on the video itself (YoutubeEmbed.css) */
-  outline: none;
-}
-
-@media only screen and (max-width: 900px) {
-  .projectImagesItemSafari3:first-child {
-    grid-column-start: 1;
-    grid-column-end: 9;
   }
 }
 

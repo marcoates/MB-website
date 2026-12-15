@@ -105,6 +105,19 @@
   transition: border-left-color 0.2s ease;
 }
 
+/* A post instead of a video: the LinkedIn mark takes the place of the play triangle. */
+.projectEmbedPlay--post {
+  color: var(--red);
+}
+
+.projectEmbedPlay--post::before {
+  display: none;
+}
+
+.projectEmbedBox:hover .projectEmbedPlay--post {
+  color: var(--lightRed);
+}
+
 .projectEmbedBox:hover .projectEmbedPlay {
   transform: translate(-50%, -50%) scale(1.15);
   background-color: var(--red);

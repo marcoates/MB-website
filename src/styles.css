@@ -105,7 +105,7 @@
   --codingCard: #3c3c3c;        /* body of the Coding card on the home page */
   --codingCardText: #ffffff;
   --controlAccent: #3c3c3c;     /* checkbox */
-  --lockedVeil: #ffffff;        /* veil over the locked education steps */
+  --lockedVeil: #0f0f0f;        /* dark veil over the locked education steps, the same on both themes */
   --logoPlate: transparent;     /* disc behind the company logos */
   --imagePlate: transparent;    /* plate behind portfolio images that have no background */
   --ramp0: var(--lightRed);     /* steps of the education list: the graphic ones from pink to dark red... */
@@ -177,7 +177,6 @@
   --codingCore: #1b1b1b;
   --codingCard: #555555;        /* the Coding card stays grey, lighter than on the light theme so it reads on black */
   --controlAccent: #ff0000;
-  --lockedVeil: #0f0f0f;
   --logoPlate: #ffffff;
   --imagePlate: #fafafa;
   --skillCore: #1b1b1b;
@@ -246,7 +245,8 @@
 .educationListings,
 .AboutMeWorklist,
 .FaqList,
-.project {
+.project,
+.projectSlideshow {
   position: relative;
   isolation: isolate;
 }
@@ -254,7 +254,8 @@
 .educationListings::after,
 .AboutMeWorklist::after,
 .FaqList::after,
-.project::after {
+.project::after,
+.projectSlideshow::after {
   content: "";
   position: absolute;
   inset: 0;

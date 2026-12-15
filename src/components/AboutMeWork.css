@@ -129,6 +129,7 @@
     background-color: var(--labelChip);
     border-radius: 5px;
     text-align: right;
+    white-space: nowrap;
 }
 
 /* The message and the detail panel animate (framer-motion). Drawn above the list in the stacking

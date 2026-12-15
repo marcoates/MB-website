@@ -1,0 +1,133 @@
+/* Slideshow of a project page. The outline and the corners are the ones of every other block
+   (the ring tokens of styles.css); the press of the arrows is in src/animations.css. */
+
+.projectSlideshowItem {
+  grid-column: 2 / 8;
+}
+
+.projectSlideshow {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radiusBlock);
+  box-shadow: var(--ringShadow);
+  outline: var(--ringOutline);
+  outline-offset: -1px;
+  background-color: var(--surface);
+}
+
+.projectSlideshowTrack {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.projectSlideshowImage {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectSlideshowCaption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.projectSlideshowArrow {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--red);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.projectSlideshowArrowRight {
+  right: 18px;
+}
+
+.projectSlideshowArrowLeft {
+  left: 18px;
+  rotate: 180deg;
+}
+
+.projectSlideshowArrow:hover,
+.projectSlideshowArrow:active {
+  background-color: var(--lightRed);
+  color: var(--gray);
+}
+
+.projectSlideshowArrow:focus-visible,
+.projectSlideshowDot:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+.projectSlideshowDots {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background-color: var(--surface);
+}
+
+.projectSlideshowDot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--neutralTint);
+  cursor: pointer;
+  transition: width var(--motion), background-color var(--motion);
+}
+
+.projectSlideshowDotActive {
+  width: 22px;
+  background-color: var(--red);
+}
+
+@media only screen and (max-width: 900px) {
+  .projectSlideshowItem {
+    grid-column: 1 / 9;
+  }
+
+  .projectSlideshow {
+    aspect-ratio: 4 / 3;
+  }
+
+  .projectSlideshowCaption {
+    left: 10px;
+    bottom: 10px;
+    font-size: 0.8rem;
+  }
+
+  .projectSlideshowDots {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  /* on a phone a swipe is enough */
+  .projectSlideshowArrow {
+    display: none;
+  }
+}

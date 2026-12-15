@@ -156,8 +156,8 @@ export const educationDatas = [
     location: "Milan, Italy",
     school: "Working Experience",
     institute: "",
-    graphicTools: ["Blender", "Procreate", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe After Effects", "Sketch", "WordPress", "Elementor"],
-    codingTools: ["HTML", "CSS"],
+    graphicTools: ["Blender", "Procreate", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe After Effects", "Sketch", "Elementor"],
+    codingTools: ["HTML", "CSS", "WordPress"],
     content: [
       "After honing my skills in London, I returned to Italy eager to make an impact.",
       <br key={0} />,
@@ -199,7 +199,7 @@ export const educationDatas = [
       "I revitalized my HTML skills from my Visual Design Diploma, delving into courses like 'The Complete 2023 Web Development Bootcamp' by Angela Yu on Udemy and lots of practice, everyday. It took me a lot of effort, but the need of overcoming obstacles is my gasoline, so I took it as my new mission.",
       <br key={2} />,
       <br key={3} />,
-      "The challenges became opportunities, and my thirst for web knowledge grew. Now, I’m certain about my career shift from Design to Coding. My design background serves as a strong foundation, ready to fuel my passion for building innovative websites and apps.",
+      "This is the level that opened the door of the web. Design came along with me: I already knew how an interface should look and feel, now I was learning how to make it work.",
     ],
   },
  
@@ -220,20 +220,20 @@ export const educationDatas = [
         src={require("../assets/Education-Icon_7.svg").default}
       />
     ),
-    date: "2024 - Now",
+    date: "2024 - 2026",
     location: "Milan, Italy",
     school: "Working Experience",
     institute: "",
     graphicTools: [],
   codingTools: ["Javascript", "React", "Vue", "Templating", "API", "Golang", "NodeJS", "SQL", "Python", "Linux", "Docker", "Kubernetes", "Ansible", "gRPC/Protobuf" ],
     content: [
-      "I currently work at Avid Technology Italian division as a Junior Software Developer, where my professional path has fully transitioned into enterprise software development.",
+      "Front-End had shown me the web, this level showed me everything behind it. From 2024 to 2026 I worked as a Junior Software Developer at Avid Technology, on software made for broadcasters.",
       <br key={0} />,
       <br key={1} />,
-      "In this role, I continue to strengthen my UI and UX skills, applying design principles to complex, production-ready applications. At the same time, I'm expanding my technical scope beyond the front end, gaining hands-on experience with back-end development, Linux-based systems, virtual machines, and containerized environments used in professional software infrastructures.",
+      "I went past the interface and learned the foundations of the back end: APIs and databases, Linux and virtual machines, Docker and containers, and what it takes to keep a product running after its release.",
       <br key={2} />,
       <br key={3} />,
-      "This position represents a key stage in my growth as a software developer, bridging user-centered design with system-level thinking and modern development practices.",
+      "It was the missing piece of the build. Graphic design, front-end and software development, learned one step at a time, are what brought me to my role today: UI/UX Designer & Front-End Developer at Ation Tech.",
     ],
   },
 
@@ -260,13 +260,13 @@ export const educationDatas = [
     graphicTools: ["🔒"],
     codingTools: ["🔒"],
     content: [
-      "From my early days, I’ve been on a quest for knowledge and creativity.",
+      "The next level to unlock. I have already collected some experience points on the back end, but there is still a way to go before I can call it a class of its own.",
       <br key={0} />,
       <br key={1} />,
-      "My educational journey, woven with curiosity and determination, started as a child. Today, I stand as a dynamic designer and developer, driven by an insatiable hunger for learning.",
+      "The goal is to be as comfortable with servers, APIs and databases as I am with an interface, and to take an idea from the first sketch to production on my own.",
       <br key={2} />,
       <br key={3} />,
-      "My aspirations reach beyond Front-End; I aim to delve into Back-End expertise, aspiring to become a versatile Full-Stack professional. Eager to collaborate and innovate, I bring an endless enthusiasm for growth to every endeavor.",
+      "No shortcuts here: practice, curiosity and one quest at a time.",
     ],
   },
 

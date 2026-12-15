@@ -82,17 +82,6 @@ export const graphicTools = [
       rate: "50%",
     },
     {
-      name: "Wordpress",
-      icon: (
-        <img
-          alt="tool-icon-img"
-          className="AboutMeSkillsAndTools-toolIcon2"
-          src={require("../assets/Wordpress-Logo.svg").default}
-        ></img>
-      ),
-      rate: "50%",
-    },
-    {
       name: "Elementor",
       icon: (
         <img

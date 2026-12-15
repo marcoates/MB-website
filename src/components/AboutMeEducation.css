@@ -124,16 +124,15 @@
   color: var(--codingText);
 }
 
-/* The two locked steps lie under a veil (white on the light theme, dark on the dark one):
-   their text takes the colour that is read through it. */
+/* The two locked steps lie under a dark veil, on both themes: their text is white. */
 .itemTitle7 {
   background-color: var(--ramp7);
-  color: var(--text);
+  color: var(--white);
 }
 
 .itemTitle8 {
   background-color: var(--ramp8);
-  color: var(--text);
+  color: var(--white);
 }
 
 /* Their title is drawn above the veil, so it stays readable; avatar and colour stay dimmed under it.

@@ -70,7 +70,7 @@ export const workDatas = [
     title: "UI Designer",
     icon: require("../assets/Bymark_Logo.svg").default,
     position: "Bymark",
-    date: "High School",
+    date: "2016 - 2019",
     location: "Milan, Italy",
     graphicTools: [
       "Adobe Illustrator",
@@ -90,7 +90,7 @@ export const workDatas = [
     title: "Product Designer",
     icon: require("../assets/EA.svg").default,
     position: "European Aerosols",
-    date: "2015 - 2016",
+    date: "2017 - 2024",
     location: "South-Europe",
     graphicTools: [
       "Adobe Illustrator",
@@ -113,8 +113,8 @@ export const workDatas = [
     title: "Photo Retoucher",
     icon: require("../assets/2000Network_Logo.png"),
     position: "2000 Network",
-    date: "2016 - 2023",
-    location: "Milan, Italy",
+    date: "2020 - 2023",
+    location: "Novara, Italy",
     institute: "",
     graphicTools: [
       "Adobe Photoshop",
@@ -133,7 +133,7 @@ export const workDatas = [
     title: "Junior Software Developer",
     icon: require("../assets/Avid_Logo.png"),
     position: "Avid Technology",
-    date: "2024 - Now",
+    date: "2024 - 2026",
     location: "Milan, Italy",
     graphicTools: [
       "Figma"
@@ -145,6 +145,7 @@ export const workDatas = [
       "React",
       "Vue",
       "NodeJS",
+      "Golang",
       "Python",
       "Ansible",
       "Docker",
@@ -153,27 +154,52 @@ export const workDatas = [
       "Linux",
     ],
     content:[
-      "As a Junior Software Developer at Avid Technology, I focus on implementing innovative software and websites with a full-stack perspective, ensuring each project benefits from a unique blend of technical proficiency and design finesse.",
+      "At Avid Technology I moved from design to software development, full time. I worked on the Ation Service Platform, the software that helps support teams look after Avid MediaCentral: mostly on the front end, in Vue, and on some parts of the back-end APIs.",
       <br key={0} />, <br key={1} />,
-      "Part of a dynamic development team, my role is pivotal in creating digital solutions that resonate globally, enhancing the brand's digital footprint with functionality and visual appeal.",
+      "Working side by side with a senior developer I learned how software is built and kept running in real life: Linux servers, virtual machines, containers, releases and maintenance.",
       ]
   },
   {
     id: 7,
+    client: "Ation Tech",
+    title: "UI/UX Designer & Front-End Developer",
+    icon: require("../assets/Ation-Tech_Logo.webp"),
+    position: "Ation Tech",
+    date: "2026 - Now",
+    location: "Remote",
+    graphicTools: [
+      "Figma"
+    ],
+    codingTools: [
+      "HTML",
+      "CSS",
+      "Javascript",
+      "Vue",
+      "Golang",
+      "WordPress",
+    ],
+    content:[
+      "I design and build the interfaces of Ation Tech, the division of Avid Technology that makes automation software for broadcasters and post-production.",
+      <br key={0} />, <br key={1} />,
+      "My work covers both products, Ation Flow and the Service Platform, and the company website: from the user flows and the screens to the front end that goes online. When a feature needs it, I also work on the back end.",
+      <br key={2} />, <br key={3} />,
+      "It is the role where everything I learned along the way comes together: years of design, front-end and software development.",
+      ]
+  },
+  {
+    id: 8,
     client: "",
     title: "Freelance",
     icon: require("../assets/Stondato.png"),
     position: "",
-    date: "2023 - Now",
+    date: "2013 - Now",
     location: "Milan, Italy",
     graphicTools: "",
     codingTools: "",
     content:[
-      "Driven by a fervent zeal for design, I transitioned from a seasoned Freelance Graphic Designer to a Software Developer. My foundation in Graphic Design has sharpened my artistic flair and meticulous attention to detail.",
+      "I have been working with clients and small businesses since 2013, first as a graphic designer and today as a front-end developer too.",
       <br key={0} />, <br key={1} />,
-      "Currently, I'm plunging into the dynamic realm of Coding, armed with a repertoire of cutting-edge Front-End capabilities. My appetite for challenges and unwavering commitment to growth propel me forward; I'm determined to excel and lead in every new arena I venture into.",
-      <br key={2} />, <br key={3} />,
-      "Beyond my current pursuits, I'm continuously enhancing my skills. Together, let's push boundaries and craft innovative solutions!",
+      "Visual identity, interface design and the code behind it can come from the same person: one point of contact, and a result that looks the way it was designed.",
     ]
   },
 ];

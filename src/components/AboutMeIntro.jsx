@@ -68,7 +68,7 @@ function AboutMeIntro() {
             >
               <div className="aboutMeIntro-Box2-ListItemIcon">🔮</div>
               <div className="aboutMeIntro-Box2-ListItemText2">
-                I'm a Software Developer
+                I'm a Front-End Developer
               </div>
             </motion.li>
             <motion.li
@@ -87,7 +87,7 @@ function AboutMeIntro() {
             >
               <div className="aboutMeIntro-Box2-ListItemIcon">🎨</div>
               <div className="aboutMeIntro-Box2-ListItemText3">
-                And I also do Graphic Design
+                And a UI/UX Designer
               </div>
             </motion.li>
           </ul>

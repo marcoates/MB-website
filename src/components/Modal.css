@@ -218,6 +218,32 @@
     color: var(--white);
 }
 
+/* While the message is leaving */
+.popupSend:disabled {
+    transform: none;
+    background-color: transparent;
+    color: var(--accent);
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* The message did not leave: shown above the button, what the visitor wrote stays in the form */
+.popupError {
+    width: 100%;
+    margin-top: 15px;
+    padding: 8px 12px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.popupError a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
 .popupContainerBodySend {
     display: flex;
     gap: 15px;

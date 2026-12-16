@@ -109,4 +109,14 @@
     .privacyPopupBody {
         padding: 20px;
     }
+
+    /* The title stays on one line and does not touch the X */
+    .privacyPopupContainer .popupContainerTopBar {
+        gap: 15px;
+    }
+
+    .privacyPopupContainer .popupTitle {
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
 }

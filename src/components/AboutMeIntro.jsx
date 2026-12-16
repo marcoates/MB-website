@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useMediaQuery } from "@mui/material";
 import { useThemedImage } from "../theme";
 
-const lightMascot = require("../assets/About-Me.gif");
+const lightMascot = require("../assets/About-Me.webp");
 const darkMascot = require("../assets/About-Me.dark.png");
 
 function AboutMeIntro() {

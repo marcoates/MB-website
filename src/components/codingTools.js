@@ -101,6 +101,11 @@ export const codingTools = [
   {
     name: "Golang",
     icon: "",
+    rate: "40%",
+  },
+  {
+    name: "PHP",
+    icon: "",
     rate: "35%",
   },
   {
@@ -119,21 +124,15 @@ export const codingTools = [
       <img
         alt="tool-icon-img"
         className="AboutMeSkillsAndTools-toolIcon2"
-        src={require("../assets/Express_Logo.png")}
+        src={require("../assets/Express_Logo.webp")}
       ></img>
     ),
     rate: "40%",
   },
   {
-    name: "MongoDB",
-    icon: (
-      <img
-        alt="tool-icon-img"
-        className="AboutMeSkillsAndTools-toolIcon2"
-        src={require("../assets/MongoDB_Logo.svg").default}
-      ></img>
-    ),
-    rate: "35%",
+    name: "PostgreSQL",
+    icon: "",
+    rate: "40%",
   },
   {
     name: "Git",

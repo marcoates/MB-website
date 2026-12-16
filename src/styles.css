@@ -237,7 +237,7 @@
   }
 }
 
-/* The rows of the lists and the red veil over a portfolio picture are painted by the browser in
+/* The rows of the lists, the red veil over a portfolio picture and the videos are painted by the browser in
    a layer of their own, AFTER the outline of the block that holds them: their fills and the thin
    lines between the rows would cover the pixel of the outline that lies inside the block (the
    line looked thinner, or notched, along a row under the pointer). That pixel is drawn once
@@ -246,7 +246,8 @@
 .AboutMeWorklist,
 .FaqList,
 .project,
-.projectSlideshow {
+.projectSlideshow,
+.video-responsive {
   position: relative;
   isolation: isolate;
 }
@@ -255,7 +256,8 @@
 .AboutMeWorklist::after,
 .FaqList::after,
 .project::after,
-.projectSlideshow::after {
+.projectSlideshow::after,
+.video-responsive::after {
   content: "";
   position: absolute;
   inset: 0;

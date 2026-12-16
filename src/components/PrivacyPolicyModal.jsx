@@ -4,6 +4,16 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import PolicyIcon from "@mui/icons-material/Policy";
 
+function ExternalLink({ to, children }) {
+  return (
+    <a href={to} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+// The text describes what the website really does: fonts (public/index.html), videos (YoutubeEmbed.jsx),
+// contact form (Modal.js), saved theme (theme.js). If one of them changes, update it here too.
 export default function PrivacyPolicyModal({ isOpen, onClose, trigger }) {
   const [internalOpen, setInternalOpen] = useState(false);
 
@@ -60,117 +70,164 @@ export default function PrivacyPolicyModal({ isOpen, onClose, trigger }) {
 
                 <div className="privacyPopupBody">
                   <p className="privacyLastUpdated">
-                    Last updated: February 15, 2026
+                    Last updated: December 15, 2026
                   </p>
 
                   <section className="privacySection">
-                    <h2>1. Introduction</h2>
+                    <h2>1. In short</h2>
                     <p>
-                      This website is a personal portfolio owned and operated by
-                      Marco Braggion. It is designed to showcase my professional
-                      work and skills. This Privacy Policy explains how I handle
-                      any information collected through this website.
+                      This website is my personal portfolio. It has no cookies,
+                      no analytics and no advertising. The only personal details
+                      I receive are the ones you write in the contact form, and I
+                      use them only to reply to you.
                     </p>
                   </section>
 
                   <section className="privacySection">
-                    <h2>2. Data Controller</h2>
+                    <h2>2. Who is responsible for your data</h2>
                     <p>
                       Marco Braggion
                       <br />
                       Milan, Italy
                       <br />
-                      Email: marco.braggion92@gmail.com
+                      Email:{" "}
+                      <a href="mailto:marco.braggion92@gmail.com">
+                        marco.braggion92@gmail.com
+                      </a>
                     </p>
                   </section>
 
                   <section className="privacySection">
-                    <h2>3. Data Collected via Contact Form</h2>
+                    <h2>3. When you visit the website</h2>
                     <p>
-                      If you use the contact form on this website, the following
-                      information may be collected:
+                      The website is hosted on GitHub Pages, a service of GitHub,
+                      Inc. (USA). GitHub records the IP address of the visitors
+                      for security purposes; I cannot see those records. The
+                      legal basis is the legitimate interest in keeping the
+                      website online and safe. You can read more in{" "}
+                      <ExternalLink to="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+                        GitHub's Privacy Statement
+                      </ExternalLink>
+                      .
                     </p>
+                    <p>
+                      Fonts and pictures are served by this website too: opening
+                      a page does not contact anyone else.
+                    </p>
+                  </section>
+
+                  <section className="privacySection">
+                    <h2>4. When you use the contact form</h2>
+                    <p>I receive what you write in the form:</p>
                     <ul>
                       <li>Name</li>
                       <li>Email address</li>
                       <li>Phone number (optional)</li>
-                      <li>Message content</li>
+                      <li>Message</li>
                     </ul>
                     <p>
-                      This data is collected solely to respond to your inquiry
-                      and is not used for any other purpose, nor shared with
-                      third parties. The contact form is processed via{" "}
-                      <a
-                        href="https://www.emailjs.com/docs/legal/privacy-policy/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      I need it to reply to you, and I use it for nothing else.
+                      The legal basis is your consent, which you give by ticking
+                      the box before sending, and, if you write to me about a
+                      job, the steps needed before an agreement.
+                    </p>
+                    <p>
+                      The message is delivered to my mailbox by{" "}
+                      <ExternalLink to="https://www.emailjs.com/legal/privacy-policy/">
                         EmailJS
-                      </a>
-                      , which acts as a data processor to deliver your message to
-                      my email inbox.
+                      </ExternalLink>
+                      , which works on my behalf, has its servers in the USA and
+                      keeps a copy for up to 30 days. My mailbox is on Gmail, a
+                      service of Google. I do not sell your details or share them
+                      with anyone else.
+                    </p>
+                    <p>
+                      I keep your message as long as our conversation needs it,
+                      then I delete it, or earlier if you ask me to. Using the
+                      form is your choice, but without an email address I cannot
+                      reply.
                     </p>
                   </section>
 
                   <section className="privacySection">
-                    <h2>4. Third-Party Embeds</h2>
+                    <h2>5. Videos</h2>
                     <p>
-                      This website embeds videos from YouTube using the
-                      privacy-enhanced mode (
-                      <code>youtube-nocookie.com</code>). In this mode, YouTube
-                      does not set cookies on your device unless you interact
-                      with the video player. When you play an embedded video,
-                      YouTube's own{" "}
-                      <a
-                        href="https://policies.google.com/privacy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Privacy Policy
-                      </a>{" "}
+                      Some project pages contain a YouTube video. Until you press
+                      play you only see a picture served by this website, and
+                      YouTube is not contacted. When you press play, the video
+                      loads from <code>youtube-nocookie.com</code>, a domain of
+                      YouTube (Google): from that moment Google receives your IP
+                      address and technical information about your browser, and it
+                      may save information on your device. The legal basis is your
+                      consent, which you give by pressing play.{" "}
+                      <ExternalLink to="https://policies.google.com/privacy">
+                        Google's Privacy Policy
+                      </ExternalLink>{" "}
                       applies.
                     </p>
                   </section>
 
                   <section className="privacySection">
-                    <h2>5. Hosting</h2>
+                    <h2>6. Cookies and browser storage</h2>
                     <p>
-                      This website is hosted on GitHub Pages. GitHub may collect
-                      technical information such as IP addresses in their server
-                      logs. For more details, please refer to{" "}
-                      <a
-                        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        GitHub's Privacy Statement
-                      </a>
-                      .
+                      This website does not set cookies. If you switch between
+                      the light and the dark theme, your choice is saved in your
+                      browser so that the website can remember it: it never
+                      leaves your device, and you can remove it by clearing the
+                      data of this website in your browser. This is why you see
+                      no cookie banner here.
                     </p>
                   </section>
 
                   <section className="privacySection">
-                    <h2>6. Cookies</h2>
+                    <h2>7. Links to other websites</h2>
                     <p>
-                      This website does not use its own cookies or analytics
-                      tools. No tracking, profiling, or advertising cookies are
-                      set by this website. Third-party embeds (such as YouTube)
-                      may set cookies only upon user interaction, as described
-                      above.
+                      The links to LinkedIn, Instagram, GitHub, YouTube and to
+                      the websites of my projects load nothing before you click
+                      them. After that, the policies of those websites apply.
                     </p>
                   </section>
 
                   <section className="privacySection">
-                    <h2>7. Your Rights</h2>
+                    <h2>8. Data outside the European Union</h2>
                     <p>
-                      Under the GDPR, you have the right to access, correct, or
-                      delete any personal data I may hold about you (e.g., data
-                      submitted via the contact form). To exercise these rights,
-                      please contact me at{" "}
+                      GitHub, EmailJS and Google may process data in the United
+                      States, with the safeguards required by the GDPR: the
+                      Standard Contractual Clauses approved by the European
+                      Commission and, for GitHub and Google, also the EU-U.S.
+                      Data Privacy Framework.
+                    </p>
+                  </section>
+
+                  <section className="privacySection">
+                    <h2>9. Your rights</h2>
+                    <p>
+                      Under the GDPR you can ask me at any time to see, correct
+                      or delete your data, to limit its use, or to receive a copy
+                      of it. You can also object to its use and withdraw your
+                      consent: what was done before remains valid. Write to me at{" "}
                       <a href="mailto:marco.braggion92@gmail.com">
                         marco.braggion92@gmail.com
-                      </a>
+                      </a>{" "}
+                      and I will reply within one month. No decision about you is
+                      made automatically.
+                    </p>
+                    <p>
+                      If you think that your data is not handled correctly, you
+                      can also complain to the data protection authority of your
+                      country. In Italy it is the{" "}
+                      <ExternalLink to="https://www.garanteprivacy.it">
+                        Garante per la protezione dei dati personali
+                      </ExternalLink>
                       .
+                    </p>
+                  </section>
+
+                  <section className="privacySection">
+                    <h2>10. Changes</h2>
+                    <p>
+                      If something changes in the website, I update this page and
+                      the date at the top.
                     </p>
                   </section>
                 </div>

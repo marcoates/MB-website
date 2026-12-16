@@ -15,7 +15,7 @@ import { useThemedImage } from "../theme";
 // The mascot of the "message sent" view, in the version for the current theme.
 function SentMascot() {
   const src = useThemedImage(
-    require("../assets/At-the-desk.gif"),
+    require("../assets/At-the-desk.webp"),
     require("../assets/At-the-desk.dark.png")
   );
 
@@ -25,12 +25,25 @@ function SentMascot() {
 export default function Modal(props) {
   const [popupClick, popupClickSet] = useState(false);
   const [isSend, setIsSend] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
   const isSmallScreen = useMediaQuery("(max-width:1000px)");
 
-  const sendEmail = (e) => {
+  // "Thanks for your message" appears only when EmailJS confirms that the message has left:
+  // otherwise the form stays open, with what the visitor wrote, and says that something went wrong.
+  const sendEmail = async (e) => {
     e.preventDefault();
-    setIsSend(true);
-    emailjs.sendForm(process.env.REACT_APP_SERVICE_ID, process.env.REACT_APP_TEMPLATE_ID, e.target, process.env.REACT_APP_PUBLIC_KEY)
+    const form = e.target;
+
+    setIsSending(true);
+    setHasFailed(false);
+    try {
+      await emailjs.sendForm(process.env.REACT_APP_SERVICE_ID, process.env.REACT_APP_TEMPLATE_ID, form, process.env.REACT_APP_PUBLIC_KEY);
+      setIsSend(true);
+    } catch (error) {
+      setHasFailed(true);
+    }
+    setIsSending(false);
   };
 
   return (
@@ -138,30 +151,38 @@ export default function Modal(props) {
                         name="user_name"
                         rows="1"
                         placeholder="Name"
+                        autoComplete="name"
+                        maxLength="100"
+                        required
                       ></input>
                     </div>
                     <div className="poupTextAreaContainer">
                       <EmailIcon fontSize="small" className="popupIcon" />
                       <input
-                      type="text"
+                      type="email"
                         className="popupTextArea"
                         id="2"
                         name="user_email"
                         rows="1"
                         cols="50"
                         placeholder="Email"
+                        autoComplete="email"
+                        maxLength="254"
+                        required
                       ></input>
                     </div>
                     <div className="poupTextAreaContainer">
                       <LocalPhoneIcon fontSize="small" className="popupIcon" />
                       <input
-                      type="text"
+                      type="tel"
                         className="popupTextArea"
                         id="3"
                         name="user_phone"
                         rows="1"
                         cols="50"
-                        placeholder="Phone number"
+                        placeholder="Phone number (optional)"
+                        autoComplete="tel"
+                        maxLength="30"
                       ></input>
                     </div>
                     <textarea
@@ -171,12 +192,14 @@ export default function Modal(props) {
                       rows="4"
                       cols="50"
                       placeholder="Message"
+                      maxLength="5000"
+                      required
                     ></textarea>
                     <div className="checkboxContainer">
-                      <input type="checkbox" style={{height: isSmallScreen && "25px", width: isSmallScreen && "25px"}}></input>
-                      <label>
-                        I consent to having this website store my submitted
-                        information so they can respond to my inquiry. See the{" "}
+                      <input type="checkbox" id="privacyConsent" required style={{height: isSmallScreen && "25px", width: isSmallScreen && "25px"}}></input>
+                      <label htmlFor="privacyConsent">
+                        I agree that my details are used to reply to my message,
+                        as explained in the{" "}
                         <PrivacyPolicyModal
                           trigger={
                             <button type="button" className="privacyLinkButton">
@@ -186,7 +209,15 @@ export default function Modal(props) {
                         />.
                       </label>
                     </div>
-                    <button className="popupSend">SEND</button>
+                    {hasFailed ? (
+                      <p className="popupError" role="alert">
+                        Your message was not sent. Please try again, or write to me at{" "}
+                        <a href="mailto:marco.braggion92@gmail.com">marco.braggion92@gmail.com</a>.
+                      </p>
+                    ) : null}
+                    <button className="popupSend" disabled={isSending}>
+                      {isSending ? "SENDING..." : "SEND"}
+                    </button>
                   </form>
                 </div>
               </motion.div>}

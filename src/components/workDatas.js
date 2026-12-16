@@ -47,7 +47,7 @@ export const workDatas = [
     id: 2,
     client: "Overmind",
     title: "Graphic Designer",
-    icon: require("../assets/Overmind_Logo.png"),
+    icon: require("../assets/Overmind_Logo.webp"),
     position: "Overmind",
     date: "2016",
     location: "Milan, Italy",

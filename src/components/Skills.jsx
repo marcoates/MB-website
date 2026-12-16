@@ -31,7 +31,7 @@ const skills = [
   {
     id: 5,
     title: "Back-End",
-    score: 40,
+    score: 45,
   },
 ];
 

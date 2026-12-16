@@ -5,7 +5,7 @@ import YoutubeEmbed from "./YoutubeEmbed";
 import ProjectSlideshow from "./ProjectSlideshow";
 
 // The top of a project page, in this order: slideshow, YouTube video ("youtube" in projects.js:
-// the id of the video), pictures, video files. A project can have any of them.
+// the id of the video and its cover), pictures, video files. A project can have any of them.
 function ProjectImages(props) {
   return (
     <div className="projectImagesContainer">
@@ -24,7 +24,11 @@ function ProjectImages(props) {
             ) : null}
             {item.youtube ? (
               <div className="projectYoutubeItem">
-                <YoutubeEmbed embedId={item.youtube} />
+                <YoutubeEmbed
+                  embedId={item.youtube.id}
+                  cover={item.youtube.cover}
+                  title={item.title}
+                />
               </div>
             ) : null}
             {item.images.map((img, i) => (

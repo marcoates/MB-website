@@ -5,7 +5,7 @@ import { useThemedImage } from "../theme";
 
 function Intro() {
   const mascot = useThemedImage(
-    require("../assets/Laptop-Run.gif"),
+    require("../assets/Laptop-Run.webp"),
     require("../assets/Laptop-Run.dark.png")
   );
 

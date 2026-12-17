@@ -6,6 +6,22 @@ import ProjectsInfoBar from "../components/ProjectsInfoBar";
 import Portfolio from "../components/Portfolio";
 import ProjectEmbeds from "../components/ProjectEmbeds";
 
+// In projects.js the paragraphs of a description are separated by <br />. Here they become real
+// paragraphs, so the two columns of the text (styles.css) never split one.
+function paragraphsOf(description) {
+  const paragraphs = [[]];
+
+  description.forEach((part) => {
+    if (part.type === "br") {
+      paragraphs.push([]);
+    } else {
+      paragraphs[paragraphs.length - 1].push(part);
+    }
+  });
+
+  return paragraphs.filter((parts) => parts.length > 0);
+}
+
 export function Project() {
 
   const { name } = useParams();
@@ -28,9 +44,11 @@ export function Project() {
 
         <ProjectsInfoBar name={name} />
 
-        <p className="projectInfoBarDescription">
-          {project.description}
-        </p>
+        <div className="projectInfoBarDescription">
+          {paragraphsOf(project.description).map((parts, index) => (
+            <p key={index}>{parts}</p>
+          ))}
+        </div>
 
       </div>
 

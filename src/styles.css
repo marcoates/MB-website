@@ -27,7 +27,7 @@
 
   --pageBgTop: #e9e3e4;         /* page background (a warm grey: it sits well with the pink and the red) */
   --pageBgBottom: #e9e3e4;
-  --pageDot: #3c3c3c07;         /* the dots of the comic-book screen on the page background: barely there */
+  --pageDot: #3c3c3c0c;         /* the dots of the comic-book screen on the page background: faint */
   --surface: #ffffff;           /* cards, panels, lists */
   --surfaceImage: none;
   --inputBg: #ffffff;           /* form fields */
@@ -108,6 +108,7 @@
   --lockedVeil: #0f0f0f;        /* dark veil over the locked education steps, the same on both themes */
   --logoPlate: transparent;     /* disc behind the company logos */
   --imagePlate: transparent;    /* plate behind portfolio images that have no background */
+  --projectColumn: min(calc(75% - 6px), 1400px); /* width of a project page: pictures, links, title and text */
   --ramp0: var(--lightRed);     /* steps of the education list: the graphic ones from pink to dark red... */
   --ramp1: var(--midLightRed);
   --ramp2: #f25a6c;
@@ -126,7 +127,7 @@
 
   --pageBgTop: #0f0f0f;
   --pageBgBottom: #0f0f0f;
-  --pageDot: #ffffff05;
+  --pageDot: #ffffff09;
   --surface: #202020;
   --inputBg: #121212;
   --textDefault: #f5f1f1;
@@ -377,18 +378,41 @@ input[type='checkbox'] {
 }
 
 .projectInfoBarTitle {
+    width: var(--projectColumn);
+    margin: 0 auto;
     color: var(--text);
-    padding: 100px 25px 0px 25px;
+    padding: 100px 0px 0px 0px;
     text-shadow: .06em .06em var(--titleShadow);
 }
 
+/* The text of a project. When there is room it goes on two columns: on a single one, as wide as the
+   pictures, a line would have more than 200 letters. A paragraph always stays in one piece. */
 .projectInfoBarDescription {
-  padding: 0px 25px;
+  width: var(--projectColumn);
+  margin: 0 auto;
+  columns: 340px 2;
+  column-gap: 50px;
   color: var(--text);
+}
+
+.projectInfoBarDescription p {
+  margin-bottom: 20px;
+  break-inside: avoid;
+}
+
+.projectInfoBarDescription p:last-child {
+  margin-bottom: 0;
 }
 
 /* GLOBAL [[[[[[[[[[Responsive]]]]]]]]]] */
 
+
+/* From here down the pictures of a project go one per row (ProjectImages.jsx) */
+@media only screen and (max-width: 900px) {
+  :root {
+    --projectColumn: 100%;
+  }
+}
 
 @media only screen and (max-width: 1000px) {
 
@@ -405,11 +429,6 @@ input[type='checkbox'] {
   color: var(--text);
   padding: 50px 0px 0px 0px;
   text-shadow: .06em .06em var(--titleShadow);
-}
-
-.projectInfoBarDescription {
-padding: 0px;
-color: var(--text);
 }
 
 .projectInfoBarDescription a{

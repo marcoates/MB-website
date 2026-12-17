@@ -1,10 +1,6 @@
 /* Slideshow of a project page. The outline and the corners are the ones of every other block
    (the ring tokens of styles.css); the press of the arrows is in src/animations.css. */
 
-.projectSlideshowItem {
-  grid-column: 2 / 8;
-}
-
 .projectSlideshow {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -107,10 +103,6 @@
 }
 
 @media only screen and (max-width: 900px) {
-  .projectSlideshowItem {
-    grid-column: 1 / 9;
-  }
-
   .projectSlideshow {
     aspect-ratio: 4 / 3;
   }

@@ -1,12 +1,8 @@
+/* As wide as the pictures of the project (--projectColumn in styles.css) */
 .projectsInfoBarContainer{
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 25px 50px;
-    padding: 25px;
+    width: var(--projectColumn);
+    margin: 0 auto;
+    padding: 25px 0px;
 }
 
 .projectInfoBarElement {
@@ -121,17 +117,3 @@ color: var(--chipIcon);
     flex-wrap: wrap;
     gap: 25px;
 }
-
-@media only screen and (max-width: 900px) {
-    .projectsInfoBarContainer{
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 25px 50px;
-        padding: 25px 0px;
-    }
-
-    
-  }

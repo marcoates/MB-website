@@ -1,34 +1,11 @@
+/* Three links per row, as wide as the pictures above them (--projectColumn in styles.css). */
 .projectEmbedsContainer {
-  width: 100%;
+  width: var(--projectColumn);
+  margin: 13px auto 0; /* with the space of .projectContainer it makes the 25px of the pictures */
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch; /* the cards of a row are equally tall */
   gap: 25px;
-}
-
-.projectEmbedCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Prima card di ogni riga: colonne 2-3 */
-.projectEmbedCard:nth-child(3n+1) {
-  grid-column-start: 2;
-  grid-column-end: 4;
-}
-
-/* Seconda card di ogni riga: colonne 4-5 */
-.projectEmbedCard:nth-child(3n+2) {
-  grid-column-start: 4;
-  grid-column-end: 6;
-}
-
-/* Terza card di ogni riga: colonne 6-7 */
-.projectEmbedCard:nth-child(3n) {
-  grid-column-start: 6;
-  grid-column-end: 8;
 }
 
 /* A link to a video: an outlined block like the cards of the site.
@@ -134,17 +111,8 @@
 
 @media only screen and (max-width: 900px) {
   .projectEmbedsContainer {
-    grid-template-columns: repeat(8, 1fr);
+    margin-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    margin: 30px 0;
   }
-
-  /* Reset grid columns for all positions to full width */
-  .projectEmbedCard:nth-child(3n+1),
-  .projectEmbedCard:nth-child(3n+2),
-  .projectEmbedCard:nth-child(3n) {
-    grid-column-start: 1;
-    grid-column-end: 9;
-  }
-
 }

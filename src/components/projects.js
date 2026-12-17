@@ -1,5 +1,17 @@
 import { Link } from "react-router-dom";
 
+// The pictures of a project ("images") are written as rows, from top to bottom:
+//
+//   picture                          one picture, as wide as the page
+//   [picture, picture]               side by side, all with the same height
+//   [picture, [picture, picture]]    one picture next to two, one above the other
+//
+// A picture is { src, ratio }, a video is { video, ratio }. The ratio is the width / height of the file:
+// with it the page keeps the right space while the picture is loading. The widths are calculated from the
+// ratios, so nothing is ever cropped and there is no CSS to write (see ProjectImages.jsx).
+//
+// "cutout: true" is for a figure on a transparent background: it has no outline and stands on the page
+// (on a light plate in the dark theme).
 export const projects = [
   {
     id: 24,
@@ -10,10 +22,9 @@ export const projects = [
     client: "Avid Technology",
     avatar: [require("../assets/Ation-Flow_Avatar.webp")],
     images: [
-      require("../assets/Ation-Flow_Homepage.webp"),
-      require("../assets/Ation-Flow_Case-Studies.webp"),
+      { src: require("../assets/Ation-Flow_Homepage.webp"), ratio: 2160 / 1110 },
+      { src: require("../assets/Ation-Flow_Case-Studies.webp"), ratio: 2160 / 1116 },
     ],
-    videos: [],
     embeds: [
       {
         url: "https://www.youtube.com/live/YjeigoVSguw",
@@ -64,11 +75,12 @@ export const projects = [
     client: "Avid Technology",
     avatar: [require("../assets/Ation-Tech-Service-Platform_Avatar.webp")],
     images: [
-      require("../assets/Ation-Tech-Service-Platform_Homepage.webp"),
-      require("../assets/Ation-Tech-Service-Platform_Results.webp"),
-      require("../assets/Ation-Tech-Service-Platform_Impact.webp"),
+      { src: require("../assets/Ation-Tech-Service-Platform_Homepage.webp"), ratio: 2160 / 1110 },
+      [
+        { src: require("../assets/Ation-Tech-Service-Platform_Results.webp"), ratio: 2160 / 1154 },
+        { src: require("../assets/Ation-Tech-Service-Platform_Impact.webp"), ratio: 2160 / 1154 },
+      ],
     ],
-    videos: [],
     embeds: [
       {
         url: "https://www.linkedin.com/posts/ation-tech_the-future-of-broadcast-automation-activity-7406996601010864128-AE_K",
@@ -117,12 +129,13 @@ export const projects = [
     client: "Avid Technology",
     avatar: [require("../assets/Ation-Website_Avatar.webp")],
     images: [
-      require("../assets/Ation-Website_Homepage.webp"),
-      require("../assets/Ation-Website_Products.webp"),
-      require("../assets/Ation-Website_About.webp"),
-      require("../assets/Ation-Website_Case-Studies.webp"),
+      { src: require("../assets/Ation-Website_Homepage.webp"), ratio: 2160 / 1110 },
+      { src: require("../assets/Ation-Website_Products.webp"), ratio: 2160 / 1357 },
+      [
+        { src: require("../assets/Ation-Website_About.webp"), ratio: 2160 / 1154 },
+        { src: require("../assets/Ation-Website_Case-Studies.webp"), ratio: 2160 / 1154 },
+      ],
     ],
-    videos: [],
     graphicToolsUsed: ["Figma"],
     codingToolsUsed: ["WordPress", "HTML", "CSS", "Javascript"],
     description: [
@@ -161,10 +174,11 @@ export const projects = [
       { image: require("../assets/YSBR-Website_Kitesurf-Story.webp"), caption: "Kitesurf school" },
     ],
     images: [
-      require("../assets/YSBR-Website_Kitesurf.webp"),
-      require("../assets/YSBR-Website_Phones.webp"),
+      [
+        { src: require("../assets/YSBR-Website_Kitesurf.webp"), ratio: 1320 / 897 },
+        { src: require("../assets/YSBR-Website_Phones.webp"), ratio: 2160 / 1468 },
+      ],
     ],
-    videos: [],
     graphicToolsUsed: [],
     codingToolsUsed: ["React", "Javascript", "HTML", "CSS", "Vite", "Framer Motion", "Git"],
     description: [
@@ -190,10 +204,12 @@ export const projects = [
     client: "YSBR",
     avatar: [require("../assets/YSBR-Logo_Pattern.webp")],
     images: [
-      require("../assets/YSBR-Logo_Negative.webp"),
-      require("../assets/YSBR-Logo_Positive.webp"),
-      require("../assets/YSBR-Logo_Pattern.webp"),
-      require("../assets/YSBR-Website_Home-Sea.webp"),
+      { src: require("../assets/YSBR-Logo_Negative.webp"), ratio: 2160 / 1080 },
+      [
+        { src: require("../assets/YSBR-Logo_Positive.webp"), ratio: 1400 / 900 },
+        { src: require("../assets/YSBR-Logo_Pattern.webp"), ratio: 1400 / 900 },
+      ],
+      { src: require("../assets/YSBR-Website_Home-Sea.webp"), ratio: 1800 / 1092 },
     ],
     graphicToolsUsed: ["Adobe Illustrator"],
     codingToolsUsed: [],
@@ -224,11 +240,15 @@ export const projects = [
     client: "European Aerosols",
     avatar: [require("../assets/covers/Ruco_AD_Avatar.webp")],
     images: [
-      require("../assets/Ruco_AD_Links.webp"),
-      require("../assets/Ruco_AD_Graphic.webp"),
-      require("../assets/Ruco_AD_Mockup.webp"),
+      [
+        { src: require("../assets/Ruco_AD_Graphic.webp"), ratio: 2000 / 1356 },
+        { src: require("../assets/Ruco_AD_Mockup.webp"), ratio: 2000 / 2000 },
+      ],
+      [
+        { src: require("../assets/Ruco_AD_Links.webp"), ratio: 2000 / 2828, cutout: true },
+        { video: require("../assets/Ruco_AD_Video.mov"), ratio: 1576 / 1078 },
+      ],
     ],
-    videos: [require("../assets/Ruco_AD_Video.mov")],
     graphicToolsUsed: ["Adobe Photoshop", "Adobe InDesign"],
     codingToolsUsed: [],
     description: [
@@ -250,12 +270,16 @@ export const projects = [
     client: "YSBR",
     avatar: [require("../assets/covers/YSBR_Alien-Surfer_Mockup-08.webp")],
     images: [
-      require("../assets/YSBR_Alien-Surfer_Mockup-01.webp"),
-      require("../assets/YSBR_Alien-Surfer_Mockup-02.webp"),
-      require("../assets/YSBR_Alien-Surfer_Mockup-03.webp"),
-      require("../assets/YSBR_Alien-Surfer_Mockup-04.webp"),
-      require("../assets/YSBR_Alien-Surfer_Mockup-07.webp"),
-      require("../assets/YSBR_Alien-Surfer_Mockup-08.webp"),
+      [
+        { src: require("../assets/YSBR_Alien-Surfer_Mockup-08.webp"), ratio: 2000 / 1812 },
+        { src: require("../assets/YSBR_Alien-Surfer_Mockup-07.webp"), ratio: 2000 / 1811 },
+      ],
+      [
+        { src: require("../assets/YSBR_Alien-Surfer_Mockup-01.webp"), ratio: 1628 / 2442 },
+        { src: require("../assets/YSBR_Alien-Surfer_Mockup-02.webp"), ratio: 1628 / 2442 },
+        { src: require("../assets/YSBR_Alien-Surfer_Mockup-03.webp"), ratio: 1628 / 2442 },
+        { src: require("../assets/YSBR_Alien-Surfer_Mockup-04.webp"), ratio: 1628 / 2442 },
+      ],
     ],
     graphicToolsUsed: ["Procreate", "Adobe Illustrator"],
     codingToolsUsed: [],
@@ -286,11 +310,12 @@ export const projects = [
     client: "YSBR",
     avatar: [require("../assets/covers/YSBR_Dripping-B_W_Flag_Rendering.webp")],
     images: [
-      require("../assets/YSBR_Dripping-B:W:Flag.webp"),
-      require("../assets/YSBR_Dripping-B_W_Flag_Rendering.webp"),
-      require("../assets/YSBR_Dripping-B_W_Flag_Mockup.webp"),
+      [
+        { src: require("../assets/YSBR_Dripping-B:W:Flag.webp"), ratio: 698 / 1700, cutout: true },
+        { video: require("../assets/YSBR_Dripping-B:W:Flag_Still-Life-Video.mov"), ratio: 530 / 942 },
+        { src: require("../assets/YSBR_Dripping-B_W_Flag_Rendering.webp"), ratio: 596 / 950 },
+      ],
     ],
-    videos: [require("../assets/YSBR_Dripping-B:W:Flag_Still-Life-Video.mov")],
     graphicToolsUsed: ["Procreate", "Adobe Illustrator"],
     codingToolsUsed: [],
     description: [
@@ -317,14 +342,18 @@ export const projects = [
     client: "European Aerosols",
     avatar: [require("../assets/covers/Rendering-Avatar.webp")],
     images: [
-      require("../assets/Can-Rendering.webp"),
-      require("../assets/Montana-Can.webp"),
-      require("../assets/MONTANA_Rendering-1.webp"),
-      require("../assets/MONTANA_Rendering-2.webp"),
-      require("../assets/MONTANA-CAN-RACK-1METER-00.webp"),
-      require("../assets/Rendering-Mockup-1.webp"),
-      require("../assets/Rendering-Mockup-3.webp"),
-      require("../assets/Rendering-Mockup-2.webp"),
+      { src: require("../assets/Rendering-Mockup-2.webp"), ratio: 2000 / 1335 },
+      [
+        { src: require("../assets/MONTANA-CAN-RACK-1METER-00.webp"), ratio: 1000 / 1500 },
+        { src: require("../assets/MONTANA_Rendering-2.webp"), ratio: 2000 / 4097, cutout: true },
+        { src: require("../assets/MONTANA_Rendering-1.webp"), ratio: 2000 / 4097, cutout: true },
+        { src: require("../assets/Montana-Can.webp"), ratio: 998 / 2266 },
+        { src: require("../assets/Can-Rendering.webp"), ratio: 2000 / 1999, cutout: true },
+      ],
+      [
+        { src: require("../assets/Rendering-Mockup-1.webp"), ratio: 2000 / 1299 },
+        { src: require("../assets/Rendering-Mockup-3.webp"), ratio: 2000 / 1500 },
+      ],
     ],
     graphicToolsUsed: ["Adobe Illustrator"],
     codingToolsUsed: [],
@@ -335,7 +364,7 @@ export const projects = [
       "The essence of these renderings lies in their ability to visualize display projects within a shop context, complete with associated merchandise and marketing materials.",
       <br key={2} />,
       <br key={3} />,
-      "The graphical representations are meticulously designed to present products as they would appear in an actual retail setting or exhibition. This approach allows for an effective and realistic way of presenting projects to clients.",
+      "The graphical representations are meticulously designed to present products as they would appear in an actual retail setting or exhibition. This approach allows for an effective and realistic way of presenting projects to clients. ",
       "While maintaining a keen eye on detail, the renderings are crafted to emphasize key aspects such as product colors and the overall coherence of the display, ensuring that the focus remains on the most crucial elements of the project.",
       <br key={6} />,
       <br key={7} />,
@@ -355,12 +384,16 @@ export const projects = [
     client: "JAT",
     avatar: [require("../assets/covers/JAT-Website-2.webp")],
     images: [
-      require("../assets/JAT_logo&claim.svg").default,
-      require("../assets/JAT_logo_B&W-Positive.svg").default,
-      require("../assets/JAT_logo_B&W-Negative.svg").default,
-      require("../assets/JAT-Website.webp"),
-      require("../assets/JAT-Website-1.webp"),
-      require("../assets/JAT_Pattern.png"),
+      { src: require("../assets/JAT-Website.webp"), ratio: 2000 / 1018 },
+      [
+        { src: require("../assets/JAT-Website-1.webp"), ratio: 2000 / 1017 },
+        { src: require("../assets/JAT_Pattern.png"), ratio: 1366 / 768 },
+      ],
+      [
+        { src: require("../assets/JAT_logo_B&W-Positive.svg").default, ratio: 1180 / 679, cutout: true },
+        { src: require("../assets/JAT_logo_B&W-Negative.svg").default, ratio: 1180 / 679 },
+        { src: require("../assets/JAT_logo&claim.svg").default, ratio: 1180 / 863, cutout: true },
+      ],
     ],
     graphicToolsUsed: ["Adobe Illustrator"],
     codingToolsUsed: ["HTML", "CSS", "Javascript", "React"],
@@ -396,13 +429,19 @@ export const projects = [
     client: "ABKC American Bully Kennel Club",
     avatar: [require("../assets/covers/Tattoed-Pit-photo-1.webp")],
     images: [
-      require("../assets/Tattoed-Pit.webp"),
-      require("../assets/Gladiator-Pit.webp"),
-      require("../assets/Tattoed-Pit-photo-1.webp"),
-      require("../assets/Tattoed-Pit-photo-2.webp"),
-      require("../assets/Tattoed-Pit-mug-mockup.webp"),
-      require("../assets/Gladiator-Pit-photo-1.webp"),
-      require("../assets/Gladiator-Pit-photo-2.webp"),
+      [
+        { src: require("../assets/Tattoed-Pit.webp"), ratio: 1382 / 1504 },
+        { src: require("../assets/Gladiator-Pit.webp"), ratio: 1258 / 1422 },
+      ],
+      [
+        { src: require("../assets/Tattoed-Pit-photo-1.webp"), ratio: 1536 / 1536 },
+        { src: require("../assets/Tattoed-Pit-photo-2.webp"), ratio: 1365 / 2048 },
+        { src: require("../assets/Tattoed-Pit-mug-mockup.webp"), ratio: 776 / 648 },
+      ],
+      [
+        { src: require("../assets/Gladiator-Pit-photo-1.webp"), ratio: 1086 / 724 },
+        { src: require("../assets/Gladiator-Pit-photo-2.webp"), ratio: 1086 / 724 },
+      ],
     ],
     graphicToolsUsed: ["Procreate", "Adobe Illustrator"],
     codingToolsUsed: [],
@@ -429,8 +468,10 @@ export const projects = [
     client: "European Aerosols",
     avatar: [require("../assets/covers/Il-Ritocco-Muri_Mockup.webp")],
     images: [
-      require("../assets/Il-Ritocco-Muri_Mockup.webp"),
-      require("../assets/Il-Ritocco-Muri-Label.webp"),
+      [
+        { src: require("../assets/Il-Ritocco-Muri_Mockup.webp"), ratio: 1448 / 2048 },
+        { src: require("../assets/Il-Ritocco-Muri-Label.webp"), ratio: 1536 / 1048 },
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",
@@ -456,12 +497,12 @@ export const projects = [
     tag: ["Branding"],
     client: "European Aerosols",
     avatar: [require("../assets/covers/Il-Coprimacchie_Mockup.webp")],
-    logoImages: [],
     images: [
-      require("../assets/Il-Coprimacchie_Mockup.webp"),
-      require("../assets/Il-Coprimacchie_Label.webp"),
+      [
+        { src: require("../assets/Il-Coprimacchie_Mockup.webp"), ratio: 1536 / 1536 },
+        { src: require("../assets/Il-Coprimacchie_Label.webp"), ratio: 1536 / 1196 },
+      ],
     ],
-    biggerImages: [],
     graphicToolsUsed: [
       "Adobe Illustrator",
       "Adobe InDesign",
@@ -472,7 +513,7 @@ export const projects = [
       "The design goal for this project was to create an eye-catching and informative label for Dupli-Color’s “Il Copri Macchie” spray product, which is a white paint that isolates and covers any type of stain on the wall, in order to prepare the surface to be painted.",
       <br key={0} />,
       <br key={1} />,
-      "To achieve this, a logo icon was created to represent the “Macchia Block” formula, which effectively make this paint able to blocks stains and even mold from returning on surfaces.",
+      "To achieve this, a logo icon was created to represent the “Macchia Block” formula, which effectively makes this paint able to block stains and even keeps mold from returning on surfaces.",
       <br key={2} />,
       <br key={3} />,
       "Relevant images were also used on the label to complement the information provided together with the design that puts all the answers customers may need directly on the facing of the products.",
@@ -488,14 +529,16 @@ export const projects = [
     client: "Breis Beats",
     avatar: [require("../assets/covers/Breis-Logo_Negative.webp")],
     images: [
-      require("../assets/Breis-Logo_Positive.png"),
-      require("../assets/Breis-Logo_Negative.webp"),
-      [require("../assets/Breis_Youtube.webp")],
+      [
+        { src: require("../assets/Breis-Logo_Positive.png"), ratio: 1536 / 938, cutout: true },
+        { src: require("../assets/Breis-Logo_Negative.webp"), ratio: 1536 / 938 },
+      ],
+      { src: require("../assets/Breis_Youtube.webp"), ratio: 1233 / 598 },
     ],
     graphicToolsUsed: ["Procreate", "Adobe Illustrator"],
     codingToolsUsed: [],
     description: [
-      "I recently had the pleasure of creating a logo for my friend Breis, who produces some seriously sick rap beats.He wanted a simple, signature logo that would be easily recognizable, so I took his signature and transformed it into a sleek design using Adobe Illustrator.",
+      "I recently had the pleasure of creating a logo for my friend Breis, who produces some seriously sick rap beats. He wanted a simple, signature logo that would be easily recognizable, so I took his signature and transformed it into a sleek design using Adobe Illustrator.",
       <br key={0} />,
       <br key={1} />,
       "If you’re curious to see the final product in action, ",
@@ -515,13 +558,19 @@ export const projects = [
     client: "Green Magic",
     avatar: [require("../assets/CBD-Packaging-llustrations_Avatar.webp")],
     images: [
-      require("../assets/CBD-Packaging-llustrations_Multiple_Mockup.webp"),
-      require("../assets/CBD-Packaging-llustrations_Mockup-Single-Lemon.webp"),
-      require("../assets/CBD-Packaging-llustrations_Mockup-Single-Strawberry.webp"),
-      require("../assets/CBD-Packaging-llustrations_Mockup-Single-Gorilla.webp"),
-      require("../assets/CBD-Packaging-llustrations_Mockup-Single-Doctor-Seed.webp"),
-      require("../assets/CBD-Packaging-llustrations_Mockup-Single-Trinciato.webp"),
-      require("../assets/CBD-Packaging-llustrations_Mockup-Single-Back.webp"),
+      [
+        { src: require("../assets/CBD-Packaging-llustrations_Multiple_Mockup.webp"), ratio: 2000 / 2000 },
+        [
+          { src: require("../assets/CBD-Packaging-llustrations_Mockup-Single-Gorilla.webp"), ratio: 1000 / 1000 },
+          { src: require("../assets/CBD-Packaging-llustrations_Mockup-Single-Doctor-Seed.webp"), ratio: 1000 / 1000 },
+        ],
+      ],
+      [
+        { src: require("../assets/CBD-Packaging-llustrations_Mockup-Single-Lemon.webp"), ratio: 1000 / 1000 },
+        { src: require("../assets/CBD-Packaging-llustrations_Mockup-Single-Strawberry.webp"), ratio: 1000 / 1000 },
+        { src: require("../assets/CBD-Packaging-llustrations_Mockup-Single-Trinciato.webp"), ratio: 1000 / 1000 },
+        { src: require("../assets/CBD-Packaging-llustrations_Mockup-Single-Back.webp"), ratio: 1000 / 1000 },
+      ],
     ],
     graphicToolsUsed: ["Procreate", "Adobe Illustrator"],
     codingToolsUsed: [],
@@ -549,12 +598,16 @@ export const projects = [
       cover: require("../assets/Paola&Filippo_Video-Cover.webp"),
     },
     images: [
-      require("../assets/Paola&Filippo_Postman_3-4_Walking.webp"),
-      require("../assets/Paola&Filippo_Postman_3-4_Putting-Letter.webp"),
-      require("../assets/Paola&Filippo_Postman_3-4_Surprised.webp"),
-      require("../assets/Paola&Filippo_Post-Box_Rotation.webp"),
-      require("../assets/Paola&Filippo_Post-Box_Rotation-2.webp"),
-      require("../assets/Paola&Filippo_Invitation-Title-Animation.webp"),
+      [
+        { src: require("../assets/Paola&Filippo_Postman_3-4_Walking.webp"), ratio: 720 / 510 },
+        { src: require("../assets/Paola&Filippo_Postman_3-4_Putting-Letter.webp"), ratio: 720 / 510 },
+        { src: require("../assets/Paola&Filippo_Postman_3-4_Surprised.webp"), ratio: 720 / 510 },
+      ],
+      [
+        { src: require("../assets/Paola&Filippo_Post-Box_Rotation.webp"), ratio: 720 / 510 },
+        { src: require("../assets/Paola&Filippo_Post-Box_Rotation-2.webp"), ratio: 720 / 510 },
+        { src: require("../assets/Paola&Filippo_Invitation-Title-Animation.webp"), ratio: 720 / 510 },
+      ],
     ],
     graphicToolsUsed: ["Adobe Illustrator", "Adobe After Effects"],
     codingToolsUsed: [],
@@ -581,12 +634,18 @@ export const projects = [
     client: "DRV Trasporti",
     avatar: [require("../assets/covers/DRV_Logo.webp")],
     images: [
-      require("../assets/DRV-Mockup-1.webp"),
-      require("../assets/DRV_Logo.png"),
-      require("../assets/DRV-Mockup-2.webp"),
-      require("../assets/DRV-Photo-1.webp"),
-      require("../assets/DRV-Photo-2.webp"),
-      require("../assets/DRV-Photo-3.jpeg"),
+      [
+        { src: require("../assets/DRV_Logo.png"), ratio: 1536 / 1101, cutout: true },
+        { src: require("../assets/DRV-Mockup-2.webp"), ratio: 802 / 370, cutout: true },
+      ],
+      [
+        { src: require("../assets/DRV-Mockup-1.webp"), ratio: 1500 / 1101 },
+        { src: require("../assets/DRV-Photo-3.jpeg"), ratio: 1536 / 2048 },
+      ],
+      [
+        { src: require("../assets/DRV-Photo-2.webp"), ratio: 1536 / 1152 },
+        { src: require("../assets/DRV-Photo-1.webp"), ratio: 1536 / 1152 },
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",
@@ -611,11 +670,17 @@ export const projects = [
     client: "European Aerosols",
     avatar: [require("../assets/covers/All-Season-Flyer-Mockup-1.webp")],
     images: [
-      require("../assets/All-Season-Flyer-Mockup-1.webp"),
-      require("../assets/All-Season-Flyer-Mockup-2.webp"),
-      require("../assets/All-Season-Flyer-Mockup-3.webp"),
-      require("../assets/All-Season_Rendering.webp"),
-      require("../assets/All-Season_Crowner.webp"),
+      [
+        { src: require("../assets/All-Season_Rendering.webp"), ratio: 1089 / 3334, cutout: true },
+        { src: require("../assets/All-Season_Crowner.webp"), ratio: 1980 / 1234 },
+      ],
+      [
+        { src: require("../assets/All-Season-Flyer-Mockup-1.webp"), ratio: 2000 / 1334 },
+        [
+          { src: require("../assets/All-Season-Flyer-Mockup-2.webp"), ratio: 2000 / 1334 },
+          { src: require("../assets/All-Season-Flyer-Mockup-3.webp"), ratio: 2000 / 1334 },
+        ],
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",
@@ -648,9 +713,13 @@ export const projects = [
       require("../assets/covers/Dupli-Color-Pricing-List-Catalog_Mockup-1.webp"),
     ],
     images: [
-      require("../assets/Dupli-Color-Pricing-List-Catalog_Mockup-1.webp"),
-      require("../assets/Dupli-Color-Pricing-List-Catalog_Mockup-2.webp"),
-      require("../assets/Dupli-Color-Pricing-List-Catalog_Mockup-3.webp"),
+      [
+        { src: require("../assets/Dupli-Color-Pricing-List-Catalog_Mockup-1.webp"), ratio: 2000 / 1500 },
+        [
+          { src: require("../assets/Dupli-Color-Pricing-List-Catalog_Mockup-2.webp"), ratio: 1536 / 1152 },
+          { src: require("../assets/Dupli-Color-Pricing-List-Catalog_Mockup-3.webp"), ratio: 1536 / 1152 },
+        ],
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",
@@ -678,9 +747,13 @@ export const projects = [
     client: "European Aerosols",
     avatar: [require("../assets/covers/Dupli-Color-Product-Catalog_Mockup-2.webp")],
     images: [
-      require("../assets/Dupli-Color-Product-Catalog_Mockup-1.webp"),
-      require("../assets/Dupli-Color-Product-Catalog_Mockup-2.webp"),
-      require("../assets/Dupli-Color-Product-Catalog_Mockup-3.webp"),
+      [
+        { src: require("../assets/Dupli-Color-Product-Catalog_Mockup-1.webp"), ratio: 2000 / 1334 },
+        [
+          { src: require("../assets/Dupli-Color-Product-Catalog_Mockup-2.webp"), ratio: 1536 / 1024 },
+          { src: require("../assets/Dupli-Color-Product-Catalog_Mockup-3.webp"), ratio: 1536 / 1024 },
+        ],
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",
@@ -705,15 +778,19 @@ export const projects = [
     client: "Settimo Tricot Club",
     avatar: [require("../assets/covers/Settimo-Tricot-Club_Mockup-1.webp")],
     images: [
-      require("../assets/Settimo-Tricot-Club_Logo.webp"),
-      require("../assets/Settimo-Tricot-Club_Mockup-1.webp"),
-      require("../assets/Settimo-Tricot-Club_Mockup-2.webp"),
-      require("../assets/Settimo-Tricot-Club_Mockup-3.webp"),
+      [
+        { src: require("../assets/Settimo-Tricot-Club_Logo.webp"), ratio: 1180 / 1168, cutout: true },
+        { src: require("../assets/Settimo-Tricot-Club_Mockup-3.webp"), ratio: 500 / 749 },
+      ],
+      [
+        { src: require("../assets/Settimo-Tricot-Club_Mockup-1.webp"), ratio: 500 / 500 },
+        { src: require("../assets/Settimo-Tricot-Club_Mockup-2.webp"), ratio: 750 / 501 },
+      ],
     ],
     graphicToolsUsed: ["Adobe Illustrator", "Adobe Photoshop"],
     codingToolsUsed: [],
     description: [
-      "For Settimo Tricot Club, a knitting club in Milan, I designed a flyer that captures the essence of the club through a recognizable image of a ball of wool. The vintage colors used in the design evoke a sense of nostalgia for the original and ancient art of knitting, creating a connection between the past and present. The overall goal was to create an eye-catching and memorable graphic that immediately communicates the essence of the club.",
+      "For Settimo Tricot Club, a knitting club in Milan, I designed a logo that captures the essence of the club through a recognizable image of a ball of wool. The vintage colors used in the design evoke a sense of nostalgia for the original and ancient art of knitting, creating a connection between the past and present. The overall goal was to create an eye-catching and memorable graphic that immediately communicates the essence of the club.",
     ],
   },
 
@@ -755,11 +832,17 @@ export const projects = [
     client: "Pixxa Ltd",
     avatar: [require("../assets/covers/Pixxa-Challenge_Board_Photo-1.webp")],
     images: [
-      require("../assets/Pixxa-Challenge_Board.webp"),
-      require("../assets/Pixxa-Challenge_Rules-Flyer.webp"),
-      require("../assets/Pixxa-Challenge_Board_Photo-1.webp"),
-      require("../assets/Pixxa-Challenge_Board_Photo-2.webp"),
-      require("../assets/Pixxa-Challenge_Rules-Flyer_Photo-1.webp"),
+      [
+        { src: require("../assets/Pixxa-Challenge_Board.webp"), ratio: 1447 / 2048 },
+        [
+          { src: require("../assets/Pixxa-Challenge_Board_Photo-1.webp"), ratio: 2000 / 1500 },
+          { src: require("../assets/Pixxa-Challenge_Board_Photo-2.webp"), ratio: 1536 / 1152 },
+        ],
+      ],
+      [
+        { src: require("../assets/Pixxa-Challenge_Rules-Flyer_Photo-1.webp"), ratio: 1536 / 1152 },
+        { src: require("../assets/Pixxa-Challenge_Rules-Flyer.webp"), ratio: 1200 / 1692 },
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",
@@ -787,10 +870,14 @@ export const projects = [
     client: "Pixxa Ltd",
     avatar: [require("../assets/covers/Pixxa-Journey_Board_Photo-1.webp")],
     images: [
-      require("../assets/Pixxa-Journey_Board.webp"),
-      require("../assets/Pixxa-Journey_Board_Photo-1.webp"),
-      require("../assets/Pixxa-Journey_Board_Photo-2.webp"),
-      require("../assets/Pixxa-Journey_Board_Photo-3.webp"),
+      [
+        { src: require("../assets/Pixxa-Journey_Board.webp"), ratio: 956 / 2048 },
+        { src: require("../assets/Pixxa-Journey_Board_Photo-1.webp"), ratio: 2000 / 1500 },
+      ],
+      [
+        { src: require("../assets/Pixxa-Journey_Board_Photo-2.webp"), ratio: 1536 / 1152 },
+        { src: require("../assets/Pixxa-Journey_Board_Photo-3.webp"), ratio: 1536 / 1152 },
+      ],
     ],
     graphicToolsUsed: [
       "Adobe Illustrator",

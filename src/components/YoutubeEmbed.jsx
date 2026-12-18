@@ -2,9 +2,8 @@ import { useState } from "react";
 import PrivacyPolicy from "./PrivacyPolicy";
 import "./YoutubeEmbed.css";
 
-// A YouTube video inside a page. Until the visitor presses play there is only a cover picture served
-// by this website: YouTube is contacted, and receives the visitor's IP address, only after that click.
-// The privacy policy says the same (section 5): if you change one, change the other.
+// YouTube is contacted, and gets the visitor's IP address, only after a click on play: until then
+// the cover comes from this website. The privacy policy (section 5) says so: change both together.
 function YoutubeEmbed({ embedId, cover, title }) {
   const [isPlaying, setIsPlaying] = useState(false);
 

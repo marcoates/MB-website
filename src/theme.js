@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
-// The theme lives on <html data-theme="light|dark">. The first value is set by the
-// small script in public/index.html, before the page is painted: saved choice
-// first, otherwise the system preference. All the colours are in styles.css.
+// The theme is the data-theme attribute of <html>. The script in public/index.html sets it before
+// the first paint: the saved choice, otherwise the system preference.
 
 const STORAGE_KEY = "theme";
 const listeners = new Set();
@@ -23,8 +22,7 @@ function currentTheme() {
 
 function setTheme(theme) {
   const root = document.documentElement;
-  // Many elements have a CSS transition on their colours: switched off for a moment,
-  // so the whole page changes at once instead of fading piece by piece.
+  // pauses the colour transitions, so the whole page switches at once
   root.setAttribute("data-theme-switching", "");
   root.setAttribute("data-theme", theme);
   listeners.forEach((listener) => listener());
@@ -36,7 +34,6 @@ function subscribe(listener) {
   return () => listeners.delete(listener);
 }
 
-// Until the visitor picks a theme, follow the system when it changes.
 if (typeof window !== "undefined" && window.matchMedia) {
   const system = window.matchMedia("(prefers-color-scheme: dark)");
   const followSystem = (event) => {
@@ -46,12 +43,10 @@ if (typeof window !== "undefined" && window.matchMedia) {
   else if (system.addListener) system.addListener(followSystem);
 }
 
-// Every component that calls useTheme() is redrawn when the theme changes.
 export function useTheme() {
   const theme = useSyncExternalStore(subscribe, currentTheme);
 
   useEffect(() => {
-    // Mobile browsers colour their toolbar with the header colour.
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta)
       meta.setAttribute(
@@ -67,7 +62,7 @@ export function useTheme() {
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch (error) {
-        // Private mode: the choice simply lasts for this visit.
+        // storage blocked (private mode): the choice lasts for this visit only
       }
     };
 
@@ -77,7 +72,7 @@ export function useTheme() {
       return;
     }
 
-    // The new theme opens as a circle from the button that was pressed.
+    // the new theme opens as a circle from the pressed button
     const button =
       event && event.currentTarget ? event.currentTarget.getBoundingClientRect() : null;
     const x = button ? button.left + button.width / 2 : window.innerWidth / 2;
@@ -101,11 +96,10 @@ export function useTheme() {
   return { theme, toggleTheme };
 }
 
-/* Pictures that have a version for each theme (the mascot animations).
-   The dark ones are named <Name>.dark.png: same drawing, with a light line around it. */
+// Pictures with a light and a dark version (<Name>.dark.png, with a light outline).
 
-const loaded = new Set(); // addresses the browser has already downloaded
-const onPage = new Set(); // the light/dark pairs shown at the moment
+const loaded = new Set();
+const onPage = new Set(); // light/dark pairs currently shown
 
 function load(src, onDone) {
   if (loaded.has(src)) {
@@ -120,8 +114,7 @@ function load(src, onDone) {
   image.src = src;
 }
 
-// Returns the picture to show for the current theme. When the theme is switched,
-// the picture of the old theme stays in place until the new one has been downloaded.
+// After a theme switch, the old picture stays until the new one has loaded.
 export function useThemedImage(light, dark) {
   const { theme } = useTheme();
   const wanted = theme === "dark" ? dark : light;
@@ -147,8 +140,6 @@ export function useThemedImage(light, dark) {
   return loaded.has(wanted) ? wanted : shown;
 }
 
-// Downloads in advance the pictures of the other theme. The theme button calls it
-// when the pointer gets near, so the switch finds them ready.
 export function preloadOtherTheme() {
   const other = currentTheme() === "dark" ? "light" : "dark";
   onPage.forEach((pair) => load(pair[other]));

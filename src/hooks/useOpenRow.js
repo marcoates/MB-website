@@ -2,10 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { glideToTop } from "../animations";
 import { useSteadyTap } from "./useSteadyTap";
 
-// A list where one row at a time opens (Education, Work). On small screens the details open under the
-// row, which stays and closes them with a second tap; the row that opens glides to the top of the page.
-// A row open ABOVE it closes at once, without the movement: closing it in time with the glide made the
-// list jump.
+// One open row at a time (Education, Work). On small screens the row that opens glides to the top,
+// and a row open above it closes at once: animating both would make the list jump.
 export function useOpenRow(isSmallScreen) {
   const [openIndex, setOpenIndex] = useState(null);
   const [instantIndex, setInstantIndex] = useState(null);

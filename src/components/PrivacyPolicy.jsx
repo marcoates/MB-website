@@ -5,9 +5,7 @@ import ExternalLink from "./ExternalLink";
 import Popup from "./Popup";
 import "./PrivacyPolicy.css";
 
-// The "Privacy Policy" button with its window.
-//
-// The text describes what the website really does: fonts (public/index.html), videos (YoutubeEmbed.jsx),
+// The text describes what the website does: fonts (public/index.html), videos (YoutubeEmbed.jsx),
 // saved theme (theme.js), no forms. If one of them changes, update it here too.
 function PrivacyPolicy({ className = "privacyLink" }) {
   const [isOpen, setIsOpen] = useState(false);

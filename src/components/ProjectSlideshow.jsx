@@ -4,11 +4,8 @@ import CarouselArrows from "./CarouselArrows";
 import "./ProjectSlideshow.css";
 
 const PAUSE = 4000; // how long a picture stays on screen (ms)
-const MIN_SWIPE = 40; // shorter movements of the finger are not a swipe (px)
+const MIN_SWIPE = 40; // px
 
-// Slideshow of a project ("slideshow" in src/data/projects.js: a list of { image, caption }).
-// It goes on by itself and stops while the pointer or the keyboard is on it.
-// Arrows, dots and, on touch screens, a swipe change the picture.
 function ProjectSlideshow({ slides, title }) {
   const { index: current, next, previous, goTo } = useCarousel(slides.length);
   const [isStopped, setIsStopped] = useState(false);

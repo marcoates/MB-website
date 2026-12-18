@@ -1,4 +1,3 @@
-/* A window over the page (<dialog>) */
 .popup {
   inset: 0;
   margin: auto;
@@ -16,7 +15,7 @@
 }
 
 .popup::backdrop {
-  /* browsers older than 2024 do not give the colours of the page to the backdrop: for them there is the second value */
+  /* the fallback is for browsers where ::backdrop does not inherit variables (before 2024) */
   background-color: var(--overlay, rgba(0, 0, 0, 0.6));
   animation: fadeIn 0.3s ease-out;
 }

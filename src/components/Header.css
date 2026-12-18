@@ -34,7 +34,7 @@
   padding: 0.5rem;
 }
 
-/* Dark theme: the header is red, so the red logo is drawn in white. */
+/* the red logo turns white on the red header of the dark theme */
 [data-theme="dark"] .headerLogo {
   filter: brightness(0) invert(1);
 }
@@ -55,7 +55,7 @@
   color: var(--headerAccent);
 }
 
-/* The plate is drawn with a shadow, so nothing moves */
+/* a shadow, not padding, so the link does not move */
 .headerMenu a:hover,
 .headerMenu a:focus-visible {
   border-radius: 2px;
@@ -84,7 +84,7 @@
   background-color: var(--contrast);
 }
 
-/* Under the pointer the chip changes colour: the arrows keep the brand red so they stay visible. */
+/* red, to stay visible on the hover fill */
 .portfolioButton:hover .portfolioButtonIcon {
   color: var(--red);
 }
@@ -112,7 +112,6 @@
   display: none;
 }
 
-/* On touch screens there is no pointer, and the last button pressed would keep this look */
 @media (hover: hover) {
   .contactButton:hover {
     transform: scale(1.1);
@@ -152,8 +151,7 @@
     background-color: var(--red);
   }
 
-  /* The menu that opens under the header. Closed, it is invisible AND out of the way of taps and of the
-     keyboard (the delay lets the closing animation finish first). */
+  /* Closed, it also ignores taps and the keyboard; the delay lets the closing animation end. */
   .smallMenu {
     position: fixed;
     top: 75px;

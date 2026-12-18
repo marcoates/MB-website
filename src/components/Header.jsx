@@ -12,7 +12,6 @@ const PAGES = [
   { title: "ABOUT ME", path: "/about-me" },
 ];
 
-// The items of the menu for small screens come in one after the other.
 const menuAnimation = {
   hidden: { y: -150, opacity: 0, transition: { ease: "easeIn" } },
   show: {
@@ -28,16 +27,16 @@ const menuItemAnimation = {
 };
 
 const ALWAYS_VISIBLE = 80; // near the top of the page the header never leaves (px)
-const MIN_SCROLL = 15; // smaller movements are ignored (px)
+const MIN_SCROLL = 15; // px
 
-// The header leaves when the page goes down and comes back when it goes up.
+// The header leaves when the page scrolls down and comes back when it scrolls up.
 function useIsHeaderVisible() {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     let lastY = 0;
     let frame = null;
-    let isHeld = false; // an open row is gliding to the top of the page: it ends right under the header
+    let isHeld = false; // while a row glides to the top (glideToTop in animations.js)
 
     const handleScroll = () => {
       if (frame || isHeld) return;
@@ -52,7 +51,6 @@ function useIsHeaderVisible() {
       });
     };
 
-    // see glideToTop in animations.js
     const handleGlide = (event) => {
       isHeld = event.detail;
       lastY = window.scrollY;
@@ -79,7 +77,6 @@ function Header() {
   const isVisible = useIsHeaderVisible();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // When the header leaves, the menu closes with it
   useEffect(() => {
     if (!isVisible) setIsMenuOpen(false);
   }, [isVisible]);

@@ -14,7 +14,7 @@ function Project() {
 
   return (
     <>
-      {/* the key starts a page from scratch when the visitor goes from one project to another */}
+      {/* the key resets the page when going from one project to another */}
       <article className="projectContainer" key={project.url}>
         <ProjectImages project={project} />
         <ProjectEmbeds embeds={project.embeds} />

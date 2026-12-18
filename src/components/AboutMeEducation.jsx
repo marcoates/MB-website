@@ -9,7 +9,6 @@ import Collapsible from "./Collapsible";
 import ItemDetails from "./ItemDetails";
 import "./AboutMeEducation.css";
 
-// The badge of a step: a lock for the next levels, a flame for the strongest ones.
 function Badge({ step, className }) {
   if (step.isLocked) return <span className={className}>🔒</span>;
   if (step.isHighScore) return <span className={className}>🔥</span>;
@@ -74,7 +73,6 @@ function AboutMeEducation() {
                 <li key={step.title} className={`educationStep educationStep${index}`}>
                   <StepRow step={step} isOpen={isOpen} tapProps={toggleProps(index)} />
 
-                  {/* Small screens: the details open under the row, which stays lit and closes them */}
                   {isSmallScreen && (
                     <Collapsible isOpen={isOpen} isInstant={index === instantIndex}>
                       <motion.div

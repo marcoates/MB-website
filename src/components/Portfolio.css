@@ -5,8 +5,7 @@
   align-items: center;
   justify-content: center;
   gap: 25px;
-  /* The line around the pictures of the last row sticks out of them and the section does not paint outside
-     itself (see "contain" in styles.css): it gets a few pixels of room, taken from the margin. */
+  /* room for the outlines of the last row, which the section would clip ("contain" in styles.css) */
   margin: 50px 0px calc(50px - var(--keylineWidth));
   padding-bottom: var(--keylineWidth);
   text-align: center;
@@ -66,7 +65,6 @@
   background-color: var(--imagePlate);
 }
 
-/* The title of the project, on a red veil: it appears under the pointer and with the keyboard */
 .portfolioItem p {
   position: absolute;
   inset: 0;

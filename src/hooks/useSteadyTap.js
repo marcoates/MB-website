@@ -1,8 +1,7 @@
 import { useRef } from "react";
 
-// While a list opens on a small screen its rows move, so a finger can come down on one row and lift on
-// another: the browser would send the tap to the second one and open it. A tap counts only on the element
-// where it started. Taps from the keyboard (detail 0) always count.
+// A tap counts only on the element where it started: rows move while a list opens, so a finger can
+// come down on one row and lift on another. Clicks from the keyboard (detail 0) always count.
 export function useSteadyTap() {
   const pressed = useRef(null);
 

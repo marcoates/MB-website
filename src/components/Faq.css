@@ -21,7 +21,6 @@
   background-color: var(--surface);
 }
 
-/* How a row moves from one look to the other is written once for every list, in src/animations.css. */
 .faqItem {
   padding: 15px;
   border-bottom: 1px solid var(--rowLine);
@@ -37,8 +36,7 @@
 
 .faqItem--open,
 .faqItem--open:hover {
-  /* the bottom padding becomes the margin under the answer: the two movements together are exactly as
-     tall as the text */
+  /* the margin under the answer takes over this padding, so the row grows by the text alone */
   padding-bottom: 0;
   background-color: var(--rowOpen);
 }
@@ -51,7 +49,7 @@
   align-items: center;
 }
 
-/* The whole row opens the answer, not only the words: the button reaches the edges of its row. */
+/* the whole row opens the answer, not only the words */
 .faqQuestion::after {
   content: "";
   position: absolute;
@@ -67,7 +65,7 @@
   border-radius: 5px;
 }
 
-/* (the tag is there because the icon has a transition of its own, from Material UI) */
+/* "svg" to win over the transition of the Material UI icon */
 svg.faqChevron {
   rotate: 270deg;
   transition: rotate var(--motion);
@@ -77,7 +75,6 @@ svg.faqChevron--open {
   rotate: 90deg;
 }
 
-/* The answer is plain text under its question: the lighter weight is what tells them apart. */
 .faqAnswerText {
   margin: 8px 0 15px;
   font-weight: 300;

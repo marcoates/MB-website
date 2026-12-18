@@ -1,5 +1,4 @@
-// The Education section: a character that goes up a level at every step.
-// The last steps are locked: they open when I get there.
+// From the first step to the last; "isLocked" marks the steps still to come.
 export const education = [
   {
     title: "Cartoon Characters Illustrator",

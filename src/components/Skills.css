@@ -7,7 +7,7 @@
   list-style: none;
 }
 
-/* Red for graphics, cyan for coding. --angle, the point the ring has reached, comes from Skills.jsx. */
+/* --angle, how far the ring is filled, is animated by Skills.jsx */
 .skill {
   --ring: var(--red);
   --halo: var(--softRed);
@@ -39,7 +39,7 @@
 
 .skillRing {
   --ringSize: 150px;
-  --ringWidth: 20px; /* how thick the ring is, and how large its round ends */
+  --ringWidth: 20px;
   position: relative;
   width: var(--ringSize);
   height: var(--ringSize);
@@ -50,7 +50,6 @@
   background: conic-gradient(var(--ring) var(--angle), transparent 0deg);
 }
 
-/* the disc in the middle */
 .skillRing::before {
   content: "";
   position: absolute;
@@ -66,7 +65,7 @@
   font-weight: 600;
 }
 
-/* the two dots: each one is at the top of a box as large as the ring, and the second box turns */
+/* Round ends: a dot at the top of two ring-sized boxes; the second box turns to --angle. */
 .skillStart,
 .skillEnd {
   position: absolute;
@@ -89,7 +88,6 @@
   background-color: var(--ring);
 }
 
-/* Phones: smaller rings, two in a row */
 @media only screen and (max-width: 600px) {
   .skills {
     gap: 30px 10px;

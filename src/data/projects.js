@@ -1,17 +1,11 @@
 import ExternalLink from "../components/ExternalLink";
 
 // The pictures of a project ("images") are written as rows, from top to bottom:
-//
 //   picture                          one picture, as wide as the page
-//   [picture, picture]               side by side, all with the same height
+//   [picture, picture]               side by side, with the same height
 //   [picture, [picture, picture]]    one picture next to two, one above the other
-//
-// A picture is { src, ratio }, a video is { video, ratio }. The ratio is the width / height of the file:
-// with it the page keeps the right space while the picture is loading. The widths are calculated from the
-// ratios, so nothing is ever cropped and there is no CSS to write (see ProjectImages.jsx).
-//
-// "cutout: true" is for a figure on a transparent background: it has no outline and stands on the page
-// (on a light plate in the dark theme).
+// A picture is { src, ratio }, a video is { video, ratio }: ratio is the width / height of the file.
+// "cutout: true" marks a figure on a transparent background: no outline, a light plate on dark.
 export const projects = [
   {
     url: "ation-flow",

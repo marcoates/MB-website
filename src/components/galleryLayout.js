@@ -1,17 +1,9 @@
-// The maths behind the pictures of a project page (ProjectImages.jsx).
-//
-// In projects.js the pictures are written as rows. A list inside a row is a column, a list inside a
-// column is a row again, and so on: the direction changes at every level.
-//
-// Nothing is cropped and all the edges are aligned, at any width of the page, because every group gets
-// the height that its pictures need. For one picture, and for any group of pictures, that height depends
-// on the width in the same simple way:
-//
-//     height = slope * width + gaps * gap      (gap is the space between two pictures)
+// The maths of the project galleries. Rows and columns nest, switching direction at every level.
+// For a picture or a group, height = slope * width + gaps * gap, which gives exact CSS widths.
 
 const sum = (list, value) => list.reduce((total, item) => total + value(item), 0);
 
-// The { slope, gaps } of a picture or of a group. "ratioOf" gives the width / height of a picture.
+// The { slope, gaps } of a picture or of a group; "ratioOf" gives the width / height of a picture.
 export function shapeOf(node, isRow, ratioOf) {
   if (!Array.isArray(node)) {
     return { slope: 1 / ratioOf(node), gaps: 0 };
@@ -36,7 +28,7 @@ export function shapeOf(node, isRow, ratioOf) {
   };
 }
 
-// The width (CSS) that makes a part as tall as the row it belongs to.
+// The CSS width that makes a part as tall as its row.
 export function widthInRow(row, part) {
   const share = (100 * row.slope) / part.slope;
   const gaps = (row.gaps - part.gaps) / part.slope;
@@ -44,8 +36,8 @@ export function widthInRow(row, part) {
   return `calc(${share.toFixed(4)}% + ${gaps.toFixed(4)} * var(--galleryGap))`;
 }
 
-// On small screens there is one picture per row. They go two by two only when they are still readable at
-// half the width: the upright ones, and the ones that were already small (in a row of three or more).
+// Small screens: one picture per row, two when both stay readable at half width (upright pictures,
+// and pictures that were in a row of three or more).
 export function smallScreenRows(images, ratioOf) {
   const pictures = [];
 

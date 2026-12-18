@@ -9,7 +9,7 @@ import Project from "./pages/Project";
 
 function App() {
   return (
-    // who has switched the animations off in their system finds no movement, only fades
+    // with reduced motion in the system settings, only the fades are kept
     <MotionConfig reducedMotion="user">
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header />

@@ -18,7 +18,6 @@
   display: flex;
 }
 
-/* On touch screens there is no pointer, and the button would keep this look after the tap */
 @media (hover: hover) {
   .themeToggle:hover {
     color: var(--contrastText);
@@ -26,8 +25,7 @@
   }
 }
 
-/* The theme change is drawn by theme.js as a circle that opens from the button:
-   the default cross-fade of the browser is switched off. */
+/* theme.js draws the switch as a circle: no default cross-fade */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

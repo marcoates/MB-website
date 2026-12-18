@@ -1,5 +1,3 @@
-/* The mascot at its desk beside the ways to reach me; when the window is narrow they go one under the
-   other. */
 .contactBody {
   display: flex;
   flex-wrap: wrap;
@@ -39,14 +37,11 @@
   list-style: none;
 }
 
-/* COPY stays beside the email: on a narrow screen the address goes on two lines instead */
 .contactWays li {
   display: flex;
   gap: 10px;
 }
 
-/* Each way is a chip like the facts of a job: red symbol, grey plate. Its text turns red under the
-   pointer, like every link. */
 .contactWay {
   flex: 1;
   min-width: 0;
@@ -67,7 +62,7 @@
   overflow-wrap: anywhere;
 }
 
-/* on a narrow screen the address goes on two lines before the "@", not in the middle of a word */
+/* on a narrow screen the address breaks before the "@", not inside a word */
 .contactEmailDomain {
   display: inline-block;
 }
@@ -84,7 +79,6 @@
     background-color var(--motion);
 }
 
-/* only with a mouse: a touch screen would keep the button red after the tap */
 @media (hover: hover) {
   .contactCopy:hover {
     color: var(--white);

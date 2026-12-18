@@ -9,8 +9,7 @@
   border: 0;
 }
 
-/* Before play: the cover picture, with the same play button of the video links (ProjectEmbeds.css)
-   in a larger size, and a label like the one of the slideshow. */
+/* Before play: the cover, with the play button of ProjectEmbeds.css in a larger size. */
 .videoCover {
   position: relative;
   display: block;

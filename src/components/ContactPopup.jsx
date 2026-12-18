@@ -11,7 +11,6 @@ import "./ContactPopup.css";
 
 const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split("@");
 
-// The "Contact me" button with its window: the ways to reach me, beside the mascot at its desk.
 function ContactPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
@@ -25,13 +24,13 @@ function ContactPopup() {
     setIsCopied(false);
   };
 
-  // For those who write from a webmail, with no mail program behind "mailto:"
+  // for webmail users, who have no mail program behind "mailto:"
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setIsCopied(true);
     } catch {
-      // an old browser without the clipboard: the address is there to be read
+      // no clipboard: the address can still be read
     }
   };
 

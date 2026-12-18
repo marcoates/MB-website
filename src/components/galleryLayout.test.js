@@ -4,14 +4,13 @@ import { shapeOf, smallScreenRows, widthInRow } from "./galleryLayout";
 const ratioOf = (picture) => picture.ratio;
 const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 
-// galleryLayout.js gives the width of a part as "calc(40% + -3 * var(--galleryGap))": here it is in pixels.
+// turns a width like "calc(40% + -3 * var(--galleryGap))" into pixels
 function toPixels(css, rowWidth, gap) {
   const [, share, gaps] = css.match(/^calc\((.+)% \+ (.+) \* var\(--galleryGap\)\)$/);
   return (Number(share) / 100) * rowWidth + Number(gaps) * gap;
 }
 
-// Lays out a group as the browser does. Returns its height and all the misalignments found on the way: rows
-// that do not fill their width, pictures of the same row with different heights.
+// lays out a group as the browser does, collecting every edge that does not line up
 function layOut(node, isRow, width, gap) {
   if (!Array.isArray(node)) return { height: width / ratioOf(node), errors: [] };
 

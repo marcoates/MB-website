@@ -2,9 +2,8 @@ import { useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import "./Popup.css";
 
-// A window over the page: contacts and privacy policy.
-// It is the <dialog> of the browser, which takes care of the keyboard: Esc closes it, Tab stays inside,
-// and when it closes the focus goes back to the button that opened it. A click outside closes it too.
+// A modal <dialog>: the browser closes it on Esc, keeps Tab inside and gives the focus back when it
+// closes. A click outside closes it too.
 function Popup({ icon: Icon, title, className = "", onClose, children }) {
   const dialogRef = useRef(null);
   const titleId = useId();
@@ -16,18 +15,17 @@ function Popup({ icon: Icon, title, className = "", onClose, children }) {
   }, []);
 
   return createPortal(
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- from the keyboard Esc does the same
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- Esc does it from the keyboard
     <dialog
       ref={dialogRef}
       className={`outlined popup ${className}`}
       aria-labelledby={titleId}
       onClose={(event) => {
-        // React passes this event on from a window opened inside this one too: only the window that
-        // has really closed goes away
+        // React also passes on the close event of a dialog opened inside this one
         if (!event.currentTarget.open) onClose();
       }}
       onClick={(event) => {
-        // only the dark area around the window has the dialog itself as target
+        // a click on the backdrop has the dialog itself as target
         if (event.target === event.currentTarget) onClose();
       }}
     >

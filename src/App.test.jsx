@@ -3,7 +3,6 @@ import App from "./App";
 import { EMAIL, LINKEDIN, PHONE } from "./data/contacts";
 import { projects } from "./data/projects";
 
-// Opens the website at an address, as a visitor does.
 function visit(path) {
   window.history.pushState({}, "", path);
   document.body.innerHTML = '<div id="portal"></div>';
@@ -66,7 +65,6 @@ describe("portfolio", () => {
   });
 });
 
-// The details open beside the list, or inside it on small screens
 describe.each([
   ["large", false],
   ["small", true],
@@ -85,8 +83,7 @@ describe.each([
     window.matchMedia = matchMedia;
   });
 
-  // The details of a step: beside the list, in a panel with their title; on small screens, under the row,
-  // which stays in the list and says it is open
+  // an open step is a panel with a heading, or on small screens an expanded row
   const openStep = (name) =>
     isSmall
       ? screen.queryByRole("button", { name: new RegExp(`^${name}`), expanded: true })
@@ -170,7 +167,7 @@ describe("contact window", () => {
     expect(writeText).toHaveBeenCalledWith(EMAIL);
   });
 
-  // What the browser does when Esc is pressed: it closes the window and tells the page
+  // what the browser does on Esc: it closes the dialog and fires "close"
   test("Esc closes it", () => {
     const dialog = screen.getByRole("dialog");
     dialog.close();

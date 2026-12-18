@@ -1,4 +1,4 @@
-// The Work experience section, from the first job to the last.
+// From the first job to the last.
 export const work = [
   {
     title: "Graphic Designer Intern",

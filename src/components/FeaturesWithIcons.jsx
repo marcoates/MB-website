@@ -60,7 +60,6 @@ function FeatureCard({ feature, ...animation }) {
   );
 }
 
-// What I do: four cards that come in one after the other; one at a time, with two arrows, on small screens.
 function FeaturesWithIcons() {
   const { index: shown, isGoingBack, next, previous } = useCarousel(FEATURES.length);
   const isSmallScreen = useMediaQuery("(max-width:1000px)");

@@ -5,9 +5,7 @@ import ProjectSlideshow from "./ProjectSlideshow";
 import YoutubeEmbed from "./YoutubeEmbed";
 import "./ProjectImages.css";
 
-// The top of a project page, in this order: slideshow, YouTube video ("youtube" in src/data/projects.js:
-// the id of the video and its cover), pictures. A project can have any of them.
-// The pictures follow the rows written in projects.js, where the format is explained.
+// The top of a project page: slideshow, YouTube video and pictures, each one optional.
 function ProjectImages({ project }) {
   const isSmallScreen = useMediaQuery("(max-width:900px)");
   const [measured, setMeasured] = useState({});
@@ -15,7 +13,7 @@ function ProjectImages({ project }) {
   const fileOf = (picture) => picture.src || picture.video;
   const ratioOf = (picture) => measured[fileOf(picture)] || picture.ratio || 1.5;
 
-  // If the ratio is missing in projects.js, or does not match the file, the real one takes its place.
+  // a missing or wrong ratio in projects.js gives way to the real one once the file has loaded
   const checkRatio = (picture, width, height) => {
     const ratio = width / height;
     if (ratio > 0 && Math.abs(ratio / ratioOf(picture) - 1) > 0.01) {
@@ -44,8 +42,7 @@ function ProjectImages({ project }) {
             checkRatio(picture, event.target.videoWidth, event.target.videoHeight)
           }
         >
-          {/* The .mov files are MP4 inside. Served as "QuickTime", some browsers do not play them and
-              show a still frame: saying they are MP4 makes every browser play them. */}
+          {/* the .mov files are MP4 inside: declared as QuickTime, some browsers do not play them */}
           <source src={picture.video} type="video/mp4" />
         </video>
       ) : (
@@ -61,7 +58,6 @@ function ProjectImages({ project }) {
     </div>
   );
 
-  // A picture, or a group of them: side by side (row) or one above the other (column)
   const renderGroup = (group, isRow) => {
     if (!Array.isArray(group)) {
       return renderPicture(group);
@@ -97,8 +93,7 @@ function ProjectImages({ project }) {
         />
       )}
       {rows.map((row, index) => {
-        // A row of upright pictures, as wide as the page, would be taller than the screen:
-        // it stops at a comfortable height and stays in the middle.
+        // a row of upright pictures would be taller than the screen: its width is capped
         const ratio = 1 / shapeOf(row, true, ratioOf).slope;
 
         return (

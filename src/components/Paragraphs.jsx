@@ -1,6 +1,5 @@
 import "./Paragraphs.css";
 
-// A text written as a list of paragraphs, like the descriptions in src/data.
 function Paragraphs({ texts, className = "" }) {
   return (
     <div className={`paragraphs ${className}`}>

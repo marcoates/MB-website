@@ -1,12 +1,8 @@
 import { useLayoutEffect, useState } from "react";
 import { Routes, useLocation } from "react-router-dom";
 
-// Each page comes in lightly: a veil in the colour of the page lies over it and fades away
-// (the movement is the .pageVeil rule in src/animations.css).
-//
-// The veil is a separate element ON TOP of the page, on purpose. Fading the page itself would
-// make the browser draw the whole page in a layer of its own for the time of the fade, with a
-// weaker smoothing of the text: at the end every text would "switch on" at once.
+// A veil in the page colour fades out over each new page (.pageVeil in animations.css). It lies on
+// top on purpose: fading the page itself would draw its text with a weaker smoothing until the end.
 function Veil() {
   const [gone, setGone] = useState(false);
 
@@ -18,7 +14,6 @@ function Veil() {
 function PageTransition({ children }) {
   const location = useLocation();
 
-  // A new page starts from the top
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
@@ -26,7 +21,7 @@ function PageTransition({ children }) {
   return (
     <>
       <Routes location={location}>{children}</Routes>
-      {/* the key makes a new veil, and so a new fade, every time the address changes */}
+      {/* a new key, so a new veil and a new fade, at every address */}
       <Veil key={location.pathname} />
     </>
   );

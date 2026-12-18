@@ -1,4 +1,3 @@
-// The drawings of @ates_tales shown on the home page, with the description read by screen readers.
 export const illustrations = [
   {
     image: require("../assets/Gelosia.webp"),

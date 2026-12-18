@@ -59,7 +59,6 @@ function LanguageCard({ language, ...animation }) {
   );
 }
 
-// The three languages side by side; one at a time, with two arrows, on small screens.
 function AboutMeLanguages() {
   const { index, isGoingBack, next, previous } = useCarousel(LANGUAGES.length);
   const isSmallScreen = useMediaQuery("(max-width:1000px)");

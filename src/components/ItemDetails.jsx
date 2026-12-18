@@ -15,7 +15,6 @@ function Fact({ icon: Icon, children }) {
   );
 }
 
-// Date, place, tools and text of a step of Education or of a job (src/data/education.js and work.js).
 function ItemDetails({ item }) {
   const hasTools = item.graphicTools.length > 0 || item.codingTools.length > 0;
 

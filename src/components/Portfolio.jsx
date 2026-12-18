@@ -9,7 +9,7 @@ const ALL = "all";
 const FILTERS = [ALL, ...new Set(projects.flatMap((project) => project.tags))];
 
 function Portfolio() {
-  const [filter, setFilter] = useState(null); // nothing is selected until the visitor picks a filter
+  const [filter, setFilter] = useState(null); // no button is pressed until a filter is picked
 
   const shownProjects =
     filter && filter !== ALL

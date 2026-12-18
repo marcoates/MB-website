@@ -37,7 +37,6 @@ function Faq() {
                 />
               </button>
 
-              {/* Only the answer moves, and the items below slide with it: the title of the section stays still */}
               <Collapsible id={`faq-answer-${index}`} isOpen={isOpen}>
                 <p className="faqAnswerText">{answer}</p>
               </Collapsible>

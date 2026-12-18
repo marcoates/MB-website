@@ -1,6 +1,5 @@
 import "./ToolList.css";
 
-// The tools of a project, of a job or of a school: red for graphics, cyan for coding.
 function ToolList({ graphicTools, codingTools }) {
   return (
     <ul className="toolList">

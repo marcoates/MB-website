@@ -1,38 +1,26 @@
-/* All the shared motion of the site is written here, once, so that the lists cannot drift apart
-   (what is animated with framer-motion is in animations.js, with the same rhythm).
-   The component files say WHAT each state looks like (colours, sizes);
-   this file says HOW the change from one state to the other moves. */
+/* The shared CSS motion. Component files say what each state looks like; this file says how the
+   change moves. The framer-motion settings are in animations.js. */
 
 :root {
-  --motion: 0.3s; /* the rhythm of the site: hover, slide, open and close */
-  --flip: 0.08s; /* inside that time, the moment when a text swaps between dark and light */
-  --soft: cubic-bezier(0.22, 1, 0.36, 1); /* starts quickly and settles slowly */
-  --unfold: 0.45s; /* something that opens and closes in height */
-  --pageIn: 0.35s; /* a page coming in */
+  --motion: 0.3s; /* hover, slide, open and close */
+  --flip: 0.08s;
+  --soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --unfold: 0.45s;
+  --pageIn: 0.35s;
 }
 
 /* ---------- Rows of the lists: Education, Work experience, FAQ ---------- */
 
-/* Movement. Under the pointer the content of a row (.listRow) slides a little to the right:
-   every part marked .listRowSlide moves by the same amount, chevron included.
-   The row itself stays still, so it never crosses the line around the list.
-   The slide is done with "left", NOT with "transform": while a transform animates, the browser
-   moves that row to a layer of its own and redraws the text of the other rows with a different
-   smoothing, so all the labels of the list flickered every time the pointer entered a row. */
+/* On hover the content of a row slides, while the row stays inside the outline of the list.
+   "left", not "transform": an animated transform makes the text of the other rows flicker. */
 .listRowSlide {
   position: relative;
   left: 0;
   transition: left var(--motion);
 }
 
-/* Colours. A row changes look as one piece, and only the properties listed here are animated,
-   so nothing moves by accident.
-   - Fills dissolve from one colour to the other.
-   - Texts do not dissolve. When a row goes from "dark text on a light fill" to "light text on a
-     red fill", a text that fades meets its own fill halfway (same brightness), disappears and
-     comes back: it reads as a blink. So the text swaps colour in one go, at the moment (--flip)
-     when the fill is about halfway: readable before, readable after.
-   This rule comes after the one above on purpose: some parts both slide and change colour. */
+/* Fills fade, but text swaps colour at once, midway (--flip): a fading text would vanish into its
+   fill. After .listRowSlide on purpose: some parts both slide and change colour. */
 .listRowFade {
   transition:
     background-color var(--motion),
@@ -52,17 +40,13 @@
   }
 }
 
-/* Small screens: while an open row glides to the top of the page (glideToTop in animations.js), the
-   browser must not shift the page on its own to make up for what closes above it ("scroll anchoring"):
-   the two corrections together made the list shake. */
+/* While a row glides to the top (glideToTop), scroll anchoring would make the list shake. */
 html.isGliding {
   overflow-anchor: none;
 }
 
 /* ---------- Round arrows of the carousels ---------- */
 
-/* They give way under the finger and come back. The colour they take while pressed is in the
-   component file, written with the colours of the theme. */
 .pressable {
   transition:
     transform 0.15s,
@@ -75,20 +59,17 @@ html.isGliding {
   transform: scale(0.9);
 }
 
-/* ---------- What never stops: mascots, logo, neon sign ---------- */
+/* ---------- Looping animations: mascots, logo, neon sign ---------- */
 
-/* They are written here and not with framer-motion because the browser can give them to the graphics card:
-   they stay smooth while the page is busy, and cost nothing when they are off the screen.
-   Each one moves a property of its own (translate, rotate, scale, transform), so they can be added up. */
+/* Written in CSS, not framer-motion, so that the browser can run them off the main thread. Each one
+   animates its own property (translate, rotate, scale, transform), so an element can combine them. */
 
-/* The Coding card and the logo of Instagram float, lightly. */
 @keyframes float {
   50% {
     translate: 0 -8px;
   }
 }
 
-/* The mascots of the languages sway. */
 @keyframes sway {
   from,
   to {
@@ -101,21 +82,19 @@ html.isGliding {
   }
 }
 
-/* The rocket of the contact window. */
 @keyframes tremble {
   to {
     translate: -2px -2px;
   }
 }
 
-/* The hand beside the lists of Education and Work goes towards the list and back, to invite a click. */
 @keyframes nudge {
   to {
     translate: var(--nudge) 0;
   }
 }
 
-/* First screen: "Hi!" and "Let Me Run Your Ideas!" shake for three seconds and rest for five... */
+/* shake and breathe run on an 8s loop: three seconds of movement (to 37.5%), then five still */
 @keyframes shake {
   0%,
   37.5%,
@@ -136,7 +115,6 @@ html.isGliding {
   }
 }
 
-/* ...and the mascot between them does the same, in size. */
 @keyframes breathe {
   0%,
   37.5%,
@@ -153,7 +131,6 @@ html.isGliding {
   }
 }
 
-/* Instagram: every five seconds the logo shivers, together with the sign... */
 @keyframes shiver {
   0%,
   10%,
@@ -170,7 +147,6 @@ html.isGliding {
   }
 }
 
-/* ...and "Click on the image" goes towards the pictures, fading. */
 @keyframes hint {
   from {
     opacity: 0;
@@ -184,8 +160,7 @@ html.isGliding {
   }
 }
 
-/* The words of the sign are off and, every five seconds, they flash like a broken neon: red, cyan, red,
-   cyan, off. */
+/* a broken neon: red, cyan, red, cyan, off, then a pause */
 @keyframes neonRed {
   0%,
   6%,
@@ -212,14 +187,12 @@ html.isGliding {
   }
 }
 
-/* The glass behind the text becomes a little brighter and goes back. */
 @keyframes glass {
   50% {
     opacity: 0.31;
   }
 }
 
-/* Who has switched the animations off in their system finds everything still. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -245,12 +218,10 @@ html.isGliding {
 
 /* ---------- Change of page ---------- */
 
-/* A page comes in lightly: a veil in the colour of the page lies over it (under the header)
-   and fades away. The veil is made and removed by src/components/PageTransition.jsx. */
 .pageVeil {
   position: fixed;
   inset: 0;
-  z-index: 4000; /* over the page, under the header and the pop-ups */
+  z-index: 4000; /* over the page, under the header */
   background-color: var(--pageBg);
   pointer-events: none;
   animation: pageVeil var(--pageIn) ease-out forwards;
@@ -270,8 +241,6 @@ html.isGliding {
 
 /* ---------- Theme switch ---------- */
 
-/* While the theme changes nothing animates its colours: light and dark swap in one go
-   (the circle that opens from the button is drawn by src/theme.js). */
 [data-theme-switching] *,
 [data-theme-switching] *::before,
 [data-theme-switching] *::after {

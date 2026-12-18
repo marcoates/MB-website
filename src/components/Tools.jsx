@@ -8,7 +8,6 @@ function barClass(level) {
   return level > 50 ? "toolBar" : "toolBar toolBar--low";
 }
 
-// The tools from "strongFrom" up have the full colour of the card and a flame.
 function ToolsCard({ title, avatar, tools, strongFrom, className }) {
   return (
     <div className={`outlined ${className}`}>

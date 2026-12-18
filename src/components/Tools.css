@@ -1,11 +1,10 @@
 .toolsCards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: start; /* each card is as tall as its own list, so its outline fits it */
+  align-items: start; /* each card only as tall as its own list */
   gap: 100px;
 }
 
-/* Red for graphics, cyan for coding: the two cards differ only in these colours. */
 .toolsCard--graphic {
   --fill: var(--red);
   --fillText: var(--white);
@@ -118,7 +117,7 @@
   .toolsCards {
     display: flex;
     flex-direction: column;
-    align-items: stretch; /* one card per row, as wide as the page */
+    align-items: stretch;
     gap: 50px;
   }
 

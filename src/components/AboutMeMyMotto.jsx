@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { bouncy, once, soft } from "../animations";
 import "./AboutMeMyMotto.css";
 
-// The two lines and the author come in one after the other.
 function comeIn(from, delay) {
   return {
     initial: { opacity: 0, ...from },

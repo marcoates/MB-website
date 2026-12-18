@@ -36,9 +36,7 @@
   border-radius: 25px;
 }
 
-/* The dark version of the animation has an empty border of 10px around the 600px picture
-   (room for the light line around the mascot):
-   620 / 600 brings the figure back to the size it has in the light theme. */
+/* the dark file has a 10px margin around the 600px figure, for its light outline: 620 / 600 */
 .aboutMeIntroMascot--dark {
   transform: scale(1.0333);
 }
@@ -97,7 +95,7 @@
     padding: 25px;
   }
 
-  /* a speech bubble, with the same line as the blocks of the site */
+  /* a speech bubble */
   .aboutMeIntroTitle h1 {
     padding: 20px;
     border-radius: var(--radiusBlock);
@@ -107,8 +105,7 @@
     box-shadow: 0 0 0 var(--keylineWidth) var(--keyline);
   }
 
-  /* The tip of the bubble: a square turned by 45 degrees, half inside the bubble (so it hides
-     the line where they join) and outlined on its two lower sides. */
+  /* its tip: a square turned 45 degrees, half inside the bubble to hide the line where they join */
   .aboutMeIntroTip {
     width: 24px;
     height: 24px;
@@ -116,7 +113,7 @@
     border-bottom: var(--keylineWidth) solid var(--keyline);
     background-color: var(--surface);
     transform: translateY(-50%) rotate(45deg);
-    margin-bottom: -12px; /* the half that sits inside the bubble takes no room */
+    margin-bottom: -12px;
   }
 
   .aboutMeIntroColumns {

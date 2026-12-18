@@ -5,7 +5,7 @@
   padding: 25px 50px 100px 50px;
 }
 
-/* A grid: every card is as tall as the tallest one, also when they go on two rows */
+/* every card as tall as the tallest one, also on two rows */
 .featureCards {
   display: grid;
   grid-template-columns: repeat(4, minmax(250px, 300px));
@@ -22,7 +22,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  align-content: flex-start; /* bar and text stay at the top, the extra height goes below */
+  align-content: flex-start;
   background-color: var(--surface);
 }
 
@@ -73,11 +73,10 @@
   color: var(--red);
 }
 
-/* The first card is about coding: cyan, the colour of coding, on grey. */
 .featureCard--coding {
   border: 5px solid var(--cyan);
   border-radius: 15px;
-  outline: 2px solid var(--cyan); /* over the inner edge of the border: no hairline between bar and border */
+  outline: 2px solid var(--cyan); /* hides the hairline between the border and the bar */
   outline-offset: -6px;
   overflow: hidden;
   color: var(--white);
@@ -113,10 +112,8 @@
   }
 }
 
-/* Small screens: one card at a time, between the two arrows */
 @media only screen and (max-width: 1000px) {
-  /* A few pixels of room above the card: its line sticks out of it, and the section does not paint outside
-     itself (see "contain" in styles.css), so with no room the top of the line was cut. */
+  /* room for the outline of the card, which the section would clip ("contain" in styles.css) */
   .features {
     --arrowSide: 25px;
     --arrowTop: 45%;
@@ -156,7 +153,7 @@
   }
 }
 
-/* The narrowest phones: the text of a card needs one more line */
+/* the text of a card needs one more line */
 @media only screen and (max-width: 359px) {
   .featureCards {
     height: 230px;

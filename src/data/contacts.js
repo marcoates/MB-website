@@ -1,4 +1,3 @@
-// Used by the footer, the contact window and the privacy policy.
 export const CITY = "Milan, Italy";
 export const PHONE = "+39 327 537 3956";
 export const EMAIL = "marco.braggion92@gmail.com";

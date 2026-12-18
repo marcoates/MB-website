@@ -1,5 +1,4 @@
-/* The pictures of a project page. There is nothing about a single project here: the rows are written in
-   projects.js, and the widths that keep a row at the same height are calculated in galleryLayout.js. */
+/* The rows of pictures come from projects.js, their widths from galleryLayout.js. */
 
 .projectGallery {
   --galleryGap: 25px;
@@ -30,7 +29,6 @@
   flex: none;
 }
 
-/* One picture (or video). Its box has the proportions of the file, so it is never cropped. */
 .projectPicture {
   width: 100%;
   background-color: var(--imagePlate);
@@ -44,14 +42,12 @@
   border-radius: var(--radiusBlock);
 }
 
-/* "cutout" in projects.js: a figure on a transparent background. It stands directly on the page; only the
-   dark theme, where its black lines would disappear, puts it on a light plate like the other pictures. */
+/* A cutout stands on the page, but on dark its black lines would vanish: it gets a light plate. */
 [data-theme="light"] .projectPicture--cutout {
   box-shadow: none;
   outline: none;
 }
 
-/* on the plate the figure does not touch the edges */
 [data-theme="dark"] .projectPicture--cutout .projectPictureFile {
   padding: 4%;
   object-fit: contain;

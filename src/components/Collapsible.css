@@ -1,5 +1,4 @@
-/* The row of this one-row grid goes from 0fr (closed) to 1fr (as tall as its content): the browser animates
-   the real height, nothing is measured by scripts, so there are no jumps. */
+/* A grid row from 0fr to 1fr: the browser animates the real height, with nothing measured in JS. */
 .collapsible {
   display: grid;
   grid-template-rows: 0fr;
@@ -21,7 +20,7 @@
     visibility 0s;
 }
 
-/* At once, without the movement (after the rules above, so it wins over them) */
+/* after the rules above, so it wins over them */
 .collapsible--instant {
   transition: none;
 }

@@ -12,7 +12,7 @@
   gap: 50px;
 }
 
-/* the list stays where it is, even when the panel beside it is taller */
+/* stays at the top, however tall the panel beside it */
 .educationList {
   align-self: start;
 }
@@ -29,8 +29,7 @@
   font-size: 2rem;
 }
 
-/* Every step has its colour, in the list and in its panel: from pink to dark red for the graphic steps,
-   from soft to deep cyan for the coding ones. */
+/* The colour of each step, shared by its row and its panel */
 .educationStep,
 .educationPanel {
   --stepText: var(--white);
@@ -89,7 +88,6 @@
   position: relative;
 }
 
-/* How the rows move between their looks is written once for every list, in src/animations.css. */
 .educationRow {
   width: 100%;
   display: flex;
@@ -101,7 +99,6 @@
   background-color: var(--stepColor);
 }
 
-/* An open row lights up: white fill, red end. With a mouse, so does the row under the pointer (below). */
 .educationRow[aria-expanded="true"] {
   padding: 15px 20px;
   color: var(--text);
@@ -139,8 +136,7 @@
   background-color: var(--softRed);
 }
 
-/* With a mouse, the row under the pointer lights up like an open one. Only with a mouse: a touch screen
-   keeps the last row tapped "under the pointer", so a row just closed would stay lit. */
+/* Only with a mouse: a touch screen keeps the last tapped row "hovered", so it would stay lit. */
 @media (hover: hover) {
   .listRow .educationRow:hover {
     color: var(--text);
@@ -177,7 +173,6 @@
   background-color: var(--plateOnSteps);
 }
 
-/* The locked steps lie under a dark veil, on both themes. Their title and the lock are drawn above it. */
 .educationItem--locked::after {
   content: "";
   position: absolute;
@@ -262,7 +257,6 @@
     display: none;
   }
 
-  /* down on a closed step, up on the open one, as on the rows of the jobs */
   .educationArrow {
     rotate: 90deg;
   }
@@ -271,7 +265,6 @@
     rotate: -90deg;
   }
 
-  /* Under the open row, which stays lit at the top: the avatar, then the details */
   .educationInside {
     padding: 0px 25px 50px 25px;
     background-color: var(--surface);

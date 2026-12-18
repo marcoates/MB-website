@@ -1,5 +1,4 @@
-/* The block that holds the arrows says how far they are from its sides (--arrowSide) and from its top
-   (--arrowTop). It can also change their colours. How they move under the finger is in src/animations.css. */
+/* The block that holds the arrows places them with --arrowSide and --arrowTop. */
 .carouselArrow {
   position: absolute;
   top: var(--arrowTop, 50%);

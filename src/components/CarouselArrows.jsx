@@ -1,7 +1,7 @@
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import "./CarouselArrows.css";
 
-// The two round arrows of a carousel. "item" is what they change: screen readers say "Next card".
+// "item" is what the arrows change: screen readers say "Next card".
 function CarouselArrows({ item, onPrevious, onNext, iconSize = "small" }) {
   return (
     <>

@@ -1,6 +1,6 @@
 .projectSlideshow {
   --arrowSide: 18px;
-  --arrowTop: calc(50% - 20px); /* half of their height: exactly in the middle */
+  --arrowTop: calc(50% - 20px); /* minus half the height of an arrow */
   width: 100%;
   aspect-ratio: 16 / 10;
   background-color: var(--surface);

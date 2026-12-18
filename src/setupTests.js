@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom";
 
-// What a browser has and the test environment (jsdom) does not.
+// Browser features that jsdom lacks.
 window.scrollTo = () => {};
 window.scrollBy = () => {};
 Element.prototype.scrollIntoView = () => {};

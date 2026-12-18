@@ -1,14 +1,12 @@
-/* Three links per row, as wide as the pictures above them (--projectColumn in styles.css). */
 .projectEmbedsContainer {
   width: var(--projectColumn);
-  margin: 13px auto 0; /* with the space of .projectContainer it makes the 25px of the pictures */
+  margin: 13px auto 0; /* with the gap of .projectContainer, the 25px between the pictures */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch; /* the cards of a row are equally tall */
+  align-items: stretch;
   gap: 25px;
 }
 
-/* A link to a video: the picture with the play button on top, title and short text below. */
 .projectEmbedBox {
   display: flex;
   flex-direction: column;
@@ -74,7 +72,6 @@
   transition: border-left-color 0.2s ease;
 }
 
-/* A post instead of a video: the LinkedIn mark takes the place of the play triangle. */
 .projectEmbedPlay--post {
   color: var(--red);
 }

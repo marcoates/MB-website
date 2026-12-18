@@ -41,8 +41,7 @@
     shiver 5s ease-in-out infinite;
 }
 
-/* A word of the neon sign is written three times, one over the other: off, red and cyan. To make it flash,
-   only the opacity of the two lit ones changes (src/animations.css). */
+/* Each word is drawn three times (off, red, cyan), so the flicker only animates opacity. */
 .neonWord {
   position: relative;
   padding: 5px 10px;
@@ -70,7 +69,7 @@
   animation: neonCyan 5.2s ease-in-out infinite;
 }
 
-/* the second word goes on its own */
+/* out of step with the first word */
 .neonWord:last-child::before,
 .neonWord:last-child::after {
   animation-duration: 5.5s;
@@ -82,7 +81,6 @@
   padding: 25px;
 }
 
-/* a sheet of cyan glass behind the text */
 .instagramDescription::before {
   content: "";
   position: absolute;
@@ -112,11 +110,10 @@
   justify-content: center;
   gap: 15px;
   font-weight: 500;
-  --hint: 20px 0; /* towards the pictures */
+  --hint: 20px 0;
   animation: hint 3s ease-in-out infinite;
 }
 
-/* The arrow points to the pictures: on the right, or below on small screens */
 .instagramHintIcon {
   rotate: 270deg;
   color: var(--red);

@@ -12,8 +12,6 @@ const SKILLS = [
   { name: "Back-End", score: 45, isCoding: true },
 ];
 
-// A ring that fills up to the score, with the number counting along. Two dots give it round ends: one stays
-// at the start, the other follows the end of the ring.
 function Skill({ name, score, isCoding, isStarted }) {
   const count = useMotionValue(0);
   const text = useTransform(count, (value) => `${Math.round(value)}%`);

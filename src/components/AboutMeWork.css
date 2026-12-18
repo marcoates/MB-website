@@ -41,8 +41,12 @@
   border-bottom-color: transparent;
 }
 
-.workRow:hover {
-  background-color: var(--rowHover);
+/* Only with a mouse: a touch screen keeps the last row tapped "under the pointer", so a row just closed
+   would keep this look. Written before the open look, which wins on an open row. */
+@media (hover: hover) {
+  .workRow:hover {
+    background-color: var(--rowHover);
+  }
 }
 
 .workRow[aria-expanded="true"] {
@@ -69,8 +73,10 @@
   background-color: var(--labelChip);
 }
 
-.workRow:hover .workCompany {
-  background-color: var(--labelChipHover);
+@media (hover: hover) {
+  .workRow:hover .workCompany {
+    background-color: var(--labelChipHover);
+  }
 }
 
 .workRow[aria-expanded="true"] .workCompany {

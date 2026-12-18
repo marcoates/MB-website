@@ -115,10 +115,12 @@
 
 /* Small screens: one card at a time, between the two arrows */
 @media only screen and (max-width: 1000px) {
+  /* A few pixels of room above the card: its line sticks out of it, and the section does not paint outside
+     itself (see "contain" in styles.css), so with no room the top of the line was cut. */
   .features {
     --arrowSide: 25px;
     --arrowTop: 45%;
-    padding: 0px 50px 50px 50px;
+    padding: var(--keylineWidth) 50px 50px 50px;
   }
 
   .featureCards {

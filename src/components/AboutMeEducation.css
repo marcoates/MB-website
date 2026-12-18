@@ -101,12 +101,9 @@
   background-color: var(--stepColor);
 }
 
+/* An open row lights up: white fill, red end. With a mouse, so does the row under the pointer (below). */
 .educationRow[aria-expanded="true"] {
   padding: 15px 20px;
-}
-
-.educationRow[aria-expanded="true"],
-.listRow .educationRow:hover {
   color: var(--text);
   background-color: var(--surface);
 }
@@ -124,8 +121,7 @@
   font-weight: 300;
 }
 
-.educationRow[aria-expanded="true"] .educationRowEnd,
-.listRow .educationRow:hover .educationRowEnd {
+.educationRow[aria-expanded="true"] .educationRowEnd {
   color: var(--red);
 }
 
@@ -138,10 +134,27 @@
   background-color: var(--plateOnSteps);
 }
 
-.educationRow[aria-expanded="true"] .educationSchool,
-.listRow .educationRow:hover .educationSchool {
+.educationRow[aria-expanded="true"] .educationSchool {
   color: var(--text);
   background-color: var(--softRed);
+}
+
+/* With a mouse, the row under the pointer lights up like an open one. Only with a mouse: a touch screen
+   keeps the last row tapped "under the pointer", so a row just closed would stay lit. */
+@media (hover: hover) {
+  .listRow .educationRow:hover {
+    color: var(--text);
+    background-color: var(--surface);
+  }
+
+  .listRow .educationRow:hover .educationRowEnd {
+    color: var(--red);
+  }
+
+  .listRow .educationRow:hover .educationSchool {
+    color: var(--text);
+    background-color: var(--softRed);
+  }
 }
 
 .educationBadge,
@@ -249,38 +262,25 @@
     display: none;
   }
 
+  /* down on a closed step, up on the open one, as on the rows of the jobs */
   .educationArrow {
-    transform: rotate(90deg);
+    rotate: 90deg;
   }
 
+  .educationRow[aria-expanded="true"] .educationArrow {
+    rotate: -90deg;
+  }
+
+  /* Under the open row, which stays lit at the top: the avatar, then the details */
   .educationInside {
     padding: 0px 25px 50px 25px;
     background-color: var(--surface);
   }
 
-  .educationInsideTitle {
-    padding: 25px 0px;
-  }
-
-  /* The title of an open step is a button: a tap closes the step, as it does on the row of a job */
-  .educationInsideToggle {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .educationInsideName {
-    padding: 10px;
-    font-size: 2rem;
-    text-shadow: 2px 2px var(--titleShadow);
-  }
-
   .educationAvatar {
-    flex: none;
+    display: block;
     width: 100px;
     height: 100px;
-    margin: 5px;
+    margin: 25px auto;
   }
 }

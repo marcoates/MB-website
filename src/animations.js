@@ -1,5 +1,3 @@
-import { animate } from "framer-motion";
-
 // The motion of the website made with framer-motion (the one made with CSS is in animations.css).
 // The same idea everywhere: what arrives moves a short way and settles softly, what leaves makes room at
 // once, and the mascot has a small bounce.
@@ -42,43 +40,37 @@ export function slideIn(isGoingBack) {
 }
 
 const TOP = 78; // the height of the header, with its line (px)
-let stopGlide = null; // the glide under way, if any
+let endGlide = null; // ends the glide under way, if any
 
-// Small screens: a row opens while the one that was open, perhaps above it, closes. The page follows the
-// two movements, so the row goes softly towards the top instead of being dragged off the screen.
-// Meanwhile nothing else moves the page: the browser does not shift it on its own to make up for what
-// closes above (class isGliding, see animations.css) and the header stays (event "glide", see Header).
-// With three corrections at once the list shook.
+// Small screens: the row that opens goes up, right under the header. The browser scrolls the page with its
+// own smooth scrolling, as the first version of the site did: a script that moved the page at every frame
+// while the list changed height ran late on real phones, and the list shook. Until the page stops the
+// header stays (event "glide", see Header) and the browser does not shift the page on its own (class
+// isGliding, see animations.css).
 export function glideToTop(row) {
-  if (stopGlide) stopGlide();
+  if (endGlide) endGlide();
 
   const root = document.documentElement;
   const isStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let animation = null;
-  let isOver = false;
+  let timer = null;
 
-  // the visitor who drags the page takes over; a tap does not stop the glide
-  const stop = () => {
-    if (isOver) return;
-    isOver = true;
-    if (animation) animation.stop();
-    window.removeEventListener("wheel", stop);
-    window.removeEventListener("touchmove", stop);
+  const end = () => {
+    clearTimeout(timer);
+    window.removeEventListener("scrollend", endIfArrived);
     root.classList.remove("isGliding");
     window.dispatchEvent(new CustomEvent("glide", { detail: false }));
-    if (stopGlide === stop) stopGlide = null;
+    if (endGlide === end) endGlide = null;
+  };
+  // "scrollend" also comes from the small jump that put the row back under the finger (useOpenRow)
+  const endIfArrived = () => {
+    if (Math.abs(row.getBoundingClientRect().top - TOP) < 2) end();
   };
 
-  stopGlide = stop;
+  endGlide = end;
   root.classList.add("isGliding");
   window.dispatchEvent(new CustomEvent("glide", { detail: true }));
-  window.addEventListener("wheel", stop, { passive: true });
-  window.addEventListener("touchmove", stop, { passive: true });
-
-  animation = animate(row.getBoundingClientRect().top, TOP, {
-    ...soft,
-    duration: isStill ? 0 : soft.duration,
-    onUpdate: (top) => window.scrollBy(0, row.getBoundingClientRect().top - top),
-    onComplete: stop,
-  });
+  row.style.scrollMarginTop = `${TOP}px`;
+  row.scrollIntoView({ behavior: isStill ? "auto" : "smooth", block: "start" });
+  window.addEventListener("scrollend", endIfArrived);
+  timer = setTimeout(end, 1000); // without "scrollend", or when the page cannot bring the row that far up
 }

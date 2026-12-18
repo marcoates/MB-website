@@ -5,7 +5,10 @@
   align-items: center;
   justify-content: center;
   gap: 25px;
-  margin: 50px 0px;
+  /* The line around the pictures of the last row sticks out of them and the section does not paint outside
+     itself (see "contain" in styles.css): it gets a few pixels of room, taken from the margin. */
+  margin: 50px 0px calc(50px - var(--keylineWidth));
+  padding-bottom: var(--keylineWidth);
   text-align: center;
 }
 

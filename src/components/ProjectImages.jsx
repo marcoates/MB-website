@@ -35,7 +35,6 @@ function ProjectImages({ project }) {
       {picture.video ? (
         <video
           className="projectPictureFile"
-          src={picture.video}
           aria-label={project.title + ", video"}
           autoPlay
           loop
@@ -44,7 +43,11 @@ function ProjectImages({ project }) {
           onLoadedMetadata={(event) =>
             checkRatio(picture, event.target.videoWidth, event.target.videoHeight)
           }
-        />
+        >
+          {/* The .mov files are MP4 inside. Served as "QuickTime", some browsers do not play them and
+              show a still frame: saying they are MP4 makes every browser play them. */}
+          <source src={picture.video} type="video/mp4" />
+        </video>
       ) : (
         <img
           className="projectPictureFile"

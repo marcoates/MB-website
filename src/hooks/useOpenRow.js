@@ -2,11 +2,11 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { glideToTop } from "../animations";
 import { useSteadyTap } from "./useSteadyTap";
 
-// A list where one row at a time opens (Education, Work). On small screens the details open inside the
-// list and a second tap closes them; the row that opens glides to the top of the page. A row open ABOVE
-// it closes at once, without the movement: closing it in time with the glide made the list jump.
-// "rowOf" says which element glides, starting from the button that was pressed.
-export function useOpenRow(isSmallScreen, rowOf = (button) => button) {
+// A list where one row at a time opens (Education, Work). On small screens the details open under the
+// row, which stays and closes them with a second tap; the row that opens glides to the top of the page.
+// A row open ABOVE it closes at once, without the movement: closing it in time with the glide made the
+// list jump.
+export function useOpenRow(isSmallScreen) {
   const [openIndex, setOpenIndex] = useState(null);
   const [instantIndex, setInstantIndex] = useState(null);
   const glide = useRef(null);
@@ -15,7 +15,7 @@ export function useOpenRow(isSmallScreen, rowOf = (button) => button) {
   const toggle = (event, index) => {
     const isClosing = isSmallScreen && index === openIndex;
     if (isSmallScreen && !isClosing) {
-      const row = rowOf(event.currentTarget);
+      const row = event.currentTarget;
       glide.current = { row, top: row.getBoundingClientRect().top };
       if (openIndex !== null && openIndex < index) setInstantIndex(openIndex);
     }

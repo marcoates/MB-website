@@ -89,18 +89,23 @@ describe.each([
     window.matchMedia = matchMedia;
   });
 
+  // The details of a step: beside the list, in a panel with their title; on small screens, under the row,
+  // which stays in the list and says it is open
+  const openStep = (name) =>
+    isSmall
+      ? screen.queryByRole("button", { name: new RegExp(`^${name}`), expanded: true })
+      : screen.queryByRole("heading", { level: 3, name: new RegExp(`^${name}`) });
+
   test.each([
     ["Art Dreamer", "Product Designer"],
     ["Product Designer", "Art Dreamer"],
   ])("from the details of %s to the ones of %s", async (first, second) => {
-    const details = (name) => ({ level: 3, name: new RegExp(`^${name}`) });
-
     click(screen.getAllByRole("button", { name: new RegExp(first) })[0]);
-    expect(await screen.findByRole("heading", details(first))).toBeInTheDocument();
+    await waitFor(() => expect(openStep(first)).toBeInTheDocument());
 
     click(screen.getAllByRole("button", { name: new RegExp(second) })[0]);
-    expect(await screen.findByRole("heading", details(second))).toBeInTheDocument();
-    expect(screen.queryByRole("heading", details(first))).not.toBeInTheDocument();
+    await waitFor(() => expect(openStep(second)).toBeInTheDocument());
+    expect(openStep(first)).not.toBeInTheDocument();
   });
 
   test("a job", async () => {
@@ -117,11 +122,12 @@ describe.each([
   });
 
   if (isSmall) {
-    test("the title of an open step closes it", async () => {
-      const heading = { level: 3, name: /^Art Dreamer/ };
-      click(screen.getAllByRole("button", { name: /Art Dreamer/ })[0]);
-      click(await screen.findByRole("button", { name: /^Art Dreamer/, expanded: true }));
-      await waitFor(() => expect(screen.queryByRole("heading", heading)).not.toBeInTheDocument());
+    test("an open step keeps its row, and the row closes it", () => {
+      const [row] = screen.getAllByRole("button", { name: /^Art Dreamer/ });
+      click(row);
+      expect(openStep("Art Dreamer")).toBe(row);
+      click(row);
+      expect(row).toHaveAttribute("aria-expanded", "false");
     });
   }
 });

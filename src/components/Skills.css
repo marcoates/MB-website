@@ -38,9 +38,11 @@
 }
 
 .skillRing {
+  --ringSize: 150px;
+  --ringWidth: 20px; /* how thick the ring is, and how large its round ends */
   position: relative;
-  width: 150px;
-  height: 150px;
+  width: var(--ringSize);
+  height: var(--ringSize);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,8 +54,8 @@
 .skillRing::before {
   content: "";
   position: absolute;
-  width: 110px;
-  height: 110px;
+  width: calc(var(--ringSize) - 2 * var(--ringWidth));
+  height: calc(var(--ringSize) - 2 * var(--ringWidth));
   border-radius: 50%;
   background-color: var(--core);
 }
@@ -80,9 +82,29 @@
   content: "";
   position: absolute;
   top: 0;
-  left: calc(50% - 10px);
-  width: 20px;
-  height: 20px;
+  left: calc(50% - var(--ringWidth) / 2);
+  width: var(--ringWidth);
+  height: var(--ringWidth);
   border-radius: 50%;
   background-color: var(--ring);
+}
+
+/* Phones: smaller rings, two in a row */
+@media only screen and (max-width: 600px) {
+  .skills {
+    gap: 30px 10px;
+  }
+
+  .skillHalo {
+    padding: 8px;
+  }
+
+  .skillRing {
+    --ringSize: 118px;
+    --ringWidth: 16px;
+  }
+
+  .skillCount {
+    font-size: 1.6rem;
+  }
 }

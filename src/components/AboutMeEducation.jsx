@@ -45,16 +45,9 @@ function StepRow({ step, isOpen, tapProps }) {
   );
 }
 
-// On small screens the details take the place of the row (and their title closes them again): the whole
-// step glides, and the focus must not stay on the row that disappears.
-function stepOf(button) {
-  button.blur();
-  return button.closest("li");
-}
-
 function AboutMeEducation() {
   const isSmallScreen = useMediaQuery("(max-width:1000px)");
-  const { openIndex, instantIndex, toggleProps } = useOpenRow(isSmallScreen, stepOf);
+  const { openIndex, instantIndex, toggleProps } = useOpenRow(isSmallScreen);
   const openStep = education[openIndex];
 
   return (
@@ -76,48 +69,28 @@ function AboutMeEducation() {
           <ul className="educationSteps outlined outlineOnTop">
             {education.map((step, index) => {
               const isOpen = index === openIndex;
-              const isInstant = index === instantIndex;
-              const toggleThis = toggleProps(index);
-              const row = <StepRow step={step} isOpen={isOpen} tapProps={toggleThis} />;
 
               return (
                 <li key={step.title} className={`educationStep educationStep${index}`}>
-                  {!isSmallScreen && row}
+                  <StepRow step={step} isOpen={isOpen} tapProps={toggleProps(index)} />
 
-                  {/* Small screens: the details take the place of the row */}
+                  {/* Small screens: the details open under the row, which stays lit and closes them */}
                   {isSmallScreen && (
-                    <>
-                      <Collapsible isOpen={!isOpen} isInstant={isInstant}>
-                        {row}
-                      </Collapsible>
-                      <Collapsible isOpen={isOpen} isInstant={isInstant}>
-                        <motion.div
-                          className="educationInside"
-                          initial={false}
-                          animate={isOpen ? "shown" : "hidden"}
-                        >
-                          <h3 className="educationInsideTitle">
-                            <button
-                              type="button"
-                              className="plainButton educationInsideToggle"
-                              aria-expanded={isOpen}
-                              {...toggleThis}
-                            >
-                              <span className="educationInsideName">
-                                {step.title} {step.isLocked && "🔒"}
-                              </span>
-                              <motion.img
-                                className="educationAvatar"
-                                src={step.avatar}
-                                alt=""
-                                variants={popUp}
-                              />
-                            </button>
-                          </h3>
-                          <ItemDetails item={step} />
-                        </motion.div>
-                      </Collapsible>
-                    </>
+                    <Collapsible isOpen={isOpen} isInstant={index === instantIndex}>
+                      <motion.div
+                        className="educationInside"
+                        initial={false}
+                        animate={isOpen ? "shown" : "hidden"}
+                      >
+                        <motion.img
+                          className="educationAvatar"
+                          src={step.avatar}
+                          alt=""
+                          variants={popUp}
+                        />
+                        <ItemDetails item={step} />
+                      </motion.div>
+                    </Collapsible>
                   )}
                 </li>
               );

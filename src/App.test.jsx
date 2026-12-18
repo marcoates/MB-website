@@ -1,9 +1,7 @@
-import emailjs from "@emailjs/browser";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import App from "./App";
+import { EMAIL, LINKEDIN, PHONE } from "./data/contacts";
 import { projects } from "./data/projects";
-
-jest.mock("@emailjs/browser");
 
 // Opens the website at an address, as a visitor does.
 function visit(path) {
@@ -14,8 +12,6 @@ function visit(path) {
 
 const button = (name) => screen.getByRole("button", { name });
 const click = (element) => fireEvent.click(element);
-const write = (label, value) =>
-  fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 const portfolioLinks = () =>
   screen.getAllByRole("link").filter((link) => link.getAttribute("href").startsWith("/project/"));
@@ -150,60 +146,40 @@ describe("FAQ", () => {
   });
 });
 
-describe("contact form", () => {
+describe("contact window", () => {
   beforeEach(() => {
     visit("/");
     click(button("CONTACT ME"));
-    write("Name", "Ada Lovelace");
-    write("Email", "ada@example.com");
-    write("Message", "Hello Marco!");
   });
 
-  test("the consent is required: without it the browser does not send the form", () => {
-    const consent = screen.getByRole("checkbox");
-    expect(consent).toBeInvalid();
-    click(consent);
-    expect(consent).toBeValid();
+  test("it shows how to reach me", () => {
+    const contacts = within(screen.getByRole("dialog", { name: "LET'S CHAT!" }));
+    const link = (name) => contacts.getByRole("link", { name });
+
+    expect(link(EMAIL)).toHaveAttribute("href", `mailto:${EMAIL}`);
+    expect(link("LinkedIn")).toHaveAttribute("href", LINKEDIN);
+    expect(link(PHONE)).toHaveAttribute("href", `tel:${PHONE.replace(/\s/g, "")}`);
   });
 
-  test("it says thanks when the message has left", async () => {
-    emailjs.sendForm.mockResolvedValue();
-    click(screen.getByRole("checkbox"));
-    click(button("SEND"));
+  test("the email address can be copied", async () => {
+    const writeText = jest.fn().mockResolvedValue();
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
 
-    expect(await screen.findByText("Thanks for your message!")).toBeInTheDocument();
-    expect(emailjs.sendForm).toHaveBeenCalledTimes(1);
+    click(button("COPY"));
+    expect(await screen.findByRole("button", { name: "COPIED!" })).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith(EMAIL);
   });
 
-  test("when something goes wrong it says so and keeps what was written", async () => {
-    emailjs.sendForm.mockRejectedValue(new Error("offline"));
-    click(screen.getByRole("checkbox"));
-    click(button("SEND"));
-
-    expect(await screen.findByRole("alert")).toHaveTextContent("Your message was not sent");
-    expect(screen.getByLabelText("Message")).toHaveValue("Hello Marco!");
-    expect(button("SEND")).toBeEnabled();
+  // What the browser does when Esc is pressed: it closes the window and tells the page
+  test("Esc closes it", () => {
+    const dialog = screen.getByRole("dialog");
+    dialog.close();
+    fireEvent(dialog, new Event("close"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
-});
 
-describe("windows", () => {
-  // What the browser does when Esc is pressed: it closes the window on top and tells the page
-  const pressEsc = () => {
-    const onTop = screen.getAllByRole("dialog").pop();
-    onTop.close();
-    fireEvent(onTop, new Event("close"));
-  };
-
-  test("Esc closes the privacy policy and leaves the contact form under it", () => {
-    visit("/");
-    click(button("CONTACT ME"));
-    click(within(screen.getByRole("dialog")).getByRole("button", { name: "Privacy Policy" }));
-    expect(screen.getAllByRole("dialog")).toHaveLength(2);
-
-    pressEsc();
-    expect(screen.getByRole("dialog", { name: "LET'S CHAT!" })).toBeInTheDocument();
-
-    pressEsc();
+  test("a click on the dark area around it closes it", () => {
+    click(screen.getByRole("dialog"));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

@@ -77,7 +77,7 @@
 
 @media only screen and (max-width: 768px) {
   .popup {
-    width: 75%;
+    width: calc(100% - 30px);
     max-width: none;
     gap: 0px;
   }

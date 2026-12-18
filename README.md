@@ -11,7 +11,6 @@ My portfolio: who I am, what I do, and a page for each project. I drew the chara
 - **React 18** and **React Router**, on Create React App
 - **Plain CSS**, one file for each component
 - **Framer Motion** for the animations, **Material UI** for the icons
-- **EmailJS** to deliver the messages of the contact form
 - **GitHub Pages** to host it all
 
 ## Worth a look
@@ -32,8 +31,6 @@ cd MB-website
 npm install
 npm start
 ```
-
-The contact form needs the keys of an EmailJS account: copy `.env.example` to `.env` and write them there. Without them the website works, but the messages are not sent.
 
 | Command          | What it does                              |
 | ---------------- | ----------------------------------------- |

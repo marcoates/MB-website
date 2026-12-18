@@ -101,7 +101,7 @@ html.isGliding {
   }
 }
 
-/* The rocket of the contact form. */
+/* The rocket of the contact window. */
 @keyframes tremble {
   to {
     translate: -2px -2px;

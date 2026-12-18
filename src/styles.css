@@ -53,7 +53,6 @@
   --pageBg: #e9e3e4; /* a warm grey: it sits well with the pink and the red */
   --pageDot: #3c3c3c0c; /* the dots of the comic-book screen on the page: faint */
   --surface: var(--white); /* cards, panels, lists */
-  --inputBg: var(--white); /* form fields */
   --text: var(--gray);
   --textStrong: var(--darkGray);
   --textMuted: #6b6565; /* secondary text: dark enough to be read at a light weight */
@@ -121,7 +120,6 @@
   --pageBg: var(--night);
   --pageDot: #ffffff09;
   --surface: #202020;
-  --inputBg: #121212;
   --text: #f5f1f1;
   --textStrong: var(--white);
   --textMuted: #b5acac;

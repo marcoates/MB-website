@@ -2,10 +2,10 @@ import { useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import "./Popup.css";
 
-// A window over the page: contact form and privacy policy.
+// A window over the page: contacts and privacy policy.
 // It is the <dialog> of the browser, which takes care of the keyboard: Esc closes it, Tab stays inside,
-// and when it closes the focus goes back to the button that opened it.
-function Popup({ icon: Icon, title, className = "", closesOutside = false, onClose, children }) {
+// and when it closes the focus goes back to the button that opened it. A click outside closes it too.
+function Popup({ icon: Icon, title, className = "", onClose, children }) {
   const dialogRef = useRef(null);
   const titleId = useId();
 
@@ -22,13 +22,13 @@ function Popup({ icon: Icon, title, className = "", closesOutside = false, onClo
       className={`outlined popup ${className}`}
       aria-labelledby={titleId}
       onClose={(event) => {
-        // React also tells the window under this one (the privacy policy opens from the contact form):
-        // that one is still open and stays there
+        // React passes this event on from a window opened inside this one too: only the window that
+        // has really closed goes away
         if (!event.currentTarget.open) onClose();
       }}
       onClick={(event) => {
         // only the dark area around the window has the dialog itself as target
-        if (closesOutside && event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) onClose();
       }}
     >
       <div className="popupTopBar">

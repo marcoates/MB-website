@@ -8,7 +8,7 @@ import "./PrivacyPolicy.css";
 // The "Privacy Policy" button with its window.
 //
 // The text describes what the website really does: fonts (public/index.html), videos (YoutubeEmbed.jsx),
-// contact form (ContactPopup.jsx), saved theme (theme.js). If one of them changes, update it here too.
+// saved theme (theme.js), no forms. If one of them changes, update it here too.
 function PrivacyPolicy({ className = "privacyLink" }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -23,18 +23,17 @@ function PrivacyPolicy({ className = "privacyLink" }) {
           icon={PolicyIcon}
           title="PRIVACY POLICY"
           className="privacyPopup"
-          closesOutside
           onClose={() => setIsOpen(false)}
         >
           <div className="popupBody privacyBody">
-            <p className="privacyLastUpdated">Last updated: December 15, 2026</p>
+            <p className="privacyLastUpdated">Last updated: December 18, 2026</p>
 
             <section className="privacySection">
               <h2>1. In short</h2>
               <p>
-                This website is my personal portfolio. It has no cookies, no analytics and no
-                advertising. The only personal details I receive are the ones you write in the
-                contact form, and I use them only to reply to you.
+                This website is my personal portfolio. It has no cookies, no analytics, no
+                advertising and no forms: it does not collect your personal details. If you write to
+                me or call me, I use your details only to reply to you.
               </p>
             </section>
 
@@ -68,32 +67,17 @@ function PrivacyPolicy({ className = "privacyLink" }) {
             </section>
 
             <section className="privacySection">
-              <h2>4. When you use the contact form</h2>
-              <p>I receive what you write in the form:</p>
-              <ul>
-                <li>Name</li>
-                <li>Email address</li>
-                <li>Phone number (optional)</li>
-                <li>Message</li>
-              </ul>
+              <h2>4. When you write to me</h2>
               <p>
-                I need it to reply to you, and I use it for nothing else. The legal basis is your
-                consent, which you give by ticking the box before sending, and, if you write to me
-                about a job, the steps needed before an agreement.
+                If you write to me by email, contact me on LinkedIn or call me, I receive what you
+                send me and I use it only to reply to you. The legal basis is my legitimate interest
+                in answering you and, if you write to me about a job, the steps needed before an
+                agreement.
               </p>
               <p>
-                The message is delivered to my mailbox by{" "}
-                <ExternalLink to="https://www.emailjs.com/legal/privacy-policy/">
-                  EmailJS
-                </ExternalLink>
-                , which works on my behalf, has its servers in the USA and keeps a copy for up to 30
-                days. My mailbox is on Gmail, a service of Google. I do not sell your details or
-                share them with anyone else.
-              </p>
-              <p>
-                I keep your message as long as our conversation needs it, then I delete it, or
-                earlier if you ask me to. Using the form is your choice, but without an email
-                address I cannot reply.
+                My mailbox is on Gmail, a service of Google. I keep your message as long as our
+                conversation needs it, then I delete it, or earlier if you ask me to. I do not sell
+                your details or share them with anyone else.
               </p>
             </section>
 
@@ -135,10 +119,9 @@ function PrivacyPolicy({ className = "privacyLink" }) {
             <section className="privacySection">
               <h2>8. Data outside the European Union</h2>
               <p>
-                GitHub, EmailJS and Google may process data in the United States, with the
-                safeguards required by the GDPR: the Standard Contractual Clauses approved by the
-                European Commission and, for GitHub and Google, also the EU-U.S. Data Privacy
-                Framework.
+                GitHub and Google may process data in the United States, with the safeguards
+                required by the GDPR: the Standard Contractual Clauses approved by the European
+                Commission and the EU-U.S. Data Privacy Framework.
               </p>
             </section>
 

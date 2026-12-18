@@ -1,17 +1,29 @@
+/* The mascot at its desk beside the ways to reach me; when the window is narrow they go one under the
+   other. */
 .contactBody {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 25px;
-  padding: 0px 35px 30px 35px;
+  justify-content: center;
+  gap: 25px 35px;
+  padding: 0px 40px 40px 40px;
+}
+
+.contactMascot {
+  width: 220px;
+}
+
+.contactText {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .contactInvitation {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 25px;
-  padding: 10px 25px;
+  gap: 20px;
   font-weight: 500;
 }
 
@@ -20,135 +32,64 @@
   animation: tremble 0.5s linear infinite alternate;
 }
 
-.contactForm {
-  width: 100%;
+.contactWays {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 10px;
+  list-style: none;
+}
+
+/* COPY stays beside the email: on a narrow screen the address goes on two lines instead */
+.contactWays li {
+  display: flex;
   gap: 10px;
 }
 
-.contactField {
-  width: 100%;
+/* Each way is a chip like the facts of a job: red symbol, grey plate. Its text turns red under the
+   pointer, like every link. */
+.contactWay {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* The fields are outlined like the blocks of the site, with a thinner line; the line turns red in the
-   field you are writing in. */
-.contactInput {
-  width: 100%;
-  padding: 7px 10px;
-  border: 2px solid var(--keyline);
-  border-radius: 5px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--text);
-  background-color: var(--inputBg);
-  transition: border-color 0.2s;
-}
-
-.contactInput::placeholder {
-  color: var(--textMuted);
-  opacity: 1;
-}
-
-.contactInput:focus {
-  border-color: var(--red);
-  outline: none;
-}
-
-.contactMessage {
-  margin-top: 15px;
-}
-
-.contactConsent {
-  width: 100%;
-  display: flex;
-  justify-content: center;
   align-items: center;
   gap: 15px;
-  margin-top: 15px;
-  font-size: 0.75rem;
-}
-
-.contactConsent input {
-  flex: none;
-  cursor: pointer;
-}
-
-/* The message did not leave: shown above the button, what the visitor wrote stays in the form */
-.contactError {
-  width: 100%;
-  margin-top: 15px;
-  padding: 8px 12px;
-  border: 2px solid var(--red);
+  padding: 10px 15px;
   border-radius: 5px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  background-color: var(--chipBg);
 }
 
-.contactError a {
+.contactWay svg {
+  flex: none;
   color: var(--red);
-  text-decoration: underline;
 }
 
-.contactSend {
-  margin-top: 25px;
-  padding: 10px 25px;
+.contactWayText {
+  overflow-wrap: anywhere;
+}
+
+/* on a narrow screen the address goes on two lines before the "@", not in the middle of a word */
+.contactEmailDomain {
+  display: inline-block;
+}
+
+.contactCopy {
+  flex: none;
+  padding: 10px 15px;
   border: 1px solid var(--red);
   border-radius: 5px;
-  font-family: inherit;
+  font-size: 0.9rem;
   color: var(--red);
-  background-color: transparent;
-  cursor: pointer;
-  transition: 0.3s;
+  transition:
+    color var(--motion),
+    background-color var(--motion);
 }
 
-.contactSend:hover {
-  transform: scale(1.1);
-  color: var(--white);
-  background-color: var(--red);
-}
-
-/* While the message is leaving */
-.contactSend:disabled {
-  transform: none;
-  color: var(--red);
-  background-color: transparent;
-  opacity: 0.6;
-  cursor: default;
-}
-
-/* The message has left */
-.contactThanks {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 0px 50px 25px 75px;
-}
-
-.contactThanksMascot {
-  width: 50%;
-  min-width: 0;
-}
-
-.contactThanksText {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-}
-
-.contactThanksText h3 {
-  font-size: 2rem;
-}
-
-.contactThanksText p {
-  padding: 5px 10px;
+/* only with a mouse: a touch screen would keep the button red after the tap */
+@media (hover: hover) {
+  .contactCopy:hover {
+    color: var(--white);
+    background-color: var(--red);
+  }
 }
 
 @media only screen and (max-width: 1000px) {
@@ -162,29 +103,20 @@
     padding: 25px;
   }
 
+  .contactMascot {
+    width: 60%;
+  }
+
   .contactInvitation {
+    justify-content: center;
     gap: 15px;
-    padding: 15px;
   }
 
   .contactRocket {
     font-size: 2rem;
   }
 
-  .contactMessage,
-  .contactConsent,
-  .contactSend {
-    margin-top: 0px;
-  }
-
-  .contactThanks {
-    flex-direction: column;
-    justify-content: center;
-    padding: 25px;
-    text-align: center;
-  }
-
-  .contactThanksText {
-    align-items: center;
+  .contactWay {
+    font-size: 0.9rem;
   }
 }

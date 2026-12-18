@@ -1,0 +1,34 @@
+/* The row of this one-row grid goes from 0fr (closed) to 1fr (as tall as its content): the browser animates
+   the real height, nothing is measured by scripts, so there are no jumps. */
+.collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--unfold) var(--soft),
+    opacity var(--unfold) var(--soft),
+    visibility 0s var(--unfold);
+}
+
+.collapsible--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--unfold) var(--soft),
+    opacity var(--unfold) var(--soft),
+    visibility 0s;
+}
+
+.collapsibleClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible,
+  .collapsible--open {
+    transition: none;
+  }
+}

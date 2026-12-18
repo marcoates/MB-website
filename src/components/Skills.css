@@ -1,178 +1,88 @@
-.SkillsContainer {
-    display: flex;
-}
-
-.SkillsList {
-    width: 100%;
-    display: flex;
-    list-style-type: none;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-    gap: 25px;
-}
-
-.SkillsItem {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-}
-
-.SkillsItem h1{
+.skills {
+  width: 100%;
   display: flex;
-  color: var(--text);
-  font-weight: 700;
-  font-size: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 25px;
+  list-style: none;
+}
+
+/* Red for graphics, cyan for coding. --angle, the point the ring has reached, comes from Skills.jsx. */
+.skill {
+  --ring: var(--red);
+  --halo: var(--softRed);
+  --core: var(--coreRed);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.skill--coding {
+  --ring: var(--cyan);
+  --halo: var(--softCyan);
+  --core: var(--coreCyan);
+}
+
+.skill h3 {
   padding: 10px 15px;
-  background-color: var(--surface);
   border-radius: 5px;
-  box-shadow: 0px 5px 15px var(--shadow);
+  font-size: 1rem;
+  background-color: var(--surface);
 }
 
-/* .SkillsItem:nth-child(1) h1{
-  background-color: var(--red);
-  color: white;
-}
-
-.SkillsItem:nth-child(2) h1{
-  background-color: var(--red);
-  color: white;
-}
-
-.SkillsItem:nth-child(3) h1{
-  background-color: var(--red);
-  color: white;
-}
-
-.SkillsItem:nth-child(4) h1{
-  background-color: var(--gray);
-  color: white;
-}
-
-.SkillsItem:nth-child(5) h1{
-  background-color: var(--gray);
-  color: white;
-} */
-
-.skillsWrapper{
-  background-color: var(--tintSoft);
+.skillHalo {
   padding: 10px;
   border-radius: 50%;
+  background-color: var(--halo);
 }
 
-.skillsWrapper4{
-  background-color: var(--codingSoft);
-}
-
-.skillsWrapper5{
-  background-color: var(--codingSoft);
-}
-
-.circularSkills {
+.skillRing {
   position: relative;
   width: 150px;
   height: 150px;
-  background: conic-gradient(#3c3c3c, 3.6deg, transparent, 360deg);
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  background: conic-gradient(var(--ring) var(--angle), transparent 0deg);
 }
 
-.circularSkills::before {
+/* the disc in the middle */
+.skillRing::before {
   content: "";
   position: absolute;
-  height: 110px;
   width: 110px;
-  background-color: var(--skillCore);
+  height: 110px;
   border-radius: 50%;
-  box-shadow: 0px 1px 0 var(--shadow);
+  background-color: var(--core);
 }
 
-.circularSkills4::before{
-  content: "";
-  position: absolute;
-  height: 110px;
-  width: 110px;
-  background-color: var(--codingCore);
-  border-radius: 50%;
-  box-shadow: 0px 1px 0 var(--shadow);
-}
-
-.circularSkills5::before{
-  content: "";
-  position: absolute;
-  height: 110px;
-  width: 110px;
-  background-color: var(--codingCore);
-  border-radius: 50%;
-  box-shadow: 0px 1px 0 var(--shadow);
-}
-
-.progressValue {
+.skillCount {
   position: relative;
-  font-weight: 600;
   font-size: 2rem;
-  color: var(--text);
+  font-weight: 600;
 }
 
-.progressValue p{
-  font-weight: 300;
-  font-size: 1rem;
-}
-
-.ballWrapper {
+/* the two dots: each one is at the top of a box as large as the ring, and the second box turns */
+.skillStart,
+.skillEnd {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
+  inset: 0;
 }
 
-.ballOne {
+.skillEnd {
+  rotate: var(--angle);
+}
+
+.skillStart::before,
+.skillEnd::before {
+  content: "";
   position: absolute;
+  top: 0;
+  left: calc(50% - 10px);
   width: 20px;
   height: 20px;
-  background-color: var(--red);
   border-radius: 50%;
-  top: 0;
-}
-
-.ballOne4 {
-  background-color: var(--coding);
-}
-
-.ballOne5 {
-  background-color: var(--coding);
-
-}
-
-.ballTwo {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  background-color: var(--red);
-  border-radius: 50%;
-  top: 0;
-}
-
-.ballTwo4 {
-  background-color: var(--coding);
-}
-
-.ballTwo5 {
-  background-color: var(--coding);
-}
-
-@media only screen and (max-width: 900px) {
-
-  .SkillsList {
-    width: 100%;
-    display: flex;
-    list-style-type: none;
-    justify-content: space-evenly;
-}
-
+  background-color: var(--ring);
 }

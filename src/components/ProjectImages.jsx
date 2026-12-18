@@ -1,22 +1,16 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useMediaQuery } from "@mui/material";
-import { projects } from "../components/projects";
 import { shapeOf, widthInRow, smallScreenRows } from "./galleryLayout";
-import "./ProjectImages.css";
-import YoutubeEmbed from "./YoutubeEmbed";
 import ProjectSlideshow from "./ProjectSlideshow";
+import YoutubeEmbed from "./YoutubeEmbed";
+import "./ProjectImages.css";
 
-// The top of a project page, in this order: slideshow, YouTube video ("youtube" in projects.js: the id of
-// the video and its cover), pictures. A project can have any of them.
+// The top of a project page, in this order: slideshow, YouTube video ("youtube" in src/data/projects.js:
+// the id of the video and its cover), pictures. A project can have any of them.
 // The pictures follow the rows written in projects.js, where the format is explained.
-function ProjectImages(props) {
+function ProjectImages({ project }) {
   const isSmallScreen = useMediaQuery("(max-width:900px)");
   const [measured, setMeasured] = useState({});
-
-  const project = projects.find((item) => item.url === props.name);
-  if (!project) {
-    return null;
-  }
 
   const fileOf = (picture) => picture.src || picture.video;
   const ratioOf = (picture) => measured[fileOf(picture)] || picture.ratio || 1.5;
@@ -31,7 +25,11 @@ function ProjectImages(props) {
 
   const renderPicture = (picture) => (
     <div
-      className={"projectPicture" + (picture.cutout ? " projectPicture--cutout" : "")}
+      className={
+        picture.cutout
+          ? "projectPicture projectPicture--cutout outlined"
+          : "projectPicture outlined"
+      }
       style={{ aspectRatio: String(ratioOf(picture)) }}
     >
       {picture.video ? (
@@ -46,7 +44,7 @@ function ProjectImages(props) {
           onLoadedMetadata={(event) =>
             checkRatio(picture, event.target.videoWidth, event.target.videoHeight)
           }
-        ></video>
+        />
       ) : (
         <img
           className="projectPictureFile"
@@ -55,7 +53,7 @@ function ProjectImages(props) {
           onLoad={(event) =>
             checkRatio(picture, event.target.naturalWidth, event.target.naturalHeight)
           }
-        ></img>
+        />
       )}
     </div>
   );
@@ -86,17 +84,15 @@ function ProjectImages(props) {
   const rows = isSmallScreen ? smallScreenRows(project.images, ratioOf) : project.images;
 
   return (
-    <div className="projectGallery" key={project.id}>
-      {project.slideshow ? (
-        <ProjectSlideshow slides={project.slideshow} title={project.title} />
-      ) : null}
-      {project.youtube ? (
+    <div className="projectGallery">
+      {project.slideshow && <ProjectSlideshow slides={project.slideshow} title={project.title} />}
+      {project.youtube && (
         <YoutubeEmbed
           embedId={project.youtube.id}
           cover={project.youtube.cover}
           title={project.title}
         />
-      ) : null}
+      )}
       {rows.map((row, index) => {
         // A row of upright pictures, as wide as the page, would be taller than the screen:
         // it stops at a comfortable height and stays in the middle.

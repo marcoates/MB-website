@@ -1,9 +1,8 @@
-import React from "react";
-import "./ThemeToggle.css";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTheme, preloadOtherTheme } from "../theme";
+import { preloadOtherTheme, useTheme } from "../theme";
+import "./ThemeToggle.css";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -13,8 +12,7 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      className="themeToggle"
-      data-theme-toggle
+      className="plainButton themeToggle"
       onClick={toggleTheme}
       onPointerEnter={preloadOtherTheme}
       onFocus={preloadOtherTheme}

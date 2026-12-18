@@ -1,594 +1,280 @@
-.container {
+.education {
   display: flex;
-  padding: 100px;
   flex-direction: column;
   gap: 15px;
+  padding: 100px;
 }
 
-.AboutMeEducationtitleContainer {
-  display: flex;
-  justify-content: center;
-}
-
-.listsContainer {
+.educationColumns {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
-  border-radius: 10px;
-  gap: 50px;
   align-items: center;
+  gap: 50px;
 }
 
-.list {
+/* the list stays where it is, even when the panel beside it is taller */
+.educationList {
+  align-self: start;
+}
+
+.educationStart {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px 0px 25px;
+  font-weight: 500;
+}
+
+.educationStartIcon {
+  font-size: 2rem;
+}
+
+/* Every step has its colour, in the list and in its panel: from pink to dark red for the graphic steps,
+   from soft to deep cyan for the coding ones. */
+.educationStep,
+.educationPanel {
+  --stepText: var(--white);
+}
+
+.educationStep0 {
+  --stepColor: var(--lightRed);
+  --stepText: var(--gray);
+}
+
+.educationStep1 {
+  --stepColor: var(--midLightRed);
+  --stepText: var(--gray);
+}
+
+.educationStep2 {
+  --stepColor: var(--coral);
+}
+
+.educationStep3 {
+  --stepColor: var(--red);
+}
+
+.educationStep4 {
+  --stepColor: var(--darkRed);
+}
+
+.educationStep5 {
+  --stepColor: var(--lightCyan);
+  --stepText: var(--darkGray);
+}
+
+.educationStep6 {
+  --stepColor: var(--cyan);
+  --stepText: var(--darkGray);
+}
+
+.educationStep7 {
+  --stepColor: var(--midDarkCyan);
+}
+
+.educationStep8 {
+  --stepColor: var(--darkCyan);
+}
+
+/* ---------- The list ---------- */
+
+.educationSteps {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  list-style: none;
+  background-color: var(--surface);
 }
 
-.educationListings {
-  display: flex;
-  flex-direction: column;
-  border-radius: 10px;
-  box-shadow: 0px 5px 10px var(--shadow);
-}
-
-.item {
-  display: flex;
-  flex-direction: row;
-  border-radius: 10px;
+.educationItem {
   position: relative;
 }
 
-.itemTitle {
+/* How the rows move between their looks is written once for every list, in src/animations.css. */
+.educationRow {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
   padding: 15px;
-  display: flex;
-  align-items: center;
-  font-size: 1rem;
   font-weight: 500;
-  gap: 15px;
-  background-color: var(--gray);
-  color: white;
-  cursor: pointer;
+  color: var(--stepText);
+  background-color: var(--stepColor);
 }
 
-/* How the rows move between their looks is written once, in src/animations.css. */
-.itemTitle:hover {
-  background-color: var(--surface);
-  color: var(--text);
-}
-
-.itemTitleClicked {
-  width: 100%;
+.educationRow[aria-expanded="true"] {
   padding: 15px 20px;
-  display: flex;
-  align-items: center;
-  font-size: 1rem;
-  font-weight: 500;
-  gap: 15px;
-  cursor: pointer;
+}
+
+.educationRow[aria-expanded="true"],
+.listRow .educationRow:hover {
+  color: var(--text);
   background-color: var(--surface);
-  color: var(--text);
-}
-
-.itemTitleClicked .openCloseIconContainer {
-  color: var(--accent);
-}
-
-.itemTitle:hover .openCloseIconContainer {
-  color: var(--accent);
-}
-
-.itemTitleClicked .openCloseIconContainer .school {
-  background-color: var(--tintSoft);
-  color: var(--text);
-}
-
-.itemTitle:hover .openCloseIconContainer .school {
-  background-color: var(--tintSoft);
-  color: var(--text);
-}
-
-.itemTitle0 {
-  background-color: var(--ramp0);
-  color: var(--gray);
-}
-
-.itemTitle1 {
-  background-color: var(--ramp1);
-  color: var(--gray);
-}
-
-.itemTitle2 {
-  background-color: var(--ramp2);
-  color: white;
-}
-
-.itemTitle3 {
-  background-color: var(--ramp3);
-  color: white;
-}
-
-.itemTitle4 {
-  background-color: var(--ramp4);
-  color: white;
-}
-
-/* The development steps: shades of the coding cyan, with dark text. */
-.itemTitle5 {
-  background-color: var(--ramp5);
-  color: var(--codingText);
-}
-
-.itemTitle6 {
-  background-color: var(--ramp6);
-  color: var(--codingText);
-}
-
-/* The two locked steps lie under a dark veil, on both themes: their text is white. */
-.itemTitle7 {
-  background-color: var(--ramp7);
-  color: var(--white);
-}
-
-.itemTitle8 {
-  background-color: var(--ramp8);
-  color: var(--white);
-}
-
-/* Their title is drawn above the veil, so it stays readable; avatar and colour stay dimmed under it.
-   (It lets the pointer through: the whole row keeps behaving as one locked row.) */
-.itemTitle7 .itemTitleText,
-.itemTitle8 .itemTitleText {
-  z-index: 2;
-  pointer-events: none;
-}
-
-.itemTitleIcon {
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.openCloseIconContainer {
-  padding: 5px;
-  margin-left: auto;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 15px;
-  font-weight: 300;
-}
-
-.school {
-  color: var(--gray);
-  font-size: 0.75rem;
-  padding: 5px;
-  background-color: rgba(255, 255, 255, 0.77);
-  border-radius: 5px;
-  text-align: right;
-}
-
-.messageContainer {
-  display: flex;
-  padding: 100px;
-  align-items: center;
-  gap: 50px;
-  font-size: 1.5rem;
-  color: var(--text);
-  justify-content: center;
-  overflow: hidden;
-}
-
-.itemContentWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.ItemAvatarWrapper {
-  display: flex;
-  width: 50px;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.ItemAvatar {
-  display: flex;
-  height: 150px;
-  width: 150px;
-  border-radius: 50%;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0px 5px 10px var(--shadow);
-  background-color: var(--lightRed);
-  padding: 0;
-}
-
-.itemContentContainer {
-  display: flex;
-}
-
-.itemContentList {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  background-color: var(--surface);
-  box-shadow: 0 5px 10px var(--shadow);
-  border-radius: 15px;
-  background-image: var(--surfaceImage);
-}
-
-.itemContentTitleList {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 20px;
-  color: var(--white); /* no corners of its own: the panel clips it */
-}
-
-.itemContentTitleList:active {
-  color: var(--white);
-}
-
-.itemContentTitleList0 {
-  background-image: linear-gradient(var(--ramp0), var(--ramp0));
-}
-
-.itemContentTitleList1 {
-  background-image: linear-gradient(var(--ramp1), var(--ramp1));
-}
-
-/* On these two pink headers the title is dark, like the text of their rows in the list. */
-.itemContentTitleList0,
-.itemContentTitleList1 {
-  color: var(--gray);
-}
-
-.itemContentTitleList2 {
-  background-image: linear-gradient(var(--ramp2), var(--ramp2));
-}
-
-.itemContentTitleList3 {
-  background-image: linear-gradient(var(--ramp3), var(--ramp3));
-}
-
-.itemContentTitleList4 {
-  background-image: linear-gradient(var(--ramp4), var(--ramp4));
-}
-.itemContentTitleList5 {
-  background-image: linear-gradient(var(--ramp5), var(--ramp5));
-}
-
-.itemContentTitleList6 {
-  background-image: linear-gradient(var(--ramp6), var(--ramp6));
-}
-
-.itemContentTitleList7 {
-  background-image: linear-gradient(var(--ramp7), var(--ramp7));
-}
-
-.itemContentTitleList8 {
-  background-image: linear-gradient(var(--ramp8), var(--ramp8));
-}
-
-/* On the two light cyan headers the title is dark; on the two deep ones it stays white. */
-.itemContentTitleList5,
-.itemContentTitleList6 {
-  color: var(--codingText);
-}
-
-.itemContentTitleList .itemTitleIcon {
-  font-size: 2rem;
-}
-
-.itemContentTitleItem {
-  width: 100%;
-  font-size: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-radius: 5px;
-}
-
-.itemContentTitleItem:active {
-  color: inherit;
-}
-
-.itemContentItemList {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-  padding: 0px 35px 35px 35px;
-}
-
-.itemContentItemListContent {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  color: var(--text);
-  padding: 5px;
-  background-color: var(--chipBg);
-  border-radius: 5px;
-}
-
-.itemContentItemListContent p {
-  color: var(--text);
-  padding: 5px 10px;
-}
-
-.itemContentItemListContent:active {
-  color: var(--text);
-}
-
-.itemContentItemListContentTools {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  color: var(--text);
-  border-radius: 5px;
-  justify-content: center;
-}
-
-.EducationDatasIcon {
-  font-size: 1.5rem;
-  color: var(--chipIcon);
-}
-
-.EducationDatasToolIcon {
-  padding: 5px;
-  border-radius: 5px;
-  color: var(--chipIcon);
-  font-size: 2rem;
-  background-color: var(--chipBg);
-}
-
-.toolList {
-  list-style-type: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  flex-wrap: wrap;
-  border-radius: 0px 0px 5px 5px;
-}
-
-.GraphicTool {
-  color: white;
-  padding: 5px 10px;
-  border-radius: 5px;
-  background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
-  font-weight: 300;
-}
-
-.CodingTool {
-  color: var(--codingText);
-  padding: 5px 10px;
-  border-radius: 5px;
-  background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
-  font-weight: 300;
-}
-
-.descriptionContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.descriptionTitle {
-  font-weight: 500;
-  padding: 5px 7px;
-  border-radius: 5px;
-  background-color: var(--chipBg);
-  margin-right: auto;
-  color: var(--text);
-}
-
-.description {
-  color: var(--text);
-}
-
-.description:active {
-  color: var(--text);
-}
-
-.locked {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: var(--lockedVeil);
-  cursor: pointer;
-  z-index: 1;
-}
-
-.locked6 {
-  opacity: 0.75;
-}
-
-.locked7 {
-  opacity: 0.75;
-}
-
-.locked8 {
-  opacity: 0.75;
-  border-radius: 0px 0px 10px 10px;
-}
-
-.lockedIcon {
-  padding: 5px;
-  font-size: 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.726);
-  z-index: 1000;
-}
-
-.bornContainer {
-  display: flex;
-  gap: 15px;
-  padding: 15px 25px 0px 25px;
-  align-items: center;
-}
-
-.bornIcon {
-  font-size: 2rem;
-}
-
-.bornText {
-  font-weight: 500;
-  color: var(--text);
-}
-
-.itemContentContainer-Resposive {
-  display: none;
-}
-
-.itemContentList-Responsive {
-  display: none;
 }
 
 .educationIcon {
   width: 50px;
 }
 
-.EducationHighScore {
-  font-size: 1.5rem;
+.educationRowEnd {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+  padding: 5px;
+  font-weight: 300;
+}
+
+.educationRow[aria-expanded="true"] .educationRowEnd,
+.listRow .educationRow:hover .educationRowEnd {
+  color: var(--red);
+}
+
+.educationSchool {
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--gray);
+  background-color: var(--plateOnSteps);
+}
+
+.educationRow[aria-expanded="true"] .educationSchool,
+.listRow .educationRow:hover .educationSchool {
+  color: var(--text);
+  background-color: var(--softRed);
+}
+
+.educationBadge,
+.educationLock {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 35px;
   height: 35px;
-  z-index: 20;
-  padding: 5px;
   border-radius: 50%;
-  background-color: white;
-  box-shadow: 0px 5px 10px var(--shadow);
+  font-size: 1.5rem;
 }
 
+.educationBadge {
+  background-color: var(--white);
+}
+
+.educationLock {
+  background-color: var(--plateOnSteps);
+}
+
+/* The locked steps lie under a dark veil, on both themes. Their title and the lock are drawn above it. */
+.educationItem--locked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--night);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.educationItem--locked .educationRowTitle,
+.educationItem--locked .educationLock {
+  z-index: 2;
+}
+
+/* ---------- The panel beside the list ---------- */
+
+.educationMessage {
+  --nudge: -8px; /* the list is on the left */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 100px;
+  font-size: 1.5rem;
+}
+
+.educationPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.educationAvatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: var(--lightRed);
+}
+
+.educationPanelCard {
+  position: relative;
+  z-index: 1; /* the avatar pops up from behind the card */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  background-color: var(--surface);
+}
+
+.educationPanelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  font-size: 1.5rem;
+  color: var(--stepText);
+  background-color: var(--stepColor);
+}
+
+.educationPanelCard .itemDetails {
+  padding: 0px 35px 35px 35px;
+}
+
+/* ---------- Small screens: the details open inside the list ---------- */
+
 @media only screen and (max-width: 1000px) {
-  .container {
-    padding: 50px 25px 50px 25px;
+  .education {
+    padding: 50px 25px;
   }
 
-  .itemContentContainer-Responsive {
+  .educationColumns {
     display: block;
-    background-color: var(--surface);
   }
 
-  .itemContentList-Responsive {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    display: block;
-    padding: 0px 25px;
-  }
-
-  .container .itemContentList-Responsive:nth-of-type(1) {
-    border-radius: 0;
-  }
-
-  .itemContentItem-Responsive {
-    border-radius: 0px;
-  }
-
-  .itemContentItemList-Responsive {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-    padding: 0px 0px 50px 0px;
-  }
-
-  .itemContentTitleList-Responsive {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 25px 0px 25px 0px;
-    color: var(--white);
-  }
-
-  .itemContentTitleItem-Responsive {
-    scroll-margin-top: 100px;
-    border-radius: 0px;
-    display: flex;
-    padding: 10px;
-    color: var(--text);
-    text-shadow: 2px 2px var(--titleShadow);
-  }
-
-  .itemTitleIcon-Responsive {
-    font-size: 3rem;
-    padding: 0px 5px;
-    border-radius: 50%;
-    transition: 0.3s;
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
+  .educationStart {
     justify-content: center;
   }
 
-  .school {
+  .educationSchool {
     display: none;
   }
 
-  .listsContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-    align-items: flex-start;
-  }
-
-  .list {
-    width: 100%;
-  }
-
-  .itemContentContainer {
-    display: none;
-  }
-
-  .messageContainer {
-    display: none;
-  }
-
-  .bornContainer {
-    display: flex;
-    gap: 15px;
-    padding: 15px 25px 0px 25px;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .EducationArrow {
+  .educationArrow {
     transform: rotate(90deg);
   }
 
-  .ItemAvatar {
+  .educationInside {
+    padding: 0px 25px 50px 25px;
+    background-color: var(--surface);
+  }
+
+  .educationInsideTitle {
     display: flex;
-    height: 100px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 0px;
+  }
+
+  .educationInsideTitle h3 {
+    padding: 10px;
+    font-size: 2rem;
+    text-shadow: 2px 2px var(--titleShadow);
+  }
+
+  .educationAvatar {
+    flex: none;
     width: 100px;
-  }
-
-  .GraphicTool {
-    color: white;
-    padding: 5px 10px;
-    border-radius: 5px;
-    background-color: var(--red);
-    font-weight: 300;
-  }
-
-  .CodingTool {
-    color: var(--codingText);
-    padding: 5px 10px;
-    border-radius: 5px;
-    background-color: var(--coding);
-    font-weight: 300;
+    height: 100px;
+    margin: 5px;
   }
 }

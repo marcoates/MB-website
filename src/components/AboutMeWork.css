@@ -1,288 +1,202 @@
-.AboutMeWorkcontainer {
-    display: flex;
-    padding: 0px 100px 100px 100px;
-    flex-direction: column;
-    gap: 100px;
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding: 0px 100px 100px 100px;
 }
 
-.AboutMeWorktitleContainer {
-    display: flex;
-    justify-content: center;
+.workColumns {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: flex-start;
+  gap: 50px;
 }
 
-.AboutMeWorklistsContainer {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    border-radius: 10px;
-    gap: 50px;
-    align-items: flex-start;
+/* ---------- The list ---------- */
+
+.workList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  background-color: var(--surface);
 }
 
-.AboutMeWorklist {
-    display: flex;
-    flex-direction: column;
-    border-radius: 10px;
-    overflow: hidden; /* the rows tile inside the outline set in styles.css */
-    background-color: var(--surface); /* a block like the cards */
-    background-image: var(--surfaceImage);
+/* A row has three looks: at rest, under the pointer (soft fill) and open (red fill, white text).
+   The box is the same in all three, so nothing below it moves.
+   How the change moves is written once for every list, in src/animations.css. */
+.workRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--rowLine);
+  font-weight: 500;
+  /* a full colour, never a transparent one: text drawn over a see-through row is redrawn with a weaker
+     smoothing whenever something nearby animates, and it flickers */
+  background-color: var(--surface);
 }
 
-.AboutMeWorklist > :last-child .AboutMeWorkitemTitle {
-    border-bottom-color: transparent;
+.workList > :last-child .workRow {
+  border-bottom-color: transparent;
 }
 
-.AboutMeWorkitem {
-    display: flex;
-    font-size: 1rem;
+.workRow:hover {
+  background-color: var(--rowHover);
 }
 
-.AboutMeLogoTitleWrapper {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    text-align: right;
-    gap: 15px;
+.workRow[aria-expanded="true"] {
+  border-bottom-color: var(--red);
+  color: var(--white);
+  background-color: var(--red);
 }
 
-/* A row has three looks: at rest, under the pointer (soft fill) and selected (red fill, white
-   text). The box is the same in all three, so nothing below it moves.
-   HOW the change moves is written once for every list, in src/animations.css. */
-.AboutMeWorkitemTitle,
-.AboutMeWorkitemTitleClicked {
-    width: 100%;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    font-size: 1rem;
-    font-weight: 500;
-    gap: 15px;
-    cursor: pointer;
-    color: var(--text);
-    /* a full colour, never a transparent one: text drawn over a see-through row is redrawn
-       with a weaker smoothing whenever something nearby animates, and it flickers */
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--tintLine);
+.workRowStart {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-right: auto;
+  padding: 5px;
+  font-weight: 300;
 }
 
-.AboutMeWorkitemTitle:hover {
-    background-color: var(--rowHover);
+.workCompany {
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--red);
+  background-color: var(--labelChip);
 }
 
-.AboutMeWorkitemTitle:hover .position {
-    background-color: var(--labelChipHover);
+.workRow:hover .workCompany {
+  background-color: var(--labelChipHover);
 }
 
-.AboutMeWorkitemTitleClicked {
-    background-color: var(--redFillTop);
-    border-bottom-color: var(--redFillTop);
-    color: var(--white);
+.workRow[aria-expanded="true"] .workCompany {
+  color: var(--white);
+  background-color: var(--plateOnRed);
 }
 
-.AboutMeWorkitemTitleClicked .position {
-    color: var(--white);
-    background-color: #00000026;
+.workRowTitle {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: right;
 }
 
-.AboutMeWorkitemTitleClicked .CompanyLogosContainer {
-    background-color: var(--white);
+.workLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 5px;
+  border-radius: 50%;
+  background-color: var(--logoPlate);
 }
 
-.AboutMeWorkitemTitleIcon {
-    object-fit: cover;
-    width: 35px;
-    border-radius: 5px;
+.workRow[aria-expanded="true"] .workLogo {
+  background-color: var(--white);
 }
 
-.CompanyLogosContainer {
-    display: flex;
-    aspect-ratio: 1;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    padding: 5px;
-    background-color: var(--logoPlate);
+.workLogo img {
+  width: 35px;
+  border-radius: 5px;
+  object-fit: cover;
 }
 
-.AboutMeWorkitemTitleInnerIcon {
-    object-fit: contain;
-    width: 60px;
-    aspect-ratio: 1;
-    padding: 10px;
-    background-color: white; /* a white disc, like the one in the list */
-    border-radius: 50%;
+/* ---------- The panel beside the list ---------- */
+
+/* The message and the details animate (framer-motion). Drawn above the list in the stacking order, their
+   animation cannot make the browser redraw the text of the list. */
+.workMessage,
+.workPanel {
+  position: relative;
+  z-index: 1;
 }
 
-.AboutMeWorkopenCloseIconContainer {
-    padding: 5px;
-    margin-right: auto;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 15px;
-    font-weight: 300;
+.workMessage {
+  --nudge: 8px; /* the list is on the right */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 100px;
+  font-size: 1.5rem;
 }
 
-.position {
-    color: var(--accent);
-    font-size: 0.75rem;
-    padding: 5px;
-    background-color: var(--labelChip);
-    border-radius: 5px;
-    text-align: right;
-    white-space: nowrap;
+.workPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 50px;
+  background-color: var(--surface);
 }
 
-/* The message and the detail panel animate (framer-motion). Drawn above the list in the stacking
-   order, their animation cannot make the browser redraw the text of the list. */
-.AboutMeWorkmessageContainer,
-.AboutMeWorkitemContentContainer {
-    position: relative;
-    z-index: 1;
+.workPanelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.AboutMeWorkmessageContainer {
-    height: 100%;
-    display: flex;
-    padding: 100px;
-    align-items: center;
-    gap: 50px;
-    font-size: 1.5rem;
+.workPanelTitle h3 {
+  font-size: 2rem;
+  text-shadow: 2px 2px var(--titleShadow);
 }
 
-.AboutMeWorkitemContentContainer {
-    padding: 50px;
-    display: flex;
-    background-color: var(--surface);
-    border-radius: 15px;
-    box-shadow: 0 5px 10px var(--shadow);
-    background-image: var(--surfaceImage);
+/* a white disc, like the one in the list */
+.workPanelTitle img {
+  width: 60px;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 50%;
+  object-fit: contain;
+  background-color: var(--white);
 }
 
-.AboutMeWorkitemContentList {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+.workPanel svg.itemFactIcon {
+  border: 5px solid var(--chipBg);
+  border-radius: 50%;
+  font-size: 2rem;
+  background-color: var(--chipBg);
 }
 
-.AboutMeWorkitemContentTitleList {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.AboutMeWorkitemContentTitleList .AboutMeWorkitemTitleIcon{
-    background-color: var(--tint);
-    font-size: 3rem;
-}
-
-.AboutMeWorkitemContentTitleItem {
-    display: flex;
-    text-shadow: 2px 2px var(--titleShadow);
-    color: var(--text);
-}
-
-.AboutMeWorkitemContentItemList{
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.AboutMeWorkitemContentItemListContent {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    color: var(--text);
-}
-
-.AboutMeWorkitemContentItemListContent:nth-of-type(3) {
-    align-items: flex-start;
-}
-
-.AboutMeWorktoolList {
-    list-style-type: none;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.AboutMeWorktoolIcon {
-    display: flex;
-    height: 35px;
-    max-width: 40px;
-    align-items: center;
-}
-
-.AboutMeWorkdescriptionContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    color: var(--text);
-}
-
-.AboutMeWorkdescriptionContainer:active {
-    color: var(--text);
-}
-
-.AboutMeWorkdescriptionTitle {
-    font-weight: 500;
-    padding: 5px 7px;
-    border-radius: 5px;
-    background-color: var(--chipBg);
-    margin-right: auto;
-    color: var(--text);
-}
-
-.itemContentItemListContentTools {
-    padding: 5px;
-}
+/* ---------- Small screens: logo and title first, the details open inside the list ---------- */
 
 @media only screen and (max-width: 1000px) {
+  .work {
+    gap: 25px;
+    padding: 50px 25px;
+  }
 
-    .AboutMeWorkcontainer {
-        padding: 50px 25px;
-        gap: 25px;
-    }
+  .workColumns {
+    display: block;
+  }
 
-    .AboutMeWorklistsContainer {
-        display: flex;
-        flex-direction: column;
-        grid-template-columns: none;
-        border-radius: 10px;
-    }
+  .workRow,
+  .workRowStart,
+  .workRowTitle {
+    flex-direction: row-reverse;
+  }
 
-    .AboutMeWorklist {
-        width: 100%;
-    }
+  .workRowStart {
+    margin-left: auto;
+    margin-right: 0;
+  }
 
-    .AboutMeWorkitem {
-        justify-content: space-between;
-    }
+  .workRowTitle {
+    text-align: left;
+  }
 
-    .AboutMeWorkitemTitleTextsContainer {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        justify-content: flex-start;
-        text-align: left;
-        text-wrap: wrap;
-        max-width: 100%;
-    }
+  .workArrow {
+    rotate: -90deg;
+  }
 
-    .position {
-        text-wrap: nowrap;
-        margin-left: auto;
-    }
+  .workRow[aria-expanded="true"] .workArrow {
+    rotate: 90deg;
+  }
 
-    .AboutMeWorkopenCloseIconContainer {
-        margin-left: auto;
-        margin-right: 0;
-    }
-
-    .AboutMeWorkitemContentContainer {
-        padding: 25px;
-        display: flex;
-        background-color: var(--surface);
-        border-radius: 0px 0px 15px 15px;
-        box-shadow: 0 5px 10px var(--shadow);
-    }
+  .workPanel {
+    padding: 25px;
+  }
 }

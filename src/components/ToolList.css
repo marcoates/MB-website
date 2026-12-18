@@ -1,0 +1,22 @@
+.toolList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.toolChip {
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.toolChip--graphic {
+  color: var(--white);
+  background-color: var(--red);
+}
+
+.toolChip--coding {
+  color: var(--darkGray);
+  background-color: var(--cyan);
+}

@@ -30,14 +30,9 @@
   flex: none;
 }
 
-/* One picture (or video), with the outline and the corners of the rest of the site.
-   Its box has the proportions of the file, so it is never cropped. */
+/* One picture (or video). Its box has the proportions of the file, so it is never cropped. */
 .projectPicture {
   width: 100%;
-  border-radius: var(--radiusBlock);
-  box-shadow: var(--ringShadow);
-  outline: var(--ringOutline);
-  outline-offset: -1px;
   background-color: var(--imagePlate);
 }
 
@@ -51,7 +46,7 @@
 
 /* "cutout" in projects.js: a figure on a transparent background. It stands directly on the page; only the
    dark theme, where its black lines would disappear, puts it on a light plate like the other pictures. */
-html:not([data-theme="dark"]) .projectPicture--cutout {
+[data-theme="light"] .projectPicture--cutout {
   box-shadow: none;
   outline: none;
 }

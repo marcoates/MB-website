@@ -1,170 +1,77 @@
-import React from "react";
-import { graphicTools } from "./graphicTools";
-import { codingTools } from "./codingTools";
 import { motion } from "framer-motion";
-import { useMediaQuery } from "@mui/material";
+import { once, soft } from "../animations";
+import { codingTools, graphicTools } from "../data/tools";
 import "./Tools.css";
 
-function Tools() {
+function barClass(level) {
+  if (level > 75) return "toolBar toolBar--high";
+  return level > 50 ? "toolBar" : "toolBar toolBar--low";
+}
 
-  const isSmallScreen = useMediaQuery("(max-width:1000px)");
-
+// The tools from "strongFrom" up have the full colour of the card and a flame.
+function ToolsCard({ title, avatar, tools, strongFrom, className }) {
   return (
-    <div className="AboutMeSkillsAndTools-Container">
-      <div className="AboutMeSkillsAndTools-Box">
-      <div className="AboutMeSkillsAndTools-BoxTitle1-Wrapper">
-      {isSmallScreen && <img alt="character" className="AboutMeSkillsAndTools-BoxTitle1-Img" src={require("../assets/Education-Icon_3.svg").default}></img>}
-        <p className="AboutMeSkillsAndTools-BoxTitle1">GRAPHIC TOOLS</p>
-        {isSmallScreen ? null : <img alt="character" className="AboutMeSkillsAndTools-BoxTitle1-Img" src={require("../assets/Education-Icon_3.svg").default}></img>}
-        </div>
-        <ul className="AboutMeSkillsAndTools-BoxList">
-          {graphicTools.map((item, index) => (
-            <li key={index} className="AboutMeSkillsAndTools-Item">
-            {item.rate >= "75%" ? <p className="highScore">🔥</p> : null}
-              <p
-                className="GraphicTools-ItemIcon"
-                style={{
-                  color: item.rate >= "75%"
-                        ? "white"
-                        : null,
-                  backgroundImage: item.rate >= "75%"
-                        ? "linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom))"
-                        : null,
-                  boxShadow: item.rate >= "75%"
-                        ? "0px 5px 5px var(--shadow)"
-                        : null,
-                }}
-              >
-                {item.name}
-              </p>
-              <div className="loadBar1">
+    <div className={`outlined ${className}`}>
+      <div className="toolsCardTitle">
+        <h3>{title}</h3>
+        <img src={avatar} alt="" />
+      </div>
+
+      <ul className="toolsCardList">
+        {tools.map(({ name, level }) => {
+          const isStrong = level >= strongFrom;
+
+          return (
+            <li key={name} className="tool">
+              {isStrong && (
+                <span className="toolFlame" aria-hidden="true">
+                  🔥
+                </span>
+              )}
+              <p className={isStrong ? "toolName toolName--strong" : "toolName"}>{name}</p>
+              <div className="toolTrack">
                 <motion.div
-                  style={{
-                    borderRadius: "15px",
-                    backgroundColor:
-                      item.rate > "50%"
-                        ? item.rate > "75%"
-                          ? "#d00000"
-                          : "var(--red)"
-                        : "#fe5353",
-                    width: item.rate,
-                    height: "100%",
-                    // position: "absolute",
-                    zIndex: "1000",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "0.6rem",
-                    color: "var(--white)",
-                    fontWeight: "500",
-                  }}
+                  className={barClass(level)}
                   initial={{ width: 0, opacity: 0 }}
-                  whileInView={{
-                    width: item.rate,
-                    opacity: 1,
-                    transition: {
-                      duration: 1,
-                      ease: "easeInOut",
-                    },
-                  }}
+                  whileInView={{ width: `${level}%`, opacity: 1 }}
+                  viewport={once}
+                  transition={{ ...soft, duration: 1 }}
                 >
                   <motion.p
                     initial={{ opacity: 0 }}
-                    whileInView={{
-                      opacity: 1,
-                      transition: {
-                        duration: 1,
-                        ease: "easeInOut",
-                        delay: 1,
-                      },
-                    }}
-                    style={{fontSize: "0.6rem"}}
+                    whileInView={{ opacity: 1 }}
+                    viewport={once}
+                    transition={{ ...soft, delay: 0.5 }}
                   >
-                    {item.rate}
+                    {`${level}%`}
                   </motion.p>
                 </motion.div>
               </div>
             </li>
-          ))}
-        </ul>
-      </div>
-      <div className="AboutMeSkillsAndTools-Box">
-      <div className="AboutMeSkillsAndTools-BoxTitle2-Wrapper">
-    {isSmallScreen && <img alt="character" className="AboutMeSkillsAndTools-BoxTitle1-Img" src={require("../assets/Education-Icon_5.svg").default}></img>}
-        <p className="AboutMeSkillsAndTools-BoxTitle2">CODING TOOLS</p>
-        {isSmallScreen ? null : <img alt="character" className="AboutMeSkillsAndTools-BoxTitle1-Img" src={require("../assets/Education-Icon_7.svg").default}></img>}
-      </div>
-        <ul className="AboutMeSkillsAndTools-BoxList">
-          {codingTools.map((item, index) => (
-            <li key={index} className="AboutMeSkillsAndTools-Item">
-            {item.rate >= "65%" ? <p className="highScore">🔥</p> : null}
-            <p
-                className="CodingTools-ItemIcon"
-                style={{
-                  color: item.rate >= "65%"
-                        ? "var(--codingText)"
-                        : null,
-                  backgroundImage: item.rate >= "65%"
-                        ? "linear-gradient(to bottom, var(--codingTop), var(--codingBottom))"
-                        : null,
-                  boxShadow: item.rate >= "65%"
-                        ? "0px 5px 5px var(--shadow)"
-                        : null,
-                }}
-              >
-                {item.name}
-              </p>
-              <div className="loadBar2">
-                <motion.div
-                  style={{
-                    borderRadius: "15px",
-                    backgroundColor:
-                      item.rate > "50%"
-                        ? item.rate > "75%"
-                          ? "var(--codingBarHigh)"
-                          : "var(--codingBarMid)"
-                        : "var(--codingBarLow)",
-                    width: item.rate,
-                    height: "100%",
-                    // position: "absolute",
-                    zIndex: "1000",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "0.6rem",
-                    color: "var(--codingBarText)",
-                    fontWeight: "500",
-                  }}
-                  initial={{ width: 0, opacity: 0 }}
-                  whileInView={{
-                    width: item.rate,
-                    opacity: 1,
-                    transition: {
-                      duration: 1,
-                      ease: "easeInOut",
-                    },
-                  }}
-                >
-                  <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{
-                      opacity: 1,
-                      transition: {
-                        duration: 1,
-                        ease: "easeInOut",
-                        delay: 1,
-                      },
-                    }}
-                    style={{fontSize: "0.6rem"}}
-                  >
-                    {item.rate}
-                  </motion.p>
-                </motion.div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Tools() {
+  return (
+    <div className="toolsCards">
+      <ToolsCard
+        title="GRAPHIC TOOLS"
+        avatar={require("../assets/Education-Icon_3.svg").default}
+        tools={graphicTools}
+        strongFrom={75}
+        className="toolsCard--graphic"
+      />
+      <ToolsCard
+        title="CODING TOOLS"
+        avatar={require("../assets/Education-Icon_7.svg").default}
+        tools={codingTools}
+        strongFrom={65}
+        className="toolsCard--coding"
+      />
     </div>
   );
 }

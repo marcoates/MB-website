@@ -1,181 +1,140 @@
-import React, { useState, useEffect, useRef } from "react";
-import "./Header.css";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import KeyboardDoubleArrowDownIcon from "@mui/icons-material/KeyboardDoubleArrowDown";
 import MenuIcon from "@mui/icons-material/Menu";
-import { useMediaQuery } from "@mui/material";
 import { motion } from "framer-motion";
-import Modal from "./Modal";
+import { Link } from "react-router-dom";
+import ContactPopup from "./ContactPopup";
 import ThemeToggle from "./ThemeToggle";
-import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown';
+import "./Header.css";
 
-function Header() {
+const PAGES = [
+  { title: "HOME", path: "/" },
+  { title: "ABOUT ME", path: "/about-me" },
+];
 
-  const [click, clickSet] = useState(false);
-  const [show, setShow] = useState(true);
+// The items of the menu for small screens come in one after the other.
+const menuAnimation = {
+  hidden: { y: -150, opacity: 0, transition: { ease: "easeIn" } },
+  show: {
+    y: 0,
+    opacity: 1,
+    transition: { ease: "easeOut", duration: 0.3, delayChildren: 0.1, staggerChildren: 0.08 },
+  },
+};
 
-  const lastScrollYRef = useRef(0);
-  const showRef = useRef(true);
-  const rafIdRef = useRef(null);
+const menuItemAnimation = {
+  hidden: { opacity: 0, y: -8 },
+  show: { opacity: 0.9, y: 0, transition: { ease: "easeOut", duration: 0.25 } },
+};
 
-  const isSmallScreen = useMediaQuery("(max-width:600px)");
+const ALWAYS_VISIBLE = 80; // near the top of the page the header never leaves (px)
+const MIN_SCROLL = 15; // smaller movements are ignored (px)
 
-  const menuItems = [
-    {
-      id: 1,
-      title: "HOME",
-      href: "/",
-    },
-    {
-      id: 2,
-      title: "ABOUT ME",
-      href: "/about-me",
-    },
-  ];
-
-  const containerAnimation = {
-    hidden: {
-      y: -150,
-      opacity: 0,
-      transition: { ease: "easeIn" }
-    },
-    show: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        ease: "easeOut",
-        duration: 0.3,
-        delayChildren: 0.1,
-        staggerChildren: 0.08
-      },
-    },
-  };
-
-  // The items of the responsive menu come in one after the other.
-  // 0.9 is the opacity they have in Header.css.
-  const itemAnimation = {
-    hidden: { opacity: 0, y: -8 },
-    show: {
-      opacity: 0.9,
-      y: 0,
-      transition: { ease: "easeOut", duration: 0.25 },
-    },
-  };
-
-  function clickUpdate() {
-    clickSet(click ? false : true);
-  }
-
-  const scroll = () => {
-    const section = document.querySelector( '#portfolio' );
-    section.scrollIntoView( { behavior: 'smooth', block: 'start' } );
-  };
+// The header leaves when the page goes down and comes back when it goes up.
+function useIsHeaderVisible() {
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const HIDE_OFFSET = 80; // px di scroll prima di poter nascondere
-    const DELTA = 15;        // soglia di movimento per cambiare stato
+    let lastY = 0;
+    let frame = null;
 
     const handleScroll = () => {
-      if (rafIdRef.current) return;
+      if (frame) return;
 
-      rafIdRef.current = requestAnimationFrame(() => {
-        const currentY = window.scrollY;
-        const lastY = lastScrollYRef.current;
-        const delta = currentY - lastY;
-
-        let nextShow = showRef.current;
-
-        if (currentY < HIDE_OFFSET) {
-          nextShow = true;
-        } else if (delta > DELTA) {
-          nextShow = false; // scroll down
-          clickSet(false);
-        } else if (delta < -DELTA) {
-          nextShow = true; // scroll up
-        }
-
-        if (nextShow !== showRef.current) {
-          showRef.current = nextShow;
-          setShow(nextShow);
-        }
-
-        lastScrollYRef.current = currentY;
-        rafIdRef.current = null;
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < ALWAYS_VISIBLE || y < lastY - MIN_SCROLL) setIsVisible(true);
+        else if (y > lastY + MIN_SCROLL) setIsVisible(false);
+        lastY = y;
+        frame = null;
       });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 
+  return isVisible;
+}
+
+function scrollToPortfolio() {
+  document.getElementById("portfolio").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function Header() {
+  const isVisible = useIsHeaderVisible();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // When the header leaves, the menu closes with it
+  useEffect(() => {
+    if (!isVisible) setIsMenuOpen(false);
+  }, [isVisible]);
+
   return (
     <>
-      <header className={`header ${show ? "header--show" : "header--hide"}`}>
-      <div className="headerContentContainer">
-        <img alt="logo" src={require("../assets/Stondato.png")}></img>
+      <header className={isVisible ? "header" : "header header--hidden"}>
+        <div className="headerContent">
+          <img
+            className="headerLogo"
+            src={require("../assets/Stondato.png")}
+            alt="Marco Braggion"
+          />
 
-        <ul>
-          {menuItems.map((items, index) => (
-            <li key={index} className="menuItem">
-              <Link to={items.href} >{items.title}</Link>
+          <ul className="headerMenu">
+            {PAGES.map(({ title, path }) => (
+              <li key={path}>
+                <Link to={path}>{title}</Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                className="plainButton portfolioButton"
+                onClick={scrollToPortfolio}
+              >
+                <KeyboardDoubleArrowDownIcon fontSize="small" className="portfolioButtonIcon" />
+                PORTFOLIO
+              </button>
             </li>
-          ))}
-          <li className="menuItemPortfolio"  onClick={scroll}>
-              <KeyboardDoubleArrowDownIcon fontSize="small" className="menuItemPortfolioIcon"/>
-              <span >PORTFOLIO</span>
-          </li>
-        </ul>
-        
-        {isSmallScreen ? null : <Modal/>} 
+          </ul>
 
-        {/*         RESPONSIVE          */}
+          <ContactPopup />
 
-        {isSmallScreen && <Modal/>} 
-
-        <div className="headerActions">
-          <ThemeToggle />
-          <button className="hamburgerButton" onClick={() => clickUpdate()}>
-            <MenuIcon />
-          </button>
-        </div>
+          <div className="headerButtons">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="plainButton menuButton"
+              aria-label="Menu"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <MenuIcon />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Closed, the menu must not catch taps: it used to leave an invisible band under the header */}
-      <div className={"menuResponsive" + (show && click ? " menuResponsiveOpen" : "")}>
-          <motion.ul
-            variants={containerAnimation}
-            initial="hidden"
-            animate={show && click ? "show" : "hidden"}
-            style={{
-              backgroundColor: "var(--contrast)"
-            }}
-          >
-            {menuItems.map((items, index) => (
-              <motion.li
-                key={items.id}
-                variants={itemAnimation}
-                className="menuItemResponsive"
-              >
-                <Link
-                  to={items.href}
-                  onClick={() => clickUpdate()}
-                  className="menuItemLink"
-                >
-                  {items.title}
-                </Link>
-              </motion.li>
-            ))}
-          </motion.ul>
+      <div className={isMenuOpen ? "smallMenu smallMenu--open" : "smallMenu"}>
+        <motion.ul
+          variants={menuAnimation}
+          initial="hidden"
+          animate={isMenuOpen ? "show" : "hidden"}
+        >
+          {PAGES.map(({ title, path }) => (
+            <motion.li key={path} variants={menuItemAnimation}>
+              <Link to={path} onClick={() => setIsMenuOpen(false)}>
+                {title}
+              </Link>
+            </motion.li>
+          ))}
+        </motion.ul>
       </div>
     </>
   );
 }
-
 
 export default Header;

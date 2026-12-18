@@ -1,305 +1,157 @@
-/* FeaturesWithIcons */
-
-.FeaturesWithIconsContainer {
-  display: flex;
-  padding: 25px 50px 100px 50px;
-  gap: 25px;
-  align-items: flex-end;
-  justify-content: center;
+.features {
   position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 25px 50px 100px 50px;
 }
 
-.servicesContainer {
-  list-style-type: none;
+.featureCards {
   display: flex;
-  flex-wrap: nowrap;
   justify-content: center;
   align-items: flex-start;
   gap: 25px;
+  list-style: none;
 }
 
-.titleContainer {
+.featureCard {
   width: 100%;
   min-width: 250px;
   max-width: 300px;
   display: flex;
-  align-items: flex-start;
-  justify-content: baseline;
-  background-color: var(--surface);
-  /* background-image: linear-gradient(to bottom, white, var(--lightRed)); */
-  border-radius: 10px;
-  box-shadow: 0px 5px 15px var(--shadow);
-  color: var(--text);
   flex-wrap: wrap;
-  background-image: var(--surfaceImage);
+  align-items: flex-start;
+  background-color: var(--surface);
 }
 
-.titleContainer:active p{
-  color: var(--text);
-}
-
-.FeatureTitletopBar { 
+.featureCardBar {
+  width: 100%;
   display: flex;
+  align-items: center;
   padding: 10px;
-  background-image: linear-gradient(to bottom, var(--redBarTop), var(--redBarBottom)); /* red: the colour of graphics */
-  /* background-image: linear-gradient(to bottom, #3c3c3c, #292625); */
-  width: 100%;
-  align-items: center;
+  color: var(--white);
+  background-color: var(--red);
 }
 
-.FeatureContent {
-  display: flex;
-  padding: 20px;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.titleContainer:nth-of-type(1) {
-  color: var(--codingCardText);
-  border-radius: 15px;
-  background-color: var(--codingCard);
-  background-image: none;
-  border: 5px solid #00f7ff;
-  overflow: hidden; /* like the other cards: the bar follows the corners of the card */
-  outline: 2px solid #00f7ff; /* the same cyan drawn across the inner edge of the border: no hairline between bar and border */
-  outline-offset: -6px;
-  /* box-shadow: 0px 5px 20px #00f7ffad; */
-}
-
-.titleContainer:nth-of-type(1):active p{
-  color: var(--codingCardText);
-}
-
-/* Dark theme: on the grey Coding card the chip is darker than the card, so it still stands out. */
-[data-theme="dark"] .titleContainer:nth-of-type(1) .subtitle {
-  background-color: #2b2b2b;
-}
-
-.titleContainer:nth-of-type(1):active .FeatureContent .subtitle p{
-  color: var(--text);
-}
-
-.titleContainer:nth-of-type(1) .introSubtitleIcon {
-  font-size: 1.5rem;
-}
-
-/* cyan: the colour of coding */
-.titleContainer:nth-of-type(1) .FeatureTitletopBar{
-  background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
-}
-
-.titleContainer:nth-of-type(1) .FeatureTitletopBar .servicesTitle,
-.titleContainer:nth-of-type(1):active .FeatureTitletopBar .servicesTitle{
-  color: var(--codingText);
-}
-
-.servicesContainerNew {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-}
-
-.titleContainerNew {
-  border-radius: 15px;
-  padding: 20px 25px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: baseline;
-  gap: 35px 15px;
-  background-color: var(--gray);
-}
-
-.titleContainerNew p {
-  color: white;
-}
-
-.titleContainerNew p:active {
-  color: white;
-}
-
-.servicesTitle {
-  border-radius: 5px;
+.featureCardBar h3 {
+  font-size: 1rem;
   font-weight: 700;
   text-wrap: nowrap;
-  color: var(--white); /* on the red bar */
-  font-size: 1rem;
 }
 
-.servicesTitle:active,
-.titleContainer:active .servicesTitle {
-  color: var(--white);
+.featureCardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
 }
 
-.introSubtitleIcon {
+.featureCardChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: auto;
+  padding: 5px;
+  border-radius: 5px;
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--chipBg);
+}
+
+.featureCardChip p {
+  padding: 5px;
+}
+
+.featureCardIcon {
   width: 25px;
   height: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--red);
 }
 
-.subtitle {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  font-weight: 400;
-  padding: 5px;
-  background-color: var(--chipBg);
-  margin-right: auto;
-  border-radius: 5px;
-  color: var(--chipIcon);
+/* The first card is about coding: cyan, the colour of coding, on grey. */
+.featureCard--coding {
+  border: 5px solid var(--cyan);
+  border-radius: 15px;
+  outline: 2px solid var(--cyan); /* over the inner edge of the border: no hairline between bar and border */
+  outline-offset: -6px;
+  overflow: hidden;
+  color: var(--white);
+  background-color: var(--codingCard);
+  animation: float 3s ease-in-out infinite;
 }
 
-.subtitleText {
-  padding: 5px;
-  color: var(--text);
+.featureCard--coding .featureCardBar {
+  color: var(--darkGray);
+  background-color: var(--cyan);
 }
 
-.FeaturesWithIconsArrowRight {
-  display: none;;
+.featureCard--coding .featureCardChip {
+  background-color: var(--codingCardChip);
 }
 
-.FeaturesWithIconsArrowLeft {
-  display: none;
+.featureCard--coding .featureCardIcon {
+  font-size: 1.5rem;
 }
-
-/* FeaturesWithIcons [[[[[[[[[[Responsive]]]]]]]]]] */
 
 @media only screen and (max-width: 1200px) {
-
-  .FeaturesWithIconsContainer {
-    display: flex;
-    flex-wrap: wrap;
+  .features {
     padding: 25px 50px 50px 50px;
-    gap: 25px;
-    align-items: flex-end;
-    position: relative;
   }
 
-  .servicesContainer {
-    list-style-type: none;
-    display: flex;
+  .featureCards {
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
     gap: 100px;
   }
 
-  .titleContainer {
+  .featureCard {
     max-width: 350px;
   }
-
 }
 
+/* Small screens: one card at a time, between the two arrows */
 @media only screen and (max-width: 1000px) {
-
-  .FeaturesWithIconsContainer {
+  .features {
+    --arrowSide: 25px;
+    --arrowTop: 45%;
     padding: 0px 50px 50px 50px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    max-width: none;
-    min-width: none;
   }
 
-  .FeaturesWithIconsTitle {
-    color: var(--text);
-    text-align: center;
-    padding: 10px;
-    z-index: 1;
-    padding: 15px;
-    background-color: var(--tint);
-    border-radius: 10px;
-    box-shadow: 0px 5px 10px var(--shadow);
-    font-weight: 500;
-    display: flex;
-    justify-content: center;
-    font-size: 1rem;
-  }
-
-  .servicesContainer {
+  .featureCards {
     position: relative;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 0px;
     width: 100%;
     height: 200px;
-  }
-
-  .titleContainer {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-  }
-
-  .FeaturesWithIconsArrowRight {
-    display: flex;
-    position: absolute;
-    top: 45%;
-    right: 25px;
-    z-index: 1;
-    padding: 10px;
-    border-radius: 50%;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--red);
-    color: var(--white);
-  }
-
-  .FeaturesWithIconsArrowLeft {
-    rotate: 180deg;
-    display: flex;
-    position: absolute;
-    top: 45%;
-    left: 25px;
-    z-index: 1;
-    padding: 10px;
-    border-radius: 50%;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--red);
-    color: var(--white);
-  }
-
-  /* Under the finger (the movement is in src/animations.css) */
-  .FeaturesWithIconsArrowRight:active,
-  .FeaturesWithIconsArrowLeft:active {
-    background-color: var(--lightRed);
-    color: var(--gray);
-  }
-
-  .FeatureTitletopBar {
-    justify-content: center;
-  }
-  
-  .FeatureContent {
-    display: flex;
-    padding: 0px 20px;
     flex-direction: column;
-    gap: 15px;
-    justify-content: center;
     align-items: center;
+    text-align: center;
   }
 
-  .subtitle {
-    display: flex;
-    gap: 5px;
+  .featureCard {
+    position: absolute;
+    height: 100%;
+    justify-content: center;
+    animation: none;
+  }
+
+  .featureCardBar {
+    justify-content: center;
+  }
+
+  .featureCardContent {
     align-items: center;
-    font-weight: 400;
-    padding: 5px;
-    background-color: var(--chipBg);
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 5px;
-    color: var(--chipIcon);
+    justify-content: center;
+    padding: 0px 20px;
+  }
+
+  .featureCardChip {
+    margin: 0 auto;
   }
 }
 
-
+/* The narrowest phones: the text of a card needs one more line */
+@media only screen and (max-width: 359px) {
+  .featureCards {
+    height: 230px;
+  }
+}

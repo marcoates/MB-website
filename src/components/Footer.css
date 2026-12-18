@@ -1,124 +1,65 @@
-/* ---------------------------------------> FOOTER */
-
-.itemText {
-    color: var(--text);
-}
-
 .footer {
-    position: absolute;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 25px 50px;
-    display: flex;
-    flex-direction: column;
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 50px;
 }
 
-.footerContainer{
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.footerInfos {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 10px;
+  border-radius: 5px;
+  list-style: none;
+  font-size: 0.85em;
+  background-color: var(--chipOnPage);
 }
 
-.infoListContainer {
-    list-style-type: none;
-    width: 100%;
-    display: flex;
-    justify-content:flex-start;
-    align-items: center;
+.footerInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.infoList {
-    padding: 10px;
-    background-color: var(--chipOnPage);
-    list-style-type: none;
-    display: flex;
-    justify-content:flex-start;
-    align-items: center;
-    gap: 25px;
-    border-radius: 5px;
+.footerInfoIcon {
+  color: var(--red);
 }
 
-.info {
-    font-size: 0.85em;
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    gap: 10px;
+.footerLinks,
+.footerSocials {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
-.socialListContainer {
-    list-style-type: none;
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 25px;
+.footerSocials {
+  padding: 10px;
+  list-style: none;
 }
 
-.socialList{
-    padding: 10px;
-    list-style-type: none;
-    display: flex;
-    justify-content:center;
-    align-items: center;
-    gap: 25px;
-    border-radius: 5px;
+.footerSocials a {
+  display: flex;
 }
 
-.footerItemIcon {
-    color: var(--chipIcon);
-}
-
-.social {
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    transition: 0.3s;
-    color: var(--text);
-}
-
-.social:hover {
-    color: var(--accent);
-}
-
+/* Small screens: the links first, then one chip for each information */
 @media only screen and (max-width: 1000px) {
+  .footer {
+    flex-direction: column-reverse;
+  }
 
-    .footer {
-        flex-direction: column-reverse;
-        justify-content: center;
-    }
+  .footerInfos {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    background: none;
+  }
 
-    .footerContainer{
-        width: 100%;
-        display: flex;
-        flex-direction: column-reverse;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .infoListContainer {
-        justify-content: center;
-    }
-
-    .infoList {
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        background-color: transparent;
-        gap: 10px;
-    }
-
-    .info {
-        padding: 10px;
-    background-color: var(--chipOnPage);
+  .footerInfo {
+    padding: 10px;
     border-radius: 5px;
-    }
-
-    .socialListContainer {
-        justify-content: center;
-    }
-
+    background-color: var(--chipOnPage);
+  }
 }

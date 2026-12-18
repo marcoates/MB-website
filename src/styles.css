@@ -1,189 +1,202 @@
-/* ---------------------------------------> GLOBAL */
+/* ---------------------------------------> COLOURS
 
-/* Brand palette: fixed colours, the same in both themes.
-   Use these where a colour must NOT change with the theme
-   (white text on red, the white discs behind the mascot...). */
+   Every colour of the site is in this file: the components use these names, never a colour code.
+   - The palette holds the base colours, each written once and the same in both themes.
+   - The theme says what a colour is FOR. The dark theme changes the ones that need another value.
+
+   The style is flat, like a comic: no gradients and no shadows behind the blocks. Depth comes from the
+   outlines; only the titles keep their offset shadow. */
+
+/* ---------- The palette ---------- */
+
 :root {
   --white: #ffffff;
+  --black: #000000;
+  --gray: #3c3c3c; /* also the outline of the mascot */
   --darkGray: #1c1c1c;
-  --gray: #3c3c3c;              /* also the outline of the mascot */
-  --midGray: #7e7e7e;
-  --lightGray: #3c3c3c16;
-  --lighterGray: #3c3c3c0b;
-  --red: #ff0000;
+  --night: #0f0f0f; /* page of the dark theme, veil over the locked education steps */
+
+  --red: #ff0000; /* the colour of graphics */
   --darkRed: #b30000;
-  --lightRed: #f6cad0;          /* the pink of the brand: Gazzetta dello Sport pink, a step lighter than its paper */
-  --midLightRed: #ec93a0;       /* its stronger step, same hue: graphic shadows, thin lines */
-  --radiusBlock: 12px;          /* corners of every outlined block: cards, lists, panels, pop-ups, pictures */
+  --coral: #f25a6c;
+  --midLightRed: #ec93a0;
+  --lightRed: #f6cad0; /* the pink of the brand: Gazzetta dello Sport pink, a step lighter than its paper */
+
+  --cyan: #00f7ff; /* the colour of coding */
+  --darkCyan: #00757d;
+  --midDarkCyan: #00a0a8; /* deep enough for a white title */
+  --lightCyan: #c0fafc; /* what the pink is to the red */
+
+  /* level bars of the tools: the strongest and the weakest (the ones in between are red and cyan) */
+  --redBarHigh: #d00000;
+  --redBarLow: #fe5353;
+  --cyanBarHigh: #00d5dd;
+  --cyanBarLow: #5ce0e6;
+
+  /* see-through colours, for what lies on a picture or on a coloured block */
+  --pictureVeil: #ff0000bf; /* portfolio pictures under the pointer */
+  --plateOnRed: #00000026; /* chip on a red row */
+  --plateOnSteps: #ffffffc4; /* chip and lock on the education steps */
+  --bandTitleShadow: #ff00003c; /* titles of Languages and My Motto */
+  --flagShadow: #00000033;
+
+  /* the Instagram band: the neon sign when it is off */
+  --neonOff: #790000;
 }
 
-/* Theme tokens: each one says what a colour is FOR, and changes with the theme.
-   The style is flat, like a comic: no gradients and no shadows behind the blocks.
-   Depth comes from the outlines; only the titles keep their offset shadow.
-   (Where a rule still says linear-gradient, its two ends are tokens with the same value:
-   give them two values and the gradient is back.) */
+/* ---------- The theme ---------- */
+
 :root {
   color-scheme: light;
 
-  --pageBgTop: #e9e3e4;         /* page background (a warm grey: it sits well with the pink and the red) */
-  --pageBgBottom: #e9e3e4;
-  --pageDot: #3c3c3c0c;         /* the dots of the comic-book screen on the page background: faint */
-  --surface: #ffffff;           /* cards, panels, lists */
-  --surfaceImage: none;
-  --inputBg: #ffffff;           /* form fields */
-  --textDefault: #000000;       /* text that has no colour of its own */
-  --text: #3c3c3c;              /* main text */
-  --textStrong: #1c1c1c;
-  --textMuted: #6b6565;         /* secondary text: dark enough to be read at a light weight */
-  --accent: #ff0000;            /* red text, small icons, outlines */
-  --accentHover: #b30000;
-  --headerTop: var(--lightRed); /* header (pink here, red on dark) */
-  --headerBottom: var(--lightRed);
-  --tint: var(--lightRed);      /* pink fills that stay pink on both themes */
-  --tintTop: var(--lightRed);
-  --tintStrong: var(--lightRed);
-  --tintSoft: var(--lightRed);  /* quiet fills that sit next to red ones (pink here, grey on dark) */
-  --redBarTop: #ff0000;         /* red bars: the graphic cards of the home page, pop-ups */
-  --redBarBottom: #ff0000;
-  --redFillTop: #ff0000;        /* red chips and rows: graphic tools, selected work experience */
-  --redFillBottom: #ff0000;
-  --ctaBg: #ff0000;             /* CONTACT ME */
-  --ctaText: #ffffff;
-  --ctaBorder: #ff0000;
-  --ctaHoverBg: #3c3c3c;
-  --ctaHoverText: #ffffff;
-  --ctaFillTop: #ff0000;        /* CONTACT ME on small screens */
-  --ctaFillBottom: #ff0000;
-  --ctaFillText: #ffffff;
-  --onTintAccent: #ff0000;      /* icons sitting on the header */
-  --onTintHover: #ff0000;       /* header links under the pointer */
-  --popupEnd: #ffffff;          /* lower end of the pop-up background */
-  --trackRed: var(--lightRed);  /* track of the graphic tools bars */
-  --titleShadow: #f3b9c2;       /* offset shadow under the titles: light enough to leave the letters readable */
-  --tintLine: var(--midLightRed);     /* thin lines between the rows (FAQ, Work) */
-  --rowHover: #fbe5e8;          /* rows under the pointer (FAQ, Work): half of the pink, so "open" stays stronger */
-  --faqOpenTop: var(--lightRed);      /* open FAQ */
-  --faqOpenBottom: var(--lightRed);
-  --chipBg: #e0dadb;            /* chips with an icon: one flat grey plate, the grey of the portfolio filters; red icon */
-  --chipOnPage: #ffffff;        /* the same chips when they sit on the page itself (footer, project info) */
-  --chipIcon: #ff0000;
-  --labelChip: #4030300d;       /* small red labels in the rows (Work) */
-  --labelChipHover: #ffffff;    /* ...under the pointer the plate clears, so the red stays readable */
-  --headerChip: #3c3c3c14;      /* PORTFOLIO and theme chips in the header */
-  --headerChipStrong: #3c3c3c1f;
-  --neutralTint: #40303018;     /* grey chips */
+  /* page and text */
+  --pageBg: #e9e3e4; /* a warm grey: it sits well with the pink and the red */
+  --pageDot: #3c3c3c0c; /* the dots of the comic-book screen on the page: faint */
+  --surface: var(--white); /* cards, panels, lists */
+  --inputBg: var(--white); /* form fields */
+  --text: var(--gray);
+  --textStrong: var(--darkGray);
+  --textMuted: #6b6565; /* secondary text: dark enough to be read at a light weight */
+  --titleShadow: #f3b9c2; /* offset shadow under the titles: light enough to leave the letters readable */
+  --linkHover: var(--darkRed); /* red links under the pointer */
+  --checkbox: var(--gray);
+  --overlay: #3c3c3cb4; /* veil behind the pop-ups */
+
+  /* header: pink here, red on dark */
+  --headerBg: var(--lightRed);
+  --headerAccent: var(--red); /* icons, links under the pointer, line of CONTACT ME */
+  --headerAccentText: var(--white); /* text on a fill of that colour */
+  --headerLinkPlate: transparent; /* plate behind the link under the pointer */
+  --headerChip: #3c3c3c14; /* PORTFOLIO and theme chips */
+  --headerChipStrong: #3c3c3c1f; /* the same on small screens */
+  --ctaBg: var(--red); /* CONTACT ME */
+  --ctaHoverBg: var(--gray);
+
+  /* quiet fills and chips */
+  --softRed: var(--lightRed); /* next to red ones: pink here, grey on dark */
+  --softCyan: var(--lightCyan); /* next to cyan ones */
+  --neutralTint: #40303018;
   --neutralTintSoft: #4030300d;
-  --keyline: #3c3c3c;           /* line around the main blocks: the colour of the mascot's outline */
-  --keylineWidth: 3.5px;        /* thickness of that line. A dark line looks thinner than a light one of the same size,
-                                   so here it is half a pixel more than on the dark theme. Small screens: see below. */
-  --ringShadow: 0 0 0 var(--keylineWidth) var(--keyline); /* how that line is drawn: see "The line around the blocks" below */
-  --ringOutline: 0 solid transparent;
-  --headerLine: 0 var(--keylineWidth) 0 0 var(--keyline);
-  --shadow: transparent;        /* the old soft shadows: switched off */
-  --shadowStrong: transparent;
-  --overlay: #3c3c3cb4;         /* veil behind the pop-ups */
-  --contrast: #3c3c3c;          /* high-contrast fills: Languages and My Motto bands, chips under the pointer */
-  --contrastTop: #3c3c3c;
-  --contrastBottom: #3c3c3c;
-  --contrastText: #ffffff;      /* text on those fills */
-  --contrastTextSoft: var(--lightRed);
-  --contrastShadow: transparent;
-  --contrastControl: #ffffff4e; /* round arrows sitting on them */
-  --discRing: var(--lightRed);  /* ring of the white discs behind the mascot */
-  --starOff: var(--lightRed);   /* empty star in Languages */
-  --coding: #00f7ff;            /* the colour of coding: the fluorescent cyan of the Coding card's border */
-  --codingTop: #00f7ff;
-  --codingBottom: #00f7ff;
-  --codingText: #1c1c1c;        /* text on it */
-  --codingSoft: #c0fafc;        /* the soft cyan, what pink is to red: quiet labels, ground of the circles */
-  --codingTrack: #c0fafc;       /* ground of the coding bars */
-  --codingBarHigh: #00d5dd;     /* coding bars, from the strongest to the weakest: the same steps as the red ones */
-  --codingBarMid: #00f7ff;      /* (deeper, pure, lighter) */
-  --codingBarLow: #5ce0e6;
-  --codingBarText: #1c1c1c;
-  --codingCore: #dffdfe;        /* centre of the coding circles */
-  --codingCard: #3c3c3c;        /* body of the Coding card on the home page */
-  --codingCardText: #ffffff;
-  --controlAccent: #3c3c3c;     /* checkbox */
-  --lockedVeil: #0f0f0f;        /* dark veil over the locked education steps, the same on both themes */
-  --logoPlate: transparent;     /* disc behind the company logos */
-  --imagePlate: transparent;    /* plate behind portfolio images that have no background */
-  --projectColumn: min(calc(75% - 6px), 1400px); /* width of a project page: pictures, links, title and text */
-  --ramp0: var(--lightRed);     /* steps of the education list: the graphic ones from pink to dark red... */
-  --ramp1: var(--midLightRed);
-  --ramp2: #f25a6c;
-  --ramp3: #ff0000;
-  --ramp4: #b30000;
-  --ramp5: #c0fafc;             /* ...then the development steps, from the soft cyan to the deep one */
-  --ramp6: #00f7ff;
-  --ramp7: #00a0a8;             /* deep enough for a white title */
-  --ramp8: #00757d;
-  --skillRing: #ff0000;         /* skills circles */
-  --skillCore: #f7d5d8;         /* the lighter pink of the Gazzetta web pages */
+  --chipBg: #e0dadb; /* chips with a red icon: one flat grey plate */
+  --chipOnPage: var(
+    --white
+  ); /* the same chips when they sit on the page itself (footer, project info) */
+  --labelChip: var(--neutralTintSoft); /* small red labels in the rows (Work) */
+  --labelChipHover: var(
+    --white
+  ); /* ...under the pointer the plate clears, so the red stays readable */
+
+  /* rows of the lists (FAQ, Work) */
+  --rowLine: var(--midLightRed);
+  --rowHover: #fbe5e8; /* half of the pink, so "open" stays stronger */
+  --rowOpen: var(--lightRed);
+
+  /* high-contrast fills: Languages and My Motto bands, chips under the pointer */
+  --contrast: var(--gray);
+  --contrastText: var(--white);
+  --contrastSoft: var(--lightRed); /* quiet text, ring of the white discs behind the mascot */
+  --contrastControl: #ffffff4e; /* round arrows */
+  --starOff: var(--lightRed);
+
+  /* skills and tools: ground of the bars, centre of the circles */
+  --trackRed: var(--lightRed);
+  --trackCyan: var(--lightCyan);
+  --coreRed: #f7d5d8;
+  --coreCyan: #dffdfe;
+
+  /* Coding card of the home page */
+  --codingCard: var(--gray);
+  --codingCardChip: var(--chipBg);
+
+  /* plates behind the pictures that have no background */
+  --logoPlate: transparent;
+  --imagePlate: transparent;
+
+  --keyline: var(--gray); /* line around the main blocks: the colour of the mascot's outline */
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --pageBgTop: #0f0f0f;
-  --pageBgBottom: #0f0f0f;
+  --pageBg: var(--night);
   --pageDot: #ffffff09;
   --surface: #202020;
   --inputBg: #121212;
-  --textDefault: #f5f1f1;
   --text: #f5f1f1;
-  --textStrong: #ffffff;
+  --textStrong: var(--white);
   --textMuted: #b5acac;
-  --accentHover: #ffffff;
-  --headerTop: #ff0000;         /* the brand red stays the brand red: never darker, never paler */
-  --headerBottom: #ff0000;
-  --tintSoft: #ffffff14;
-  --ctaBg: transparent;
-  --ctaBorder: #ffffff;
-  --ctaHoverBg: #ffffff;
-  --ctaHoverText: #ff0000;
-  --ctaFillTop: #ffffff;
-  --ctaFillBottom: #ffffff;
-  --ctaFillText: #ff0000;
-  --onTintAccent: #ffffff;
-  --onTintHover: #ffffff;
-  --popupEnd: #202020;
-  --trackRed: #3a3a3a;
-  --titleShadow: #ff0000;
-  --tintLine: #e6d2d22e;
-  --rowHover: #3b1c1c;          /* the look of a 12% red veil over the card, written as a full colour */
-  --faqOpenTop: #581818;        /* the same with 25%: stronger than the row under the pointer */
-  --faqOpenBottom: #581818;
-  --chipBg: #383838;            /* one flat colour, close to the card: red is kept for what matters */
-  --chipOnPage: #383838;
-  --labelChip: #00000059;
-  --labelChipHover: #00000080;
+  --titleShadow: var(--red);
+  --linkHover: var(--white);
+  --checkbox: var(--red);
+  --overlay: #000000bf;
+
+  --headerBg: var(--red); /* the brand red stays the brand red: never darker, never paler */
+  --headerAccent: var(--white);
+  --headerAccentText: var(--red);
+  --headerLinkPlate: #ffffff38; /* red and white are taken: the link stays white and gets a soft plate */
   --headerChip: #00000038;
   --headerChipStrong: #0000004d;
+  --ctaBg: transparent;
+  --ctaHoverBg: var(--white);
+
+  --softRed: #ffffff14; /* on dark the soft fills are neutral */
+  --softCyan: var(--softRed);
   --neutralTint: #ffffff1a;
   --neutralTintSoft: #ffffff0f;
-  --keyline: #e6d2d2;           /* the soft light line drawn around the mascot in its dark versions */
-  --keylineWidth: 3px;          /* the mascot's own light line is about 4px on a desktop and 3px on a phone */
-  --overlay: #000000bf;
-  --contrast: var(--lightRed);  /* the dark bands of the light theme are pink here */
-  --contrastTop: var(--lightRed);
-  --contrastBottom: var(--lightRed);
-  --contrastText: #3c3c3c;
-  --contrastTextSoft: #3c3c3c;
+  --chipBg: #383838; /* close to the card: red is kept for what matters */
+  --chipOnPage: var(--chipBg);
+  --labelChip: #00000059;
+  --labelChipHover: #00000080;
+
+  --rowLine: #e6d2d22e;
+  --rowHover: #3b1c1c; /* the look of a 12% red veil over the card, written as a full colour */
+  --rowOpen: #581818; /* the same with 25%: stronger than the row under the pointer */
+
+  --contrast: var(--lightRed); /* the dark bands of the light theme are pink here */
+  --contrastText: var(--gray);
+  --contrastSoft: var(--gray);
   --contrastControl: #3c3c3c26;
-  --discRing: #3c3c3c;
   --starOff: #3c3c3c40;
-  --codingSoft: #ffffff14;      /* like the pink ones, the soft fills are neutral on dark */
-  --codingTrack: #3a3a3a;
-  --codingCore: #1b1b1b;
-  --codingCard: #555555;        /* the Coding card stays grey, lighter than on the light theme so it reads on black */
-  --controlAccent: #ff0000;
-  --logoPlate: #ffffff;
+
+  --trackRed: #3a3a3a;
+  --trackCyan: var(--trackRed);
+  --coreRed: #1b1b1b;
+  --coreCyan: var(--coreRed);
+
+  --codingCard: #555555; /* lighter than on the light theme, so it reads on black */
+  --codingCardChip: #2b2b2b; /* darker than the card, so it still stands out */
+
+  --logoPlate: var(--white);
   --imagePlate: #fafafa;
-  --skillCore: #1b1b1b;
+
+  --keyline: #e6d2d2; /* the soft light line drawn around the mascot in its dark versions */
 }
 
-/* Small screens: the mascot is smaller and so is its outline; the line of the blocks follows it. */
+/* ---------------------------------------> SIZES */
+
+:root {
+  --radiusBlock: 12px; /* corners of every outlined block: cards, lists, panels, pop-ups, pictures */
+
+  /* Width of a project page: pictures, links, title and text. On small screens (see ProjectImages.jsx)
+     the pictures go one per row and take the whole page. */
+  --projectColumn: min(calc(75% - 6px), 1400px);
+
+  /* Thickness of the line around the blocks. A dark line looks thinner than a light one of the same size,
+     so on the light theme it is half a pixel more. The mascot's own line is about 4px on a desktop and 3px
+     on a phone, where the mascot is smaller: the line of the blocks follows it. */
+  --keylineWidth: 3.5px;
+}
+
+[data-theme="dark"] {
+  --keylineWidth: 3px;
+}
+
+@media only screen and (max-width: 900px) {
+  :root {
+    --projectColumn: 100%;
+  }
+}
+
 @media only screen and (max-width: 768px) {
   :root {
     --keylineWidth: 3px;
@@ -194,19 +207,13 @@
   }
 }
 
-/* The mascot is drawn with an outline: dark on the light theme, plus a soft light line on the
-   dark one. The same line goes around the main blocks, in the colour of each theme (--keyline):
-   figure and interface speak the same language. Flat, no shadow behind.
-   The line is a ring drawn with box-shadow, so no size changes; each block clips what it holds,
-   so the corners of its content always follow its own corners. */
-.titleContainer:not(:nth-of-type(1)),
-.AboutMeSkillsAndTools-Box,
-.educationListings,
-.itemContentList,
-.AboutMeWorklist,
-.AboutMeWorkitemContentContainer,
-.FaqList,
-.popupContainer {
+/* ---------------------------------------> THE LINE AROUND THE BLOCKS
+
+   The mascot is drawn with an outline: dark on the light theme, plus a soft light line on the dark one.
+   The same line goes around the main blocks, in the colour of each theme (--keyline): figure and interface
+   speak the same language. A block clips what it holds, so the corners of its content follow its own. */
+
+.outlined {
   box-shadow: var(--ringShadow);
   outline: var(--ringOutline);
   outline-offset: -1px;
@@ -214,23 +221,19 @@
   overflow: hidden;
 }
 
-.project img {
-  box-shadow: var(--ringShadow);
-  outline: var(--ringOutline);
-  outline-offset: -1px;
-  border-radius: var(--radiusBlock);
+/* How the line is drawn. As a shadow, it only touches the block from outside: where a coloured bar or a
+   picture reaches the edge, a hairline of whatever is behind shows between the two, and the corners look as
+   if they did not match. As an outline it is painted OVER the content and starts one pixel inside the
+   block, so nothing can show through. Browsers older than 2023 draw outlines with square corners: they keep
+   the shadow. (The query asks for a unit of that same year, there is no direct way to ask.)
+   Browsers round the thickness of an outline down to whole pixels, so a shadow of the same colour is kept
+   under it and gives the exact outer edge: with a 3.5px line the outline draws 3 of them and the shadow the
+   last half. */
+:root {
+  --ringShadow: 0 0 0 var(--keylineWidth) var(--keyline);
+  --ringOutline: 0 solid transparent;
 }
 
-/* The line around the blocks.
-   Drawn as a shadow, the line only touches the block from outside: where a coloured bar or a
-   picture reaches the edge, a hairline of whatever is behind shows between the two, and the
-   corners look as if they did not match. Drawn as an outline it is painted OVER the content and
-   starts one pixel inside the block, so nothing can show through.
-   Browsers older than 2023 draw outlines with square corners: they keep the shadow.
-   (The query asks for a unit of that same year, there is no direct way to ask.)
-   Browsers round the thickness of an outline down to whole pixels, so a shadow of the same
-   colour is kept under it and gives the exact outer edge: with a 3.5px line the outline
-   draws 3 of them and the shadow the last half. */
 @supports (font-size: 1lh) {
   :root {
     --ringShadow: 0 0 0 calc(var(--keylineWidth) - 1px) var(--keyline);
@@ -239,26 +242,15 @@
 }
 
 /* The rows of the lists, the red veil over a portfolio picture and the videos are painted by the browser in
-   a layer of their own, AFTER the outline of the block that holds them: their fills and the thin
-   lines between the rows would cover the pixel of the outline that lies inside the block (the
-   line looked thinner, or notched, along a row under the pointer). That pixel is drawn once
-   more on top of them. "isolation" keeps the stacking of each block to itself. */
-.educationListings,
-.AboutMeWorklist,
-.FaqList,
-.project,
-.projectSlideshow,
-.video-responsive {
+   a layer of their own, AFTER the outline of the block that holds them: they would cover the pixel of the
+   outline that lies inside the block (the line looked thinner, or notched, along a row under the pointer).
+   That pixel is drawn once more on top of them. "isolation" keeps the stacking of each block to itself. */
+.outlineOnTop {
   position: relative;
   isolation: isolate;
 }
 
-.educationListings::after,
-.AboutMeWorklist::after,
-.FaqList::after,
-.project::after,
-.projectSlideshow::after,
-.video-responsive::after {
+.outlineOnTop::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -268,20 +260,7 @@
   pointer-events: none;
 }
 
-/* Small screens: the detail of a work experience opens inside the list, which already has the line. */
-@media only screen and (max-width: 1000px) {
-  .AboutMeWorklist .AboutMeWorkitemContentContainer {
-    box-shadow: none;
-    outline: none;
-    border-radius: 0;
-  }
-}
-
-/* Chips that stay light in both themes keep their dark text while pressed. */
-.LanguageContent,
-.AboutMeMyMottoAuthor {
-  --text: var(--gray);
-}
+/* ---------------------------------------> PAGE AND TEXT */
 
 * {
   padding: 0;
@@ -294,8 +273,8 @@ html {
   font-family: "Dosis", sans-serif;
   font-weight: 300; /* the lightest weight of the site (200 was a hairline: hard to read) */
   overflow-x: hidden;
-  background-color: var(--pageBgBottom);
-  color: var(--textDefault);
+  color: var(--text);
+  background-color: var(--pageBg);
   /* Comic-book paper: a screen of small dots (two grids, the second shifted by half a step, so the
      dots sit on diagonals like a printed halftone). It belongs to the page only: cards, bands
      and pictures cover it. Size and step of the dots are here, their colour is --pageDot. */
@@ -303,7 +282,9 @@ html {
     radial-gradient(circle, var(--pageDot) 1.5px, transparent 2px),
     radial-gradient(circle, var(--pageDot) 1.5px, transparent 2px);
   background-size: 18px 18px;
-  background-position: 0 0, 9px 9px;
+  background-position:
+    0 0,
+    9px 9px;
 }
 
 a {
@@ -313,132 +294,120 @@ a {
   color: var(--text);
 }
 
-a:visited {
-  color: var(--text);
-}
-
-/* Only links turn red under the pointer, with the focus or while pressed.
-   (This rule used to be written for EVERY element: pressing the mouse anywhere made the text
-   around it flash red, which is what the many ":active" resets in the components fight against.) */
 a:hover,
 a:focus,
 a:active {
-  color: var(--accent);
-}
-
-h1:active {
-  color: var(--text);
-}
-
-p:active,
-span:active {
-  color: var(--text);
+  color: var(--red);
 }
 
 .title {
   display: flex;
-  gap: 15px;
+  justify-content: center;
   align-items: center;
+  gap: 15px;
+  margin: auto;
   padding: 5px 20px;
   font-size: 3.5rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--text);
-  text-shadow: .05em .05em var(--titleShadow);
   text-wrap: nowrap;
+  text-shadow: 0.05em 0.05em var(--titleShadow);
 }
 
-input[type='checkbox'] {
-  accent-color: var(--controlAccent);
+.titleSymbol {
+  color: var(--red);
 }
 
-/* ---------------------------------------> Home */
-
-.HomePatternDivision {
-  height: 25px;
-  width: 100%;
-  background-image: url(./assets/Patten_Tavola\ disegno\ 1.svg);
-  background-size: 25%;
-  background-repeat: repeat-x;
-  border: none;
+/* The emoji hand beside "Pick one of the..." (Education and Work). It points at the list, going slowly
+   towards it and back (src/animations.css); --nudge says how far, and on which side. */
+.messageHand {
+  font-size: 2em;
+  animation: nudge 1.2s ease-in-out infinite alternate;
 }
 
-/* ---------------------------------------> Project */
+/* A button that looks like the plain text or the row it is made of. ":where" gives these rules no weight,
+   so the class of each button can change any of them. */
+:where(.plainButton) {
+  border: 0;
+  font: inherit;
+  text-align: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.plainButton:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* inside the row, in the colour of its text: it can be seen on every row, the red ones included */
+.listRowFade:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -6px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--checkbox);
+}
+
+/* When something opens or closes, everything under it moves. Told that each section, and each row of the
+   lists, is a piece on its own, the browser moves the pieces instead of drawing them again. */
+main > section,
+.educationStep,
+.workList > li {
+  contain: content;
+}
+
+/* ---------------------------------------> PROJECT PAGES */
 
 .projectContainer {
-    position: relative;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-evenly;
-    gap: 0.75rem;
-    padding: 100px 50px;
-    background-color: transparent;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: 0.75rem;
+  padding: 100px 50px;
 }
 
-.projectInfoBarTitle {
-    width: var(--projectColumn);
-    margin: 0 auto;
-    color: var(--text);
-    padding: 100px 0px 0px 0px;
-    text-shadow: .06em .06em var(--titleShadow);
+.projectTitle {
+  width: var(--projectColumn);
+  margin: 0 auto;
+  padding: 100px 0px 0px 0px;
+  text-shadow: 0.06em 0.06em var(--titleShadow);
 }
 
 /* The text of a project. When there is room it goes on two columns: on a single one, as wide as the
    pictures, a line would have more than 200 letters. A paragraph always stays in one piece. */
-.projectInfoBarDescription {
+.projectDescription {
   width: var(--projectColumn);
   margin: 0 auto;
   columns: 340px 2;
   column-gap: 50px;
-  color: var(--text);
 }
 
-.projectInfoBarDescription p {
-  margin-bottom: 20px;
+.projectDescription p {
   break-inside: avoid;
 }
 
-.projectInfoBarDescription p:last-child {
-  margin-bottom: 0;
-}
-
-/* GLOBAL [[[[[[[[[[Responsive]]]]]]]]]] */
-
-
-/* From here down the pictures of a project go one per row (ProjectImages.jsx) */
-@media only screen and (max-width: 900px) {
-  :root {
-    --projectColumn: 100%;
-  }
-}
+/* ---------------------------------------> SMALL SCREENS */
 
 @media only screen and (max-width: 1000px) {
-
   .title {
     font-size: 2rem;
-}
-
-.projectContainer {
-  gap: 0.25rem;
-  padding: 25px;
-}
-
-.projectInfoBarTitle {
-  color: var(--text);
-  padding: 50px 0px 0px 0px;
-  text-shadow: .06em .06em var(--titleShadow);
-}
-
-.projectInfoBarDescription a{
-  padding: 0px;
-  color: var(--accent);
   }
 
-.projectInfoBarDescription a:focus{
-  padding: 0px;
-  color: var(--accent);
+  .projectContainer {
+    gap: 0.25rem;
+    padding: 25px;
   }
 
+  .projectTitle {
+    padding: 50px 0px 0px 0px;
+  }
+
+  .projectDescription a {
+    color: var(--red);
+  }
 }

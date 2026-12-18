@@ -1,10 +1,13 @@
-/* All the shared motion of the site is written here, once, so that the lists cannot drift apart.
+/* All the shared motion of the site is written here, once, so that the lists cannot drift apart
+   (what is animated with framer-motion is in animations.js, with the same rhythm).
    The component files say WHAT each state looks like (colours, sizes);
    this file says HOW the change from one state to the other moves. */
 
 :root {
   --motion: 0.3s; /* the rhythm of the site: hover, slide, open and close */
-  --flip: 0.08s;  /* inside that time, the moment when a text swaps between dark and light */
+  --flip: 0.08s; /* inside that time, the moment when a text swaps between dark and light */
+  --soft: cubic-bezier(0.22, 1, 0.36, 1); /* starts quickly and settles slowly */
+  --unfold: 0.45s; /* something that opens and closes in height */
   --pageIn: 0.35s; /* a page coming in */
 }
 
@@ -30,18 +33,13 @@
      comes back: it reads as a blink. So the text swaps colour in one go, at the moment (--flip)
      when the fill is about halfway: readable before, readable after.
    This rule comes after the one above on purpose: some parts both slide and change colour. */
-.itemTitle,
-.itemTitleClicked,
-.openCloseIconContainer,
-.school,
-.AboutMeWorkitemTitle,
-.AboutMeWorkitemTitleClicked,
-.position,
-.CompanyLogosContainer,
-.FaqItem,
-.FaqItemClicked {
-  transition: background-color var(--motion), border-color var(--motion), padding var(--motion),
-    left var(--motion), color 0s linear var(--flip);
+.listRowFade {
+  transition:
+    background-color var(--motion),
+    border-color var(--motion),
+    padding var(--motion),
+    left var(--motion),
+    color 0s linear var(--flip);
 }
 
 @media (hover: hover) and (min-width: 1001px) {
@@ -54,17 +52,188 @@
   }
 }
 
-/* ---------- Round arrows of the carousels (small screens) ---------- */
+/* ---------- Round arrows of the carousels ---------- */
 
 /* They give way under the finger and come back. The colour they take while pressed is in the
    component file, written with the colours of the theme. */
 .pressable {
-  transition: transform 0.15s, background-color 0.15s, color 0.15s;
+  transition:
+    transform 0.15s,
+    background-color 0.15s,
+    color 0.15s;
   -webkit-tap-highlight-color: transparent;
 }
 
 .pressable:active {
   transform: scale(0.9);
+}
+
+/* ---------- What never stops: mascots, logo, neon sign ---------- */
+
+/* They are written here and not with framer-motion because the browser can give them to the graphics card:
+   they stay smooth while the page is busy, and cost nothing when they are off the screen.
+   Each one moves a property of its own (translate, rotate, scale, transform), so they can be added up. */
+
+/* The Coding card and the logo of Instagram float, lightly. */
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* The mascots of the languages sway. */
+@keyframes sway {
+  from,
+  to {
+    translate: -5px 0;
+    rotate: -5deg;
+  }
+  50% {
+    translate: 5px 0;
+    rotate: 5deg;
+  }
+}
+
+/* The rocket of the contact form. */
+@keyframes tremble {
+  to {
+    translate: -2px -2px;
+  }
+}
+
+/* The hand beside the lists of Education and Work goes towards the list and back, to invite a click. */
+@keyframes nudge {
+  to {
+    translate: var(--nudge) 0;
+  }
+}
+
+/* First screen: "Hi!" and "Let Me Run Your Ideas!" shake for three seconds and rest for five... */
+@keyframes shake {
+  0%,
+  37.5%,
+  100% {
+    rotate: 0deg;
+    scale: 1.02;
+  }
+  7.5%,
+  22.5% {
+    rotate: calc(-1 * var(--shake, 5deg));
+  }
+  15%,
+  30% {
+    rotate: var(--shake, 5deg);
+  }
+  18% {
+    scale: 0.98;
+  }
+}
+
+/* ...and the mascot between them does the same, in size. */
+@keyframes breathe {
+  0%,
+  37.5%,
+  100% {
+    scale: 1;
+  }
+  7.5%,
+  30% {
+    scale: 0.9;
+  }
+  15%,
+  22.5% {
+    scale: 1.05;
+  }
+}
+
+/* Instagram: every five seconds the logo shivers, together with the sign... */
+@keyframes shiver {
+  0%,
+  10%,
+  100% {
+    transform: translateX(0);
+  }
+  3%,
+  6% {
+    transform: translateX(-2px);
+  }
+  4.5%,
+  7.5% {
+    transform: translateX(2px);
+  }
+}
+
+/* ...and "Click on the image" goes towards the pictures, fading. */
+@keyframes hint {
+  from {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: var(--hint);
+  }
+}
+
+/* The words of the sign are off and, every five seconds, they flash like a broken neon: red, cyan, red,
+   cyan, off. */
+@keyframes neonRed {
+  0%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+  1.2%,
+  4.8% {
+    opacity: 1;
+  }
+}
+
+@keyframes neonCyan {
+  0%,
+  1.2%,
+  3.6%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+  2.4%,
+  4.8% {
+    opacity: 1;
+  }
+}
+
+/* The glass behind the text becomes a little brighter and goes back. */
+@keyframes glass {
+  50% {
+    opacity: 0.31;
+  }
+}
+
+/* Who has switched the animations off in their system finds everything still. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
+
+/* ---------- Pop-ups ---------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
 }
 
 /* ---------- Change of page ---------- */
@@ -75,15 +244,12 @@
   position: fixed;
   inset: 0;
   z-index: 4000; /* over the page, under the header and the pop-ups */
-  background-color: var(--pageBgBottom);
+  background-color: var(--pageBg);
   pointer-events: none;
   animation: pageVeil var(--pageIn) ease-out forwards;
 }
 
 @keyframes pageVeil {
-  from {
-    opacity: 1;
-  }
   to {
     opacity: 0;
   }

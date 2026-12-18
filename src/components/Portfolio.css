@@ -1,219 +1,130 @@
-/* ---------------------------------------> PORTFOLIO */
-
 .portfolio {
-    width: 100%;
-    text-align: center;
-    display: flex;
-    gap: 25px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 50px 0px;
-}
-
-.portfolioTitle {
+  width: 100%;
   display: flex;
-  gap: 15px;
+  flex-direction: column;
   align-items: center;
-  background-image: linear-gradient(
-    to bottom,
-    var(--tintTop),
-    var(--tintStrong)
-  );
-  padding: 5px 20px;
-  font-size: 3.5rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--text);
-  border-radius: 15px;
+  justify-content: center;
+  gap: 25px;
+  margin: 50px 0px;
+  text-align: center;
 }
 
-.titleIcon {
-    width: 50px;
+.portfolioTitleIcon {
+  width: 50px;
 }
 
-.imagesContainer{
-    width: 100%;
-    flex-wrap: wrap;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.filtersList {
-    display: flex;
-    justify-content: center;
-    flex-direction: row;
-    gap: 25px;
-    list-style-type: none;
-    flex-wrap: wrap;
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
 }
 
 .filter {
-    padding: 5px 10px;
-    border-radius: 5px;
-    background-color: var(--neutralTintSoft);
-    position: relative;
-    font-size: 0.85em;
-    color: var(--text);
-    transition: all 0.2s linear;
-    cursor: pointer;
-    font-weight: 300;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.85em;
+  background-color: var(--neutralTintSoft);
+  transition: 0.2s ease-out;
 }
 
-.filter:hover{
-    transition: all 0.2s linear;
-    color: white;
-    background-color: var(--red);
-
+.filter:hover,
+.filter[aria-pressed="true"] {
+  color: var(--white);
+  background-color: var(--red);
 }
 
-.filter:focus{
-    color: white;
-    background-color: var(--red);
+.portfolioGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0px 50px;
+  list-style: none;
 }
 
-.filterSelected {
-    position: absolute;
-    width: 125%;
-    height: 125%;
-    top: -12%;
-    left: -12%;
-    right: 0;
-    border-radius: 5px;
-    background: var(--neutralTint);
-    z-index: -1;
-    opacity: 0.35;
-  }
-
-.imagesBox {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
-    padding: 0px 50px;
+.portfolioItem {
+  height: 15vw;
+  border-radius: var(--radiusBlock);
 }
 
-.project {
-    position: relative;
-    list-style-type: none;
-    display: flex;
-    align-items: center;
-    justify-items: center;
-    height:15vw;
-    border-radius: var(--radiusBlock);
-    /* border: 1px solid var(--lightRed); */
-    /* box-shadow: 0px 5px 5px var(--lightGray); */
+.portfolioItem a {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.project p{
-    padding: 0px 25px;
-    width: 100%;
-    color: var(--white);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-weight: 500;
-    line-height: 100%;
-    min-height: 100%;
-    background-color: rgba(255, 0, 0, .75);
-    border-radius: var(--radiusBlock);
-    opacity: 0;
-    transition: opacity 0.5s linear;
-    vertical-align: middle;
-    cursor: pointer;
+.portfolioItem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--imagePlate);
 }
 
-.project p:hover{
-    opacity: 1;
-    transition: opacity 0.5s linear;
+/* The title of the project, on a red veil: it appears under the pointer and with the keyboard */
+.portfolioItem p {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px 25px;
+  border-radius: var(--radiusBlock);
+  line-height: 100%;
+  color: var(--white);
+  background-color: var(--pictureVeil);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
 }
 
-.project p:active{
-    opacity: 1;
-    transition: opacity 0.5s linear;
-    color: white;
+.portfolioItem a:hover p,
+.portfolioItem a:focus-visible p,
+.portfolioItem a:active p {
+  opacity: 1;
 }
-
-.project img{
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-    background-color: var(--imagePlate);
-}
-
-/* Portfolio [[[[[[[[[[Responsive]]]]]]]]]] */
 
 @media only screen and (max-width: 1200px) {
+  .portfolioGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
-    .imagesBox {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-    }
-
-    .project {
-        height: 25vw;
-    }
-
+  .portfolioItem {
+    height: 25vw;
+  }
 }
 
 @media only screen and (max-width: 900px) {
+  .portfolioTitleIcon {
+    width: 25px;
+  }
 
-    .titleIcon {
-        width: 25px;
-    }
+  .portfolioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    .imagesBox {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-    }
-
-    .project {
-        height: 30vw;
-    }
-
+  .portfolioItem {
+    height: 30vw;
+  }
 }
 
 @media only screen and (max-width: 650px) {
+  .portfolio {
+    gap: 0px;
+  }
 
-    .portfolio {
-        gap: 0px;
-    }
+  .filters {
+    gap: 15px;
+    padding: 25px;
+  }
 
-    .imagesBox {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(1, 1fr);
-        gap: 0.75rem;
-        padding: 0px 25px;
-        }
+  .portfolioGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0px 25px;
+  }
 
-        .filtersList {
-            padding: 25px;
-            gap: 15px;
-        }
-
-        .project {
-            position: relative;
-            list-style-type: none;
-            display: flex;
-            align-items: center;
-            justify-items: center;
-            text-align: center;
-            height: 50vw;
-            border-radius: var(--radiusBlock);
-        }
-        
-        .project img{
-            object-fit: cover;
-            min-width: 100%;
-            max-height: 100%;
-            border-radius: var(--radiusBlock);
-        }
-
+  .portfolioItem {
+    height: 50vw;
+  }
 }

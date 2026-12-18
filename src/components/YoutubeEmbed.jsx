@@ -1,16 +1,15 @@
-import React, { useState } from "react";
-import PropTypes from "prop-types";
+import { useState } from "react";
+import PrivacyPolicy from "./PrivacyPolicy";
 import "./YoutubeEmbed.css";
-import PrivacyPolicyModal from "./PrivacyPolicyModal";
 
 // A YouTube video inside a page. Until the visitor presses play there is only a cover picture served
 // by this website: YouTube is contacted, and receives the visitor's IP address, only after that click.
 // The privacy policy says the same (section 5): if you change one, change the other.
-const YoutubeEmbed = ({ embedId, cover, title }) => {
+function YoutubeEmbed({ embedId, cover, title }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <div className="video-responsive">
+    <div className="video outlined outlineOnTop">
       {isPlaying ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${embedId}?autoplay=1`}
@@ -18,38 +17,25 @@ const YoutubeEmbed = ({ embedId, cover, title }) => {
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
-        ></iframe>
+        />
       ) : (
         <>
           <button
             type="button"
-            className="videoCover"
+            className="plainButton videoCover"
             aria-label={"Play the video: " + title}
             onClick={() => setIsPlaying(true)}
           >
-            <img className="videoCoverImage" src={cover} alt=""></img>
-            <span className="projectEmbedPlay" aria-hidden="true"></span>
+            <img className="videoCoverImage" src={cover} alt="" />
+            <span className="projectEmbedPlay" aria-hidden="true" />
           </button>
           <p className="videoCoverNote">
-            Press play to load the video from YouTube.{" "}
-            <PrivacyPolicyModal
-              trigger={
-                <button type="button" className="privacyLinkButton">
-                  Privacy Policy
-                </button>
-              }
-            />
+            Press play to load the video from YouTube. <PrivacyPolicy />
           </p>
         </>
       )}
     </div>
   );
-};
-
-YoutubeEmbed.propTypes = {
-  embedId: PropTypes.string.isRequired,
-  cover: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-};
+}
 
 export default YoutubeEmbed;

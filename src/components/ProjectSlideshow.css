@@ -1,14 +1,8 @@
-/* Slideshow of a project page. The outline and the corners are the ones of every other block
-   (the ring tokens of styles.css); the press of the arrows is in src/animations.css. */
-
 .projectSlideshow {
+  --arrowSide: 18px;
+  --arrowTop: calc(50% - 20px); /* half of their height: exactly in the middle */
   width: 100%;
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: var(--radiusBlock);
-  box-shadow: var(--ringShadow);
-  outline: var(--ringOutline);
-  outline-offset: -1px;
   background-color: var(--surface);
 }
 
@@ -31,47 +25,18 @@
   bottom: 18px;
   padding: 5px 10px;
   border-radius: 5px;
-  background-color: var(--surface);
-  color: var(--text);
   font-size: 0.9rem;
   font-weight: 500;
+  background-color: var(--surface);
 }
 
-.projectSlideshowArrow {
-  position: absolute;
-  top: 50%;
-  width: 40px;
-  height: 40px;
-  margin-top: -20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--red);
-  color: var(--white);
-  cursor: pointer;
-}
-
-.projectSlideshowArrowRight {
-  right: 18px;
-}
-
-.projectSlideshowArrowLeft {
-  left: 18px;
-  rotate: 180deg;
-}
-
-.projectSlideshowArrow:hover,
-.projectSlideshowArrow:active {
-  background-color: var(--lightRed);
+.projectSlideshow .carouselArrow:hover {
   color: var(--gray);
+  background-color: var(--lightRed);
 }
 
-.projectSlideshowArrow:focus-visible,
-.projectSlideshowDot:focus-visible {
-  outline: 2px solid var(--white);
-  outline-offset: 2px;
+.projectSlideshow button:focus-visible {
+  outline-color: var(--white);
 }
 
 .projectSlideshowDots {
@@ -89,15 +54,14 @@
 .projectSlideshowDot {
   width: 9px;
   height: 9px;
-  padding: 0;
-  border: none;
   border-radius: 5px;
   background-color: var(--neutralTint);
-  cursor: pointer;
-  transition: width var(--motion), background-color var(--motion);
+  transition:
+    width var(--motion),
+    background-color var(--motion);
 }
 
-.projectSlideshowDotActive {
+.projectSlideshowDot[aria-current="true"] {
   width: 22px;
   background-color: var(--red);
 }
@@ -119,7 +83,7 @@
   }
 
   /* on a phone a swipe is enough */
-  .projectSlideshowArrow {
+  .projectSlideshow .carouselArrow {
     display: none;
   }
 }

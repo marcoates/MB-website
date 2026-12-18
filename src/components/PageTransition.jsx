@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Routes, useLocation } from "react-router-dom";
 
 // Each page comes in lightly: a veil in the colour of the page lies over it and fades away
@@ -17,6 +17,11 @@ function Veil() {
 
 function PageTransition({ children }) {
   const location = useLocation();
+
+  // A new page starts from the top
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <>

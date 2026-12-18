@@ -1,152 +1,90 @@
-.AboutMeMyMottoContainer {
+.motto {
   display: flex;
-  background-image: linear-gradient(to bottom, var(--contrastTop), var(--contrastBottom));
   align-items: center;
-  color: var(--contrastText);
-  padding: 100px;
   justify-content: space-between;
+  padding: 100px;
+  color: var(--contrastText);
+  background-color: var(--contrast);
 }
 
-.MyMottoImg {
+.mottoMascot {
   width: 200px;
   padding: 5px;
-  background-color: white;
+  border: 3px solid var(--contrastSoft);
   border-radius: 50%;
-  border: 3px solid var(--discRing);
-  box-shadow: 0px 5px 10px var(--contrastShadow);
+  background-color: var(--white);
 }
 
-.AboutMeMyMottoTitle {
-  display: flex;
-  gap: 15px;
-}
-
-.AboutMeMyMottoTitleText {
-  gap: 15px;
-  display: flex;
-  align-items: center;
-  color: var(--contrastText);
-  font-size: 4rem;
-  text-shadow: 3px 3px rgba(255, 0, 0, 0.237);
-}
-
-.AboutMeMyMottoTitleText:active {
-  color: var(--contrastText);
-}
-
-.AboutMeMyMottoContent {
+.mottoText {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 25px;
-  align-items: center;
-  justify-content: center;
 }
 
-.AboutMeMyMottoQuote {
-  text-align: center;
+.mottoText blockquote {
   font-size: 2rem;
-  font-weight: 300;
-  color: var(--contrastTextSoft);
+  text-align: center;
+  color: var(--contrastSoft);
 }
 
-.AboutMeMyMottoQuote:active {
-  color: var(--contrastTextSoft);
-}
-
-.AboutMeMyMottoAuthorContainer {
+.mottoAuthor {
   display: flex;
-  gap: 15px;
   align-items: center;
+  gap: 15px;
 }
 
-.AboutMeMyMottoAuthor {
+.mottoAuthorIcon {
+  font-size: 2rem;
+}
+
+.mottoAuthorName {
   padding: 5px 10px;
-  background-color: white;
   border-radius: 5px;
   font-weight: 500;
   color: var(--gray);
-  box-shadow: 0px 5px 10px var(--contrastShadow);
+  background-color: var(--white);
 }
 
-.AboutMeMyMottoAuthorPic {
-  font-size: 2rem;
+.mottoTitle {
+  display: flex;
+  gap: 15px;
+}
+
+.mottoTitle h2 {
+  align-self: center;
+  font-size: 4rem;
+  text-shadow: 3px 3px var(--bandTitleShadow);
+}
+
+.mottoTitleIcon {
+  font-size: 4rem;
+  color: var(--red);
 }
 
 @media only screen and (max-width: 1000px) {
-  .AboutMeMyMottoContainer {
-    padding: 50px 25px;
-    text-align: center;
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    justify-content: center;
+  .motto {
+    flex-direction: column;
     gap: 25px;
+    padding: 50px 25px;
   }
 
-  .MyMottoImg {
-    width: 200px;
-    padding: 5px;
-    background-color: white;
-    border-radius: 50%;
-    border: 3px solid var(--discRing);
-    box-shadow: 0px 5px 10px var(--contrastShadow);
-  }
-
-  .AboutMeMyMottoTitle {
-    display: flex;
+  .mottoTitle {
+    order: -1;
     gap: 5px;
   }
 
-  .AboutMeMyMottoTitleText {
-    gap: 15px;
-    display: flex;
-    align-items: center;
-    color: var(--contrastText);
+  .mottoTitle h2 {
     font-size: 2rem;
-    text-shadow: 3px 3px rgba(255, 0, 0, 0.237);
   }
 
-  .AboutMeMyMottoTitleText:active {
-    color: var(--contrastText);
-  }
-
-  .AboutMeMyMottoContent:nth-of-type(1) {
-    order: 2;
-  }
-  .AboutMeMyMottoContent:nth-of-type(2) {
-    order: 1;
-  }
-  .AboutMeMyMottoContent:nth-of-type(3) {
-    order: 2;
-  }
-
-  .AboutMeMyMottoQuote {
-    text-align: center;
+  .mottoText blockquote {
     font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--contrastTextSoft);
   }
+}
 
-  .AboutMeMyMottoQuote:active {
-    color: var(--contrastTextSoft);
-  }
-
-  .AboutMeMyMottoAuthorContainer {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-  }
-
-  .AboutMeMyMottoAuthor {
-    padding: 5px 10px;
-    background-color: white;
-    border-radius: 5px;
-    font-weight: 500;
-    color: var(--gray);
-    box-shadow: 0px 5px 10px var(--contrastShadow);
-  }
-
-  .AboutMeMyMottoAuthorPic {
+@media only screen and (max-width: 600px) {
+  .mottoTitleIcon {
     font-size: 2rem;
   }
 }

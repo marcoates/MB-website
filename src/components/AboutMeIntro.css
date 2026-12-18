@@ -1,42 +1,37 @@
-.aboutMeIntro-Wrapper {
+.aboutMeIntro {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 75px;
 }
 
-.aboutMeIntro-Title {
-  padding: 50px 100px 0px 100px;
+.aboutMeIntroTitle {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 50px 100px 0px 100px;
 }
 
-.aboutMeIntro-Title h1 {
+.aboutMeIntroTitle h1 {
   font-size: 3.5rem;
   text-shadow: 0.05em 0.05em var(--titleShadow);
-  color: var(--text);
 }
 
-.aboutMeIntro-Container {
+.aboutMeIntroColumns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto;
-  gap: 75px;
-  row-gap: 100px;
+  gap: 100px 75px;
 }
 
-.aboutMeIntro-Box1 {
-  width: 100%;
+.aboutMeIntroMascot {
   display: flex;
-  flex-direction: column;
   align-items: flex-end;
   justify-content: flex-end;
 }
 
-.aboutMeIntroAnimation {
+.aboutMeIntroMascot img {
   width: 300px;
   border-radius: 25px;
 }
@@ -44,183 +39,114 @@
 /* The dark version of the animation has an empty border of 10px around the 600px picture
    (room for the light line around the mascot):
    620 / 600 brings the figure back to the size it has in the light theme. */
-.aboutMeIntroAnimationDark {
+.aboutMeIntroMascot--dark {
   transform: scale(1.0333);
 }
 
-.aboutMeIntro-Box2 {
-  width: 100%;
+.aboutMeIntroList {
   display: flex;
-  align-items: center;
-}
-
-.aboutMeIntro-Box2 p {
-  font-size: 1.5rem;
-  color: var(--text);
-}
-
-.aboutMeIntro-Box2-List {
-  display: flex;
-  list-style: none;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 25px;
+  list-style: none;
 }
 
-.aboutMeIntro-Box2-ListItem {
+.aboutMeIntroItem {
   display: flex;
-  flex-direction: row;
-  gap: 25px;
   align-items: center;
-  flex-wrap: nowrap;
+  gap: 25px;
 }
 
-.aboutMeIntro-Box2-ListItemIcon {
+.aboutMeIntroEmoji {
   font-size: 2rem;
 }
 
-.aboutMeIntro-Box2-ListItemText1 {
-  font-weight: 300;
+.aboutMeIntroText {
   padding: 10px;
-  color: var(--text);
   border-radius: 10px;
-  background-color: var(--tintSoft);
   font-weight: 500;
+  background-color: var(--softRed);
 }
 
-.aboutMeIntro-Box2-ListItemText1:active {
-  color: var(--text);
+.aboutMeIntroText--coding {
+  color: var(--darkGray);
+  background-color: var(--cyan);
 }
 
-.aboutMeIntro-Box2-ListItemText2 {
-  font-weight: 300;
-  padding: 10px;
-  color: var(--codingText);
-  border-radius: 10px;
-  background-color: var(--coding);
-  font-weight: 500;
-}
-
-.aboutMeIntro-Box2-ListItemText2:active {
-  color: var(--codingText);
-}
-
-.aboutMeIntro-Box2-ListItemText3 {
-  font-weight: 300;
-  padding: 10px;
-  color: white;
-  border-radius: 10px;
+.aboutMeIntroText--graphic {
+  color: var(--white);
   background-color: var(--red);
-  font-weight: 500;
 }
 
-.aboutMeIntro-Box2-ListItemText3:active {
-  color: white;
-}
-
-.aboutMeIntro-Box2-ListItemText:active {
-  color: var(--text);
-}
-
-.downContainer {
+.aboutMeIntroScroll {
+  grid-column: 1 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  grid-column-start: 1;
-  grid-column-end: 3;
-  border-radius: 10px;
   gap: 15px;
-}
-
-.downContainer h1 {
   font-size: 1.5rem;
-  font-weight: 300;
-  color: var(--text);
 }
-
-/* AboutMeIntro [[[[[[[[[[Responsive]]]]]]]]]] */
 
 @media only screen and (max-width: 768px) {
-  .aboutMeIntro-Container {
-    padding: 0px 25px 50px;
-    display: flex;
-    flex-direction: column;
-    grid-template-columns: none;
-    grid-template-rows: none;
+  .aboutMeIntro {
     gap: 0px;
   }
 
-  .aboutMeIntro-Wrapper {
-    gap: 0px;
-  }
-
-  .aboutMeIntro-Box1 {
-    align-items: center;
-    justify-content: center;
-  }
-
-  .aboutMeIntro-Title {
+  .aboutMeIntroTitle {
     padding: 25px;
   }
 
-  .aboutMeIntro-Title h1 {
-    font-size: 2rem;
-    text-shadow: 0.05em 0.05em var(--titleShadow);
-    color: var(--text);
-    text-align: center;
+  /* a speech bubble, with the same line as the blocks of the site */
+  .aboutMeIntroTitle h1 {
     padding: 20px;
-    background-color: var(--surface);
-    /* a speech bubble, with the same outline as the blocks of the site */
-    box-shadow: 0 0 0 var(--keylineWidth) var(--keyline);
     border-radius: var(--radiusBlock);
-  }
-
-  .downContainer {
-    display: none;
-  }
-
-  .aboutMeIntro-Box2 {
-    padding: 50px 25px 0px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .aboutMeIntro-Box2-List {
-    justify-content: center;
-    align-items: center;
+    font-size: 2rem;
     text-align: center;
-    gap: 50px;
-  }
-
-  .aboutMeIntro-Box2-ListItem {
-    flex-direction: column;
-    text-align: center;
-    gap: 0px;
-  }
-
-  .aboutMeIntro-Box2-ListItemText {
-    border: none;
-    color: var(--text);
-    background-image: none;
-    border-radius: none;
-    box-shadow: none;
+    background-color: var(--surface);
+    box-shadow: 0 0 0 var(--keylineWidth) var(--keyline);
   }
 
   /* The tip of the bubble: a square turned by 45 degrees, half inside the bubble (so it hides
      the line where they join) and outlined on its two lower sides. */
-  .cloudPointer {
+  .aboutMeIntroTip {
     width: 24px;
     height: 24px;
-    background-color: var(--surface);
     border-right: var(--keylineWidth) solid var(--keyline);
     border-bottom: var(--keylineWidth) solid var(--keyline);
+    background-color: var(--surface);
     transform: translateY(-50%) rotate(45deg);
     margin-bottom: -12px; /* the half that sits inside the bubble takes no room */
   }
 
-  .aboutMeIntroAnimation {
+  .aboutMeIntroColumns {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    padding: 0px 25px 50px;
+  }
+
+  .aboutMeIntroMascot {
+    justify-content: center;
+  }
+
+  .aboutMeIntroMascot img {
     width: 250px;
-    border-radius: 25px;
+  }
+
+  .aboutMeIntroList {
+    align-items: center;
+    gap: 50px;
+    padding: 50px 25px 0px;
+  }
+
+  .aboutMeIntroItem {
+    flex-direction: column;
+    gap: 0px;
+    text-align: center;
+  }
+
+  .aboutMeIntroScroll {
+    display: none;
   }
 }

@@ -1,135 +1,92 @@
-.LanguagesContainer {
-    background-image: linear-gradient(to bottom, var(--contrastTop), var(--contrastBottom));
-    padding: 50px 100px;
-    display: flex;
-    box-shadow: 0 15px 35px var(--shadow);
+.languages {
+  display: flex;
+  padding: 50px 100px;
+  background-color: var(--contrast);
 }
 
-.LanguagesTitle {
-    gap: 15px;
-    display: flex;
-    align-items: center;
-    color: var(--contrastText);
-    font-size: 4rem;
-    text-shadow: 3px 3px rgba(255, 0, 0, 0.237);
+.languagesTitle {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 4rem;
+  color: var(--contrastText);
+  text-shadow: 3px 3px var(--bandTitleShadow);
 }
 
-.LanguagesTitle:active {
-    color: var(--contrastText);
+.languagesList {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  list-style: none;
 }
 
-.LanguagesList {
-    width: 100%;
-    display: flex;
-    list-style-type: none;
-    justify-content: space-evenly;
+.language {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
 }
 
-.LanguagesItem {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
+.languageMascot {
+  width: 100px;
+  padding: 5px;
+  border: 3px solid var(--contrastSoft);
+  border-radius: 50%;
+  background-color: var(--white);
+  animation: sway 3s ease-in-out infinite;
 }
 
-.LanguageIcon {
-    width: 100px;
-    padding: 5px;
-    background-color: white;
-    border-radius: 50%;
-    border: 3px solid var(--discRing);
-    box-shadow: 0px 5px 10px var(--contrastShadow);
+.languageScore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.LanguageContent {
-    padding: 5px 10px;
-    background-color: white;
-    border-radius: 5px;
-    font-weight: 500;
-    color: var(--gray);
-    box-shadow: 0px 5px 10px var(--contrastShadow);
+.languageStar {
+  color: var(--red);
 }
 
-.LanguageScore {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.languageStar--off {
+  color: var(--starOff);
 }
 
-
-.LanguageFlag {
-    width: 28px;
-    height: 20px;
-    object-fit: cover;
-    display: inline-block;
-    vertical-align: middle;
-    margin: 0 6px;
-    border-radius: 4px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+.languageFlag {
+  width: 28px;
+  height: 20px;
+  margin: 0 6px;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px var(--flagShadow);
 }
 
-.arrowRight {
-    display: none;
-}
-
-.arrowLeft {
-display: none;
+.languageLevel {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: 500;
+  color: var(--gray);
+  background-color: var(--white);
 }
 
 @media only screen and (max-width: 1000px) {
-
-.LanguagesItem2 {
-    display: none;
-}
-
-.LanguagesItem3 {
-    display: none;
-}
-
-.arrowRight {
-    display: flex;
-    position: absolute;
-    top: 50%;
-    right: 50px;  
-    z-index: 1;
-    padding: 10px;
-    border-radius: 50%;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--contrastControl);
-}
-
-.arrowLeft {
-    rotate: 180deg;
-    display: flex;
-    position: absolute;
-    top: 50%;
-    left: 50px;
-    z-index: 1;
-    padding: 10px;
-    border-radius: 50%;
-    justify-content: center; 
-    align-items: center;
-    background-color: var(--contrastControl);
-}
-
-/* Under the finger (the movement is in src/animations.css) */
-.arrowRight:active,
-.arrowLeft:active {
-    background-color: var(--red);
-}
-
-.LanguagesContainer{
+  .languages {
+    --arrowSide: 50px;
+    position: relative;
     flex-direction: column;
     gap: 25px;
-    position: relative;
-}
-
-.LanguagesTitle {
-    font-size: 2rem;
-    align-items: center;
-    justify-content: center;
-}
-  
   }
+
+  .languagesTitle {
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  .languages .carouselArrow {
+    color: var(--gray);
+    background-color: var(--contrastControl);
+  }
+
+  .languages .carouselArrow:active {
+    background-color: var(--red);
+  }
+}

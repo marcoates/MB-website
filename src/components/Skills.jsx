@@ -1,134 +1,61 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { once, soft } from "../animations";
 import "./Skills.css";
-import { motion } from "framer-motion";
 
-const skills = [
-  {
-    id: 0,
-    title: "Graphic Design",
-    score: 85,
-  },
-  {
-    id: 1,
-    title: "Illustration",
-    score: 80,
-  },
-  {
-    id: 2,
-    title: "Motion Design",
-    score: 75,
-  },
-  {
-    id: 3,
-    title: "3D",
-    score: 45,
-  },
-  {
-    id: 4,
-    title: "Front-End",
-    score: 85,
-  },
-  {
-    id: 5,
-    title: "Back-End",
-    score: 45,
-  },
+const SKILLS = [
+  { name: "Graphic Design", score: 85 },
+  { name: "Illustration", score: 80 },
+  { name: "Motion Design", score: 75 },
+  { name: "3D", score: 45 },
+  { name: "Front-End", score: 85, isCoding: true },
+  { name: "Back-End", score: 45, isCoding: true },
 ];
 
-function Skills() {
-  const skillsRef = useRef(null);
-  const [progressIntervals, setProgressIntervals] = useState([]);
+// A ring that fills up to the score, with the number counting along. Two dots give it round ends: one stays
+// at the start, the other follows the end of the ring.
+function Skill({ name, score, isCoding, isStarted }) {
+  const count = useMotionValue(0);
+  const text = useTransform(count, (value) => `${Math.round(value)}%`);
+  const angle = useTransform(count, (value) => `${value * 3.6}deg`);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      let circularSkills = document.querySelectorAll(".circularSkills");
-      let progressValue = document.querySelectorAll(".progressValue");
-      let ball = document.querySelectorAll(".ballWrapper");
-
-      for (let i = 0; i < circularSkills.length; i++) {
-        const [entry] = entries;
-        if (entry.isIntersecting && !progressIntervals[i]) {
-          const progressEndValue = skills[i].score;
-          const progressValueElement = progressValue[i];
-          const circularSkillsElement = circularSkills[i];
-          const ballElement = ball[i];
-
-          let progressStartValue = 0;
-          let speed = 25;
-
-          let progress = setInterval(() => {
-            progressStartValue++;
-
-            progressValueElement.textContent = progressStartValue + "%";
-
-            i < 4 ? 
-            circularSkillsElement.style.background = `conic-gradient(var(--skillRing), ${
-              progressStartValue * 3.6
-            }deg, transparent 0deg)`
-            :
-            circularSkillsElement.style.background = `conic-gradient(var(--coding), ${
-              progressStartValue * 3.6
-            }deg, transparent 0deg)`;
-
-
-            ballElement.style.rotate = `${
-              progressStartValue * 3.6
-            }deg`
-
-            if (progressStartValue === progressEndValue) {
-              clearInterval(progress);
-            }
-          }, speed);
-
-          setProgressIntervals((prevIntervals) => [
-            ...prevIntervals.slice(0, i),
-            progress,
-            ...prevIntervals.slice(i + 1),
-          ]);
-        }
-      }
-    });
-
-    if (skillsRef.current) {
-      observer.observe(skillsRef.current);
-    }
-
-    // Cleanup observer on component unmount
-    return () => {
-      observer.disconnect();
-      progressIntervals.forEach((interval) => {
-        clearInterval(interval);
-      });
-    };
-  }, [progressIntervals]); // Add progressIntervals to dependency array
+    if (!isStarted) return undefined;
+    const counting = animate(count, score, { duration: 1.5, ease: [0.33, 1, 0.68, 1] });
+    return () => counting.stop();
+  }, [count, score, isStarted]);
 
   return (
-    <div className="SkillsContainer" ref={skillsRef}>
-      <ul className="SkillsList">
-        {skills.map((item, index) => (
-          <motion.li
-            className="SkillsItem"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5,}}
-            key={item.id}
-          >
-            <h1>{item.title}</h1>
-            <div className={"skillsWrapper skillsWrapper" + index}>
-            <div className={"circularSkills circularSkills" + index}>
-              <span className="progressValue">{item.score}</span>
-              <div className={"ballOne ballOne" + index}></div>
-              <div className="ballWrapper">
-              <div className={"ballTwo ballTwo" + index}></div>
-              </div>
-            </div>
-            </div>
-          </motion.li>
-        ))}
-      </ul>
-    </div>
+    <motion.li
+      className={isCoding ? "skill skill--coding" : "skill"}
+      style={{ "--angle": angle }}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={once}
+      transition={soft}
+    >
+      <h3>{name}</h3>
+      <div className="skillHalo">
+        <div className="skillRing">
+          <motion.span className="skillCount">{text}</motion.span>
+          <div className="skillStart" />
+          <div className="skillEnd" />
+        </div>
+      </div>
+    </motion.li>
+  );
+}
+
+function Skills() {
+  const [isStarted, setIsStarted] = useState(false);
+
+  return (
+    <motion.ul className="skills" onViewportEnter={() => setIsStarted(true)}>
+      {SKILLS.map((skill) => (
+        <Skill key={skill.name} {...skill} isStarted={isStarted} />
+      ))}
+    </motion.ul>
   );
 }
 
 export default Skills;
-

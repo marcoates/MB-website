@@ -1,77 +1,48 @@
-/* ---------------------------------------> THEME TOGGLE */
-
-.headerActions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: 15px;
-}
-
 .themeToggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border: 0;
-    border-radius: 5px;
-    background-color: var(--headerChip);
-    color: var(--onTintAccent);
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-/* Focused after a click: keep the icon colour (the global :focus rule would make it red). */
-.themeToggle:focus {
-    color: var(--onTintAccent);
-}
-
-.themeToggle:hover {
-    background-color: var(--contrast);
-    color: var(--contrastText);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--headerAccent);
+  background-color: var(--headerChip);
+  transition: 0.3s;
 }
 
 .themeToggle:focus-visible {
-    outline: 2px solid var(--onTintAccent);
-    outline-offset: 2px;
+  outline-color: var(--headerAccent);
 }
 
 .themeToggleIcon {
-    display: flex;
-    color: inherit;
+  display: flex;
+}
+
+/* On touch screens there is no pointer, and the button would keep this look after the tap */
+@media (hover: hover) {
+  .themeToggle:hover {
+    color: var(--contrastText);
+    background-color: var(--contrast);
+  }
 }
 
 /* The theme change is drawn by theme.js as a circle that opens from the button:
    the default cross-fade of the browser is switched off. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+  animation: none;
+  mix-blend-mode: normal;
 }
-
-/* THEME TOGGLE [[[[[[[[[[Responsive]]]]]]]]]] */
 
 @media only screen and (max-width: 768px) {
-
-.headerActions {
-    margin-left: 0;
-}
-
-.themeToggle {
+  .themeToggle {
     width: 34px;
     height: 34px;
     background-color: var(--headerChipStrong);
-}
+  }
 
-.themeToggle:hover {
-    background-color: var(--headerChipStrong);
-    color: var(--onTintAccent);
-}
-
-.themeToggle:active {
-    background-color: var(--red);
+  .themeToggle:active {
     color: var(--white);
-}
-
+    background-color: var(--red);
+  }
 }

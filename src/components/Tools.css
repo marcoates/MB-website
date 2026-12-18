@@ -1,256 +1,136 @@
-.AboutMeSkillsAndTools-Container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    align-items: start; /* each card is as tall as its own list, so its outline fits it */
+.toolsCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start; /* each card is as tall as its own list, so its outline fits it */
+  gap: 100px;
 }
 
-.AboutMeSkillsAndTools-Box {
-    display: flex;
-    flex-direction: column;
-    border-radius: 10px;
+/* Red for graphics, cyan for coding: the two cards differ only in these colours. */
+.toolsCard--graphic {
+  --fill: var(--red);
+  --fillText: var(--white);
+  --soft: var(--softRed);
+  --track: var(--trackRed);
+  --barHigh: var(--redBarHigh);
+  --barLow: var(--redBarLow);
 }
 
-.AboutMeSkillsAndTools-BoxTitle1-Wrapper {
-    display: flex;
-    align-items: center;
-    padding: 15px 25px;
-    background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
-    width: 100%;
-    justify-content: space-between;
+.toolsCard--coding {
+  --fill: var(--cyan);
+  --fillText: var(--darkGray);
+  --soft: var(--softCyan);
+  --track: var(--trackCyan);
+  --barHigh: var(--cyanBarHigh);
+  --barLow: var(--cyanBarLow);
 }
 
-.AboutMeSkillsAndTools-BoxTitle1 {
-    display: flex;
-    font-weight: 500;
-    color: white;
-    font-size: 1rem;
-    font-weight: 700;
+.toolsCardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 25px;
+  color: var(--fillText);
+  background-color: var(--fill);
 }
 
-.AboutMeSkillsAndTools-BoxTitle1-Img {
-    display: flex;
-    width: 50px;
+.toolsCardTitle h3 {
+  font-size: 1rem;
 }
 
-.AboutMeSkillsAndTools-BoxTitle1:active {
-    color: var(--gray);
+.toolsCardTitle img {
+  width: 50px;
 }
 
-.AboutMeSkillsAndTools-BoxTitle2-Wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 25px;
-    background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
-    width: 100%;
+.toolsCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 50px;
+  list-style: none;
+  background-color: var(--surface);
 }
 
-.AboutMeSkillsAndTools-BoxTitle2 {
-    font-weight: 500;
-    color: var(--codingText);
-    font-size: 1rem;
-    font-weight: 700;
+.tool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
-.AboutMeSkillsAndTools-BoxTitle2:active {
-    color: var(--gray);
+.toolName {
+  width: 200px;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+  background-color: var(--soft);
 }
 
-.AboutMeSkillsAndTools-BoxList {
-    display: flex;
-    flex-direction: column;
-    list-style-type: none;
-    gap: 15px;
-    padding: 50px;
-    background-color: var(--surface);
-    box-shadow: 0px 5px 15px var(--shadow);
-    background-image: var(--surfaceImage);
+.toolName--strong {
+  color: var(--fillText);
+  background-color: var(--fill);
 }
 
-.AboutMeSkillsAndTools-Item {
-    position: relative;
-    display: flex;
-    gap: 25px;
-    align-items: center;
+.toolFlame {
+  position: absolute;
+  right: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  background-color: var(--white);
 }
 
-.GraphicTools-ItemIcon {
-    width: 200px;
-    padding: 10px;
-    border-radius: 5px;
-    color: var(--text);
-    font-weight: 500;
-    font-size: 0.9rem;
-    text-align: right;
-    background-color: var(--tintSoft);
+.toolTrack {
+  width: 100%;
+  height: 20px;
+  border: 3px solid var(--track);
+  border-radius: 15px;
+  background-color: var(--track);
 }
 
-.CodingTools-ItemIcon {
-    width: 200px;
-    padding: 10px;
-    border-radius: 5px;
-    color: var(--text);
-    font-weight: 500;
-    font-size: 0.9rem;
-    text-align: right;
-    background-color: var(--codingSoft);
+.toolBar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--fillText);
+  background-color: var(--fill);
 }
 
-.loadBar1 {
-    position: relative;
-    width: 100%;
-    background-color: var(--trackRed);
-    border-radius: 15px;
-    height: 20px;
-    border: 3px solid var(--trackRed);
+.toolBar--high {
+  background-color: var(--barHigh);
 }
 
-.loadBar2 {
-    position: relative;
-    width: 100%;
-    background-color: var(--codingTrack);
-    border-radius: 15px;
-    height: 20px;
-    border: 3px solid var(--codingTrack);
-}
-
-.AboutMeSkillsAndTools-toolIcon1 {
-    display: flex;
-    align-items: center;
-    height: 45px;
-    max-width: 45px;
-    padding: 5px;
-    aspect-ratio: 1;
-    border-radius: 5px;
-}
-
-.AboutMeSkillsAndTools-toolIcon2 {
-    display: flex;
-    align-items: center;
-    height: 45px;
-    max-width: 55px;
-    padding: 5px;
-    aspect-ratio: 1;
-    border-radius: 5px;
-}
-
-.highScore {
-    font-size: 1.5rem ;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 35px;
-    height: 35px;
-    position: absolute;
-    right: 0;
-    top: 20;
-    z-index: 1001;
-    padding: 5px;
-    border-radius: 50%;
-    background-color: white;
-    box-shadow: 0px 5px 10px var(--shadow);
+.toolBar--low {
+  background-color: var(--barLow);
 }
 
 @media only screen and (max-width: 1000px) {
-
-    .AboutMeSkillsAndTools-Box {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .AboutMeSkillsAndTools-BoxList {
-        width: 100%;
-        justify-content: center;
-        padding: 25px;
-    }
-
-    .AboutMeSkillsAndTools-BoxTitle1-Wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .AboutMeSkillsAndTools-BoxTitle1 {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-   .AboutMeSkillsAndTools-BoxTitle1-Wrapper {
+  .toolsCards {
     display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    padding: 15px 25px;
-    background-image: linear-gradient(to bottom, var(--redFillTop), var(--redFillBottom));
-    width: 100%;
-    justify-content: space-between;
-}
+    flex-direction: column;
+    align-items: stretch; /* one card per row, as wide as the page */
+    gap: 50px;
+  }
 
-.AboutMeSkillsAndTools-BoxTitle2-Wrapper {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 25px;
-    background-image: linear-gradient(to bottom, var(--codingTop), var(--codingBottom));
-    width: 100%;
-}
+  .toolsCardList {
+    padding: 25px;
+  }
 
-    .AboutMeSkillsAndTools-BoxTitle2 {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+  .toolName {
+    width: 135px;
+  }
 
-    .AboutMeSkillsAndTools-Container {
-        display: flex;
-        grid-template-columns: none;
-        flex-direction: column;
-        align-items: stretch; /* one card per row, as wide as the page */
-        gap: 50px;
-    }
-
-    .AboutMeSkillsAndTools-Item {
-        display: flex;
-        gap: 25px;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .loadBar1 {
-        height: 15px;
-        display: flex;
-        position: relative;
-        width: 100%;
-        background-color: var(--trackRed);
-        border-radius: 15px;
-        height: 25px;
-        border: 3px solid var(--trackRed);
-    }
-    
-    .loadBar2 {
-        display: flex;
-        position: relative;
-        width: 100%;
-        background-color: var(--codingTrack);
-        border-radius: 15px;
-        height: 25px;
-        border: 3px solid var(--codingTrack);
-    }
-
-    .seeItonIGIcon {
-        rotate: 0deg;
-    }
-
-    .GraphicTools-ItemIcon {
-        width: 135px;
-    }
-
-    .CodingTools-ItemIcon {
-        width: 135px;
-    }
-
+  .toolTrack {
+    height: 25px;
+  }
 }

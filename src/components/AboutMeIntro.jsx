@@ -1,123 +1,80 @@
-import React from "react";
 import KeyboardDoubleArrowDownIcon from "@mui/icons-material/KeyboardDoubleArrowDown";
-import "./AboutMeIntro.css";
-import { motion } from "framer-motion";
 import { useMediaQuery } from "@mui/material";
+import { motion } from "framer-motion";
+import { bouncy, once, soft } from "../animations";
 import { useThemedImage } from "../theme";
+import "./AboutMeIntro.css";
 
 const lightMascot = require("../assets/About-Me.webp");
 const darkMascot = require("../assets/About-Me.dark.png");
+
+const PRESENTATION = [
+  { emoji: "👋", text: "Hey, I'm Marco Braggion.", className: "aboutMeIntroText", from: 30 },
+  {
+    emoji: "🔮",
+    text: "I'm a Front-End Developer",
+    className: "aboutMeIntroText aboutMeIntroText--coding",
+    from: -30,
+  },
+  {
+    emoji: "🎨",
+    text: "And a UI/UX Designer",
+    className: "aboutMeIntroText aboutMeIntroText--graphic",
+    from: 30,
+  },
+];
 
 function AboutMeIntro() {
   const isSmallScreen = useMediaQuery("(max-width:600px)");
   const mascot = useThemedImage(lightMascot, darkMascot);
 
   return (
-    <div className="aboutMeIntro-Wrapper">
-      <div className="aboutMeIntro-Title">
+    <section className="aboutMeIntro">
+      <div className="aboutMeIntroTitle">
         <h1>NICE TO MEET YOU!</h1>
-        {isSmallScreen && <div className="cloudPointer"></div>}
+        {isSmallScreen && <div className="aboutMeIntroTip" />}
       </div>
-      <div className="aboutMeIntro-Container">
-        <div className="aboutMeIntro-Box1">
+
+      <div className="aboutMeIntroColumns">
+        <div className="aboutMeIntroMascot">
           <img
-            className={
-              mascot === darkMascot
-                ? "aboutMeIntroAnimation aboutMeIntroAnimationDark"
-                : "aboutMeIntroAnimation"
-            }
-            alt="animation"
+            className={mascot === darkMascot ? "aboutMeIntroMascot--dark" : undefined}
             src={mascot}
+            alt="The mascot of Marco waving hello"
           />
         </div>
-        <div className="aboutMeIntro-Box2">
-          <ul className="aboutMeIntro-Box2-List">
+
+        <ul className="aboutMeIntroList">
+          {PRESENTATION.map(({ emoji, text, className, from }) => (
             <motion.li
-              className="aboutMeIntro-Box2-ListItem"
-              initial={isSmallScreen && { opacity: 0, x: 100 }}
-              whileInView={
-                isSmallScreen && { opacity: 1, x: 0 }
-              }
-              exit={isSmallScreen && { opacity: 0, x: 100 }}
-              transition={{
-                duration: 1.5,
-                ease: "easeInOut",
-                times: [0, 0.5, 1],
-                type: "spring",
-                bounce: 0.5,
-              }}
+              key={text}
+              className="aboutMeIntroItem"
+              initial={isSmallScreen && { opacity: 0, x: from }}
+              whileInView={isSmallScreen ? { opacity: 1, x: 0 } : undefined}
+              viewport={once}
+              transition={bouncy}
             >
-              <div className="aboutMeIntro-Box2-ListItemIcon">👋</div>
-              <div className="aboutMeIntro-Box2-ListItemText1">
-                Hey, I'm Marco Braggion.
-              </div>
+              <span className="aboutMeIntroEmoji" aria-hidden="true">
+                {emoji}
+              </span>
+              <p className={className}>{text}</p>
             </motion.li>
-            <motion.li
-              className="aboutMeIntro-Box2-ListItem"
-              initial={isSmallScreen && { opacity: 0, x: -100 }}
-              whileInView={
-                isSmallScreen && { opacity: 1, x: 0 }
-              }
-              exit={isSmallScreen && { opacity: 0, x: -100 }}
-              transition={{
-                duration: 1.5,
-                ease: "easeInOut",
-                type: "spring",
-                bounce: 0.5,
-              }}
-            >
-              <div className="aboutMeIntro-Box2-ListItemIcon">🔮</div>
-              <div className="aboutMeIntro-Box2-ListItemText2">
-                I'm a Front-End Developer
-              </div>
-            </motion.li>
-            <motion.li
-              className="aboutMeIntro-Box2-ListItem"
-              initial={isSmallScreen && { opacity: 0, x: 100 }}
-              whileInView={
-                isSmallScreen && { opacity: 1, x: 0 }
-              }
-              exit={isSmallScreen && { opacity: 0, x: 100 }}
-              transition={{
-                duration: 1.5,
-                ease: "easeInOut",
-                type: "spring",
-                bounce: 0.5,
-              }}
-            >
-              <div className="aboutMeIntro-Box2-ListItemIcon">🎨</div>
-              <div className="aboutMeIntro-Box2-ListItemText3">
-                And a UI/UX Designer
-              </div>
-            </motion.li>
-          </ul>
-        </div>
+          ))}
+        </ul>
+
         <motion.div
-          className="downContainer"
-          initial={{ opacity: 0, y: -50 }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-            transition: {
-              duration: 2,
-              type: "spring",
-              bounce: 0.5,
-            },
-          }}
-          exit={{ opacity: 1, y: 0 }}
+          className="aboutMeIntroScroll"
+          initial={{ opacity: 0, y: -16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={once}
+          transition={soft}
         >
-          <KeyboardDoubleArrowDownIcon
-            fontSize="large"
-            style={{ color: "var(--red)" }}
-          />
-          <h1>Just scroll down and discover more!</h1>
-          <KeyboardDoubleArrowDownIcon
-            fontSize="large"
-            style={{ color: "var(--red)" }}
-          />
+          <KeyboardDoubleArrowDownIcon fontSize="large" className="titleSymbol" />
+          <p>Just scroll down and discover more!</p>
+          <KeyboardDoubleArrowDownIcon fontSize="large" className="titleSymbol" />
         </motion.div>
       </div>
-      </div>
+    </section>
   );
 }
 

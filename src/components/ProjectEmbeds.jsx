@@ -1,57 +1,29 @@
-import React from "react";
-import { projects } from "../components/projects";
-import "./ProjectEmbeds.css";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import ExternalLink from "./ExternalLink";
+import "./ProjectEmbeds.css";
 
-function ProjectEmbeds({ name }) {
-  const project = projects.find((item) => item.url === name);
-
-  const embeds = (project?.embeds || [])
-    .map((embed, index) => {
-      if (typeof embed === "string") {
-        return {
-          url: embed,
-          title: project?.title || `Embedded link ${index + 1}`,
-          subtitle: "Apri il contenuto",
-          thumbnail: null,
-        };
-      }
-      return embed && embed.url ? embed : null;
-    })
-    .filter(Boolean);
-
-  if (embeds.length === 0) {
-    return null;
-  }
+// Links to the videos and posts about a project ("embeds" in src/data/projects.js).
+// A video has the play button, a post ("post: true") the LinkedIn mark.
+function ProjectEmbeds({ embeds = [] }) {
+  if (embeds.length === 0) return null;
 
   return (
     <div className="projectEmbedsContainer">
-      {embeds.map((embed, index) => (
-        <div className="projectEmbedCard" key={index}>
-          <a
-            className="projectEmbedBox"
-            href={embed.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      {embeds.map(({ url, title, subtitle, thumbnail, post }) => (
+        <ExternalLink key={url} to={url} className="projectEmbedBox outlined">
+          <div className="projectEmbedThumb" style={{ backgroundImage: `url(${thumbnail})` }}>
             <div
-              className="projectEmbedThumb"
-              style={embed.thumbnail ? { backgroundImage: `url(${embed.thumbnail})` } : undefined}
+              className={post ? "projectEmbedPlay projectEmbedPlay--post" : "projectEmbedPlay"}
+              aria-hidden="true"
             >
-              {/* a video gets the play button, a post ("post: true" in projects.js) the LinkedIn mark */}
-              <div
-                className={"projectEmbedPlay" + (embed.post ? " projectEmbedPlay--post" : "")}
-                aria-hidden="true"
-              >
-                {embed.post ? <LinkedInIcon /> : null}
-              </div>
+              {post && <LinkedInIcon />}
             </div>
-            <div className="projectEmbedCaption">
-              {embed.title && <h3 className="projectEmbedTitle">{embed.title}</h3>}
-              {embed.subtitle && <p className="projectEmbedSubtitle">{embed.subtitle}</p>}
-            </div>
-          </a>
-        </div>
+          </div>
+          <div className="projectEmbedCaption">
+            <h3 className="projectEmbedTitle">{title}</h3>
+            <p className="projectEmbedSubtitle">{subtitle}</p>
+          </div>
+        </ExternalLink>
       ))}
     </div>
   );

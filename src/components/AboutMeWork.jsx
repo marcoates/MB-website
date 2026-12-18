@@ -1,371 +1,121 @@
-import React, { useState } from "react";
-import { workDatas } from "./workDatas";
-import WorkIcon from "@mui/icons-material/Work";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
+import { useState } from "react";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
-import { AnimatePresence, motion } from "framer-motion";
-import "./AboutMeWork.css";
+import WorkIcon from "@mui/icons-material/Work";
 import { useMediaQuery } from "@mui/material";
+import { AnimatePresence, motion } from "framer-motion";
+import { cardIn, glideToTop, once, popUp } from "../animations";
+import { work } from "../data/work";
+import Collapsible from "./Collapsible";
+import ItemDetails from "./ItemDetails";
+import "./AboutMeWork.css";
 
-const variants = {
-  exit: {
-    opacity: 0,
-    x: -50,
-    transition: {
-      ease: "easeIn",
-      duration: 0.5,
-    },
-  },
-
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      ease: "easeOut",
-      duration: 0.5,
-    },
-  },
-
-  hide: {
-    x: 50,
-    opacity: 0,
-  },
-};
-
-const variantsResponsive = {
-  exit: {
-    opacity: 0,
-    y: 0,
-    transition: {
-      ease: "easeIn",
-      duration: 0.5,
-    },
-  },
-
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      ease: "easeOut",
-      duration: 0.5,
-    },
-  },
-
-  hide: {
-    y: 50,
-    opacity: 0,
-  },
-};
+function JobDetails({ job }) {
+  return (
+    <>
+      <div className="workPanelTitle">
+        <h3>{job.title}</h3>
+        <motion.img src={job.logo} alt="" variants={popUp} />
+      </div>
+      <ItemDetails item={job} />
+    </>
+  );
+}
 
 function AboutMeWork() {
-  const [isVisible, setIsVisible] = useState();
+  const [openIndex, setOpenIndex] = useState(null);
   const isSmallScreen = useMediaQuery("(max-width:1000px)");
+  const openJob = work[openIndex];
 
-  // const scroll = () => {
-  //   const section = document.getElementById("isVisible");
-  //   section.scrollIntoView({ behavior: "smooth", block: "start" });
-  // };
+  const toggle = (event, index) => {
+    // On small screens the details open inside the list, and a second tap closes them
+    const isClosing = isSmallScreen && index === openIndex;
+    setOpenIndex(isClosing ? null : index);
+    if (isSmallScreen && !isClosing) glideToTop(event.currentTarget);
+  };
 
   return (
-    <div className="AboutMeWorkcontainer">
-      <div className="AboutMeWorktitleContainer">
-        <h1 className="title">
-          <WorkIcon fontSize="2rem" style={{ color: "var(--red)" }} />
-          WORK EXPERIENCE
-        </h1>
-      </div>
+    <section className="work">
+      <h2 className="title">
+        <WorkIcon fontSize="inherit" className="titleSymbol" />
+        WORK EXPERIENCE
+      </h2>
 
-      <div className="AboutMeWorklistsContainer">
-        {isSmallScreen ? null : isVisible === undefined ? (
-          <motion.div
-            className="AboutMeWorkmessageContainer"
-            initial={{ opacity: 0, x: -500 }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-              transition: {
-                duration: 2,
-                type: "spring",
-                bounce: 0.5,
-              },
-            }}
-          >
-            <p>Select one of the listed Work Experiences to discover more about it!</p>
-            <h1>👉</h1>
-          </motion.div>
-        ) : (
+      <div className="workColumns">
+        {!isSmallScreen && (
           <AnimatePresence mode="wait">
-            <motion.div
-              className="AboutMeWorkitemContentContainer"
-              key={workDatas[isVisible].id}
-              variants={variants}
-              animate={"show"}
-              initial={"hide"}
-              exit={"exit"}
-            >
-              <ul className="AboutMeWorkitemContentList">
-                <ul className="AboutMeWorkitemContentTitleList">
-                  <h1 className="AboutMeWorkitemContentTitleItem">
-                    {workDatas[isVisible].title}
-                  </h1>
-                  <img
-                    alt="workplace-logo-img"
-                    className="AboutMeWorkitemTitleInnerIcon"
-                    src={workDatas[isVisible].icon}
-                  ></img>
-                </ul>
-                <ul className="AboutMeWorkitemContentItem">
-                  <ul className="AboutMeWorkitemContentItemList">
-                    {workDatas[isVisible].date === "" ? null : (
-                      <li className="itemContentItemListContent">
-                        <CalendarMonthIcon
-                          style={{
-                            fontSize: "2rem",
-                            color: "var(--chipIcon)",
-                            border: "5px solid var(--chipBg)",
-                            borderRadius: "50%",
-                            backgroundColor: "var(--chipBg)",
-                          }}
-                        />
-                        <p>{workDatas[isVisible].date}</p>
-                      </li>
-                    )}
-                    {workDatas[isVisible].location === "" ? null : (
-                      <li className="itemContentItemListContent">
-                        <LocationOnIcon
-                          style={{
-                            fontSize: "2rem",
-                            color: "var(--chipIcon)",
-                            border: "5px solid var(--chipBg)",
-                            borderRadius: "50%",
-                            backgroundColor: "var(--chipBg)",
-                          }}
-                        />
-                        <p>{workDatas[isVisible].location}</p>
-                      </li>
-                    )}
-                    {workDatas[isVisible].graphicTools === "" ? null : (
-                      <li className="itemContentItemListContentTools">
-                        <AutoFixHighIcon
-                          fontSize="none"
-                          className="EducationDatasToolIcon"
-                        />
-                        <ul className="AboutMeWorktoolList">
-                          {workDatas[isVisible].graphicTools.map(
-                            (item, index) => (
-                              <li key={index} className="GraphicTool">
-                                {item}
-                              </li>
-                            )
-                          )}
-                          {workDatas[isVisible].codingTools.map(
-                            (item, index) => (
-                              <li key={index} className="CodingTool">
-                                {item}
-                              </li>
-                            )
-                          )}
-                        </ul>
-                      </li>
-                    )}
-                    {workDatas[isVisible].content === "" ? null : (
-                      <li className="AboutMeWorkdescriptionContainer">
-                        <p className="AboutMeWorkdescriptionTitle">
-                          Description:
-                        </p>
-                        <p className="AboutMeWorkdescription">
-                          {workDatas[isVisible].content}
-                        </p>
-                      </li>
-                    )}
-                  </ul>
-                </ul>
-              </ul>
-            </motion.div>
+            {openJob ? (
+              <motion.div
+                key={openIndex}
+                className="workPanel outlined"
+                variants={cardIn}
+                initial="hidden"
+                animate="shown"
+                exit="gone"
+              >
+                <JobDetails job={openJob} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="message"
+                className="workMessage"
+                variants={cardIn}
+                initial="hidden"
+                whileInView="shown"
+                viewport={once}
+                exit="gone"
+              >
+                <p>Pick one of the jobs to find out more about it!</p>
+                <span className="messageHand">👉</span>
+              </motion.div>
+            )}
           </AnimatePresence>
         )}
 
-        <ul className="AboutMeWorklist">
-          {isSmallScreen
-            ? workDatas.map((item, index) => (
-                <div key={item.id}>
-                  <motion.li
-                    key={item.id}
-                    className={"AboutMeWorkitem listRow"}
-                    onClick={() =>
-                      setIsVisible(isVisible === item.id ? undefined : item.id)
-                    }
-                  >
-                    <div
-                      className={
-                        isVisible === item.id
-                          ? "AboutMeWorkitemTitleClicked AboutMeWorkitemTitleClicked" +
-                            index
-                          : "AboutMeWorkitemTitle AboutMeWorkitemTitle" + index
-                      }
-                    >
-                    <div className="AboutMeLogoTitleWrapper listRowSlide">
-                      <div className="CompanyLogosContainer">
-                        <img
-                          alt="work-logo-img"
-                          className="AboutMeWorkitemTitleIcon"
-                          src={item.icon}
-                        />
-                      </div>
-                      <div className="AboutMeWorkitemTitleTextsContainer">
-                        <p className="AboutMeWorkitemTitleText">{item.title}</p>
-                      </div>
-                    </div>
-                      <div className="AboutMeWorkopenCloseIconContainer listRowSlide">
-                        {item.position === "" ? null : (
-                          <p className="position">{item.position}</p>
-                        )}
-                        <ArrowBackIosIcon
-                          fontSize="1rem"
-                          style={
-                            isSmallScreen
-                              ? item.id === isVisible
-                                ? { rotate: "90deg", transition: 0.3 }
-                                : { rotate: "-90deg", transition: 0.3 }
-                              : null
-                          }
-                        />
-                      </div>
-                    </div>
-                  </motion.li>
+        <ul className="workList outlined outlineOnTop">
+          {work.map((job, index) => {
+            const isOpen = index === openIndex;
 
-                  {isVisible === item.id ? (
-                    <AnimatePresence>
-                      <motion.div
-                        layout
-                        className="AboutMeWorkitemContentContainer"
-                        key={item.id}
-                        variants={isSmallScreen ? variantsResponsive : variants}
-                        animate={"show"}
-                        initial="hide"
-                        exit={"exit"}
-                      >
-                        <ul className="AboutMeWorkitemContentList">
-                          <ul className="AboutMeWorkitemContentTitleList">
-                            <h1 className="AboutMeWorkitemContentTitleItem">
-                              {item.title}
-                            </h1>
-                            <img
-                              alt="workplace-logo-img"
-                              className="AboutMeWorkitemTitleInnerIcon"
-                              src={item.icon}
-                            ></img>
-                          </ul>
-                          <ul className="AboutMeWorkitemContentItem">
-                            <ul className="AboutMeWorkitemContentItemList">
-                              {item.date === "" ? null : (
-                                <li className="itemContentItemListContent">
-                                  <CalendarMonthIcon
-                                    style={{
-                                      fontSize: "2rem",
-                                      color: "var(--chipIcon)",
-                                      border: "5px solid var(--chipBg)",
-                                      borderRadius: "50%",
-                                      backgroundColor: "var(--chipBg)",
-                                    }}
-                                  />
-                                  <p>{item.date}</p>
-                                </li>
-                              )}
-                              {item.location === "" ? null : (
-                                <li className="itemContentItemListContent">
-                                  <LocationOnIcon
-                                    style={{
-                                      fontSize: "2rem",
-                                      color: "var(--chipIcon)",
-                                      border: "5px solid var(--chipBg)",
-                                      borderRadius: "50%",
-                                      backgroundColor: "var(--chipBg)",
-                                    }}
-                                  />
-                                  <p>{item.location}</p>
-                                </li>
-                              )}
-                              {Array.isArray(item.graphicTools) && item.graphicTools.length > 0 ? (
-                                <li className="itemContentItemListContentTools">
-                                  <AutoFixHighIcon
-                                    fontSize="none"
-                                    className="EducationDatasToolIcon"
-                                  />
-                                  <ul className="AboutMeWorktoolList">
-                                    {item.graphicTools.map(
-                                      (tool, idx) => (
-                                        <li key={idx} className="GraphicTool">
-                                          {tool}
-                                        </li>
-                                      )
-                                    )}
-                                    {Array.isArray(item.codingTools) && item.codingTools.map(
-                                      (tool, idx) => (
-                                        <li key={idx} className="CodingTool">
-                                          {tool}
-                                        </li>
-                                      )
-                                    )}
-                                  </ul>
-                                </li>
-                              ) : null}
-                              {item.content === "" ? null : (
-                                <li className="AboutMeWorkdescriptionContainer">
-                                  <p className="AboutMeWorkdescriptionTitle">
-                                    Description:
-                                  </p>
-                                  <p className="AboutMeWorkdescription">
-                                    {item.content}
-                                  </p>
-                                </li>
-                              )}
-                            </ul>
-                          </ul>
-                        </ul>
-                      </motion.div>
-                    </AnimatePresence>
-                  ) : null}
-                </div>
-              ))
-            : workDatas.map((item, index) => (
-                <motion.li
-                  key={item.id}
-                  className={"AboutMeWorkitem listRow AboutMeWorkitem" + index}
-                  onClick={() => setIsVisible(item.id)}
-                >
-                  <div
-                    className={
-                      isVisible === index
-                        ? "AboutMeWorkitemTitleClicked AboutMeWorkitemTitleClicked" +
-                          index
-                        : "AboutMeWorkitemTitle AboutMeWorkitemTitle" + index
-                    }
+            return (
+              <li key={job.title + job.date}>
+                <div className="listRow">
+                  <button
+                    type="button"
+                    className="plainButton workRow listRowFade"
+                    aria-expanded={isOpen}
+                    onClick={(event) => toggle(event, index)}
                   >
-                    <div className="AboutMeWorkopenCloseIconContainer listRowSlide">
-                      <ArrowBackIosIcon fontSize="1rem" />
-                      {item.position === "" ? null : (
-                        <p className="position">{item.position}</p>
+                    <span className="workRowStart listRowSlide">
+                      <ArrowBackIosIcon fontSize="inherit" className="workArrow" />
+                      {job.company && (
+                        <span className="workCompany listRowFade">{job.company}</span>
                       )}
-                    </div>
-                    <div className="AboutMeLogoTitleWrapper listRowSlide">
-                    <p className="AboutMeWorkitemTitleText">{item.title}</p>
-                    <div className="CompanyLogosContainer">
-                      <img
-                        alt="work-logo-img"
-                        className="AboutMeWorkitemTitleIcon"
-                        src={item.icon}
-                      />
-                    </div>
-                    </div>
-                  </div>
-                </motion.li>
-              ))}
+                    </span>
+                    <span className="workRowTitle listRowSlide">
+                      {job.title}
+                      <span className="workLogo listRowFade">
+                        <img src={job.logo} alt="" />
+                      </span>
+                    </span>
+                  </button>
+                </div>
+
+                {isSmallScreen && (
+                  <Collapsible isOpen={isOpen}>
+                    <motion.div
+                      className="workPanel"
+                      initial={false}
+                      animate={isOpen ? "shown" : "hidden"}
+                    >
+                      <JobDetails job={job} />
+                    </motion.div>
+                  </Collapsible>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
-    </div>
+    </section>
   );
 }
 

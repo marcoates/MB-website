@@ -1,0 +1,89 @@
+.privacyPopup {
+  width: 90%;
+  max-width: 650px;
+  max-height: 80vh;
+}
+
+.privacyBody {
+  padding: 25px 35px 35px;
+}
+
+.privacyLastUpdated {
+  font-size: 0.85rem;
+  color: var(--textMuted);
+  margin-bottom: 20px;
+}
+
+.privacySection {
+  margin-bottom: 20px;
+}
+
+.privacySection h2 {
+  font-size: 1.1rem;
+  color: var(--textStrong);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.privacySection p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.privacySection ul {
+  padding-left: 20px;
+  margin-bottom: 8px;
+}
+
+.privacySection li {
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.privacySection code {
+  background-color: var(--neutralTint);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* The button that opens it: quiet in the footer, a link inside a text */
+.footerPrivacy {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--textMuted);
+  transition: color 0.3s;
+}
+
+.footerPrivacy:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.privacyLink,
+.privacySection a {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.privacyLink:hover,
+.privacySection a:hover {
+  color: var(--linkHover);
+}
+
+@media only screen and (max-width: 768px) {
+  .privacyPopup {
+    width: 75%;
+    max-height: 75vh;
+  }
+
+  .privacyBody {
+    padding: 20px;
+  }
+
+  /* The title stays on one line and does not touch the X */
+  .privacyPopup .popupTitle {
+    font-size: 1.15rem;
+  }
+}

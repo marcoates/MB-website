@@ -1,0 +1,28 @@
+/* The block that holds the arrows says how far they are from its sides (--arrowSide) and from its top
+   (--arrowTop). It can also change their colours. How they move under the finger is in src/animations.css. */
+.carouselArrow {
+  position: absolute;
+  top: var(--arrowTop, 50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--white);
+  background-color: var(--red);
+}
+
+.carouselArrow--previous {
+  left: var(--arrowSide);
+  rotate: 180deg;
+}
+
+.carouselArrow--next {
+  right: var(--arrowSide);
+}
+
+.carouselArrow:active {
+  color: var(--gray);
+  background-color: var(--lightRed);
+}

@@ -1,0 +1,46 @@
+/* As wide as the pictures of the project (--projectColumn in styles.css) */
+.projectInfoBar {
+  width: var(--projectColumn);
+  margin: 0 auto;
+  padding: 25px 0px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.projectInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  font-weight: 400;
+  white-space: nowrap;
+  background-color: var(--chipOnPage);
+}
+
+.projectInfoIcon {
+  color: var(--red);
+}
+
+.projectInfoValue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px;
+  font-weight: 300;
+}
+
+.projectInfoTools {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.projectInfo--tools {
+  padding: 10px;
+}
+
+.projectInfoTools .toolList {
+  padding: 5px;
+}

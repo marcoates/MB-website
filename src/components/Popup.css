@@ -1,0 +1,88 @@
+/* A window over the page (<dialog>) */
+.popup {
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: 50vw;
+  max-height: calc(100% - 30px);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: var(--text);
+  background-color: var(--surface);
+  animation: riseIn 0.4s var(--soft);
+}
+
+.popup::backdrop {
+  /* browsers older than 2024 do not give the colours of the page to the backdrop: for them there is the second value */
+  background-color: var(--overlay, rgba(0, 0, 0, 0.6));
+  animation: fadeIn 0.3s ease-out;
+}
+
+.popupTopBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 25px 30px;
+  background-color: var(--red);
+}
+
+.popupTitleContainer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 15px;
+  border-radius: 5px;
+  background-color: var(--surface);
+}
+
+.popupTitleIcon {
+  color: var(--red);
+}
+
+.popupTitle {
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+
+.popupExit {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 5px;
+  font-family: inherit;
+  font-weight: 1000;
+  color: var(--white);
+  background-color: var(--gray);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popupExit:hover {
+  transform: scale(1.2);
+}
+
+.popupExit:active {
+  background-color: var(--red);
+}
+
+/* When the window is taller than the screen, what is under the bar scrolls */
+.popupBody {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media only screen and (max-width: 768px) {
+  .popup {
+    width: 75%;
+    max-width: none;
+    gap: 0px;
+  }
+
+  .popupTopBar {
+    padding: 20px;
+  }
+}

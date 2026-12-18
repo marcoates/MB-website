@@ -53,7 +53,11 @@ export function useTheme() {
   useEffect(() => {
     // Mobile browsers colour their toolbar with the header colour.
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--headerTop").trim());
+    if (meta)
+      meta.setAttribute(
+        "content",
+        getComputedStyle(document.documentElement).getPropertyValue("--headerBg").trim(),
+      );
   }, [theme]);
 
   const toggleTheme = useCallback((event) => {
@@ -74,17 +78,21 @@ export function useTheme() {
     }
 
     // The new theme opens as a circle from the button that was pressed.
-    const button = event && event.currentTarget ? event.currentTarget.getBoundingClientRect() : null;
+    const button =
+      event && event.currentTarget ? event.currentTarget.getBoundingClientRect() : null;
     const x = button ? button.left + button.width / 2 : window.innerWidth / 2;
     const y = button ? button.top + button.height / 2 : 0;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
 
     const transition = document.startViewTransition(() => flushSync(commit));
     transition.ready
       .then(() => {
         document.documentElement.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 500, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+          { duration: 500, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
         );
       })
       .catch(() => {});

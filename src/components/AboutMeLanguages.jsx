@@ -1,268 +1,88 @@
-import React, { useState } from "react";
-import "./AboutMeLanguages.css";
-import TranslateIcon from "@mui/icons-material/Translate";
 import StarIcon from "@mui/icons-material/Star";
-import { AnimatePresence, motion } from "framer-motion";
+import TranslateIcon from "@mui/icons-material/Translate";
 import { useMediaQuery } from "@mui/material";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import { AnimatePresence, motion } from "framer-motion";
+import { once, slideIn, soft } from "../animations";
+import { useCarousel } from "../hooks/useCarousel";
+import CarouselArrows from "./CarouselArrows";
+import "./AboutMeLanguages.css";
 
+const LANGUAGES = [
+  {
+    name: "Italian",
+    level: "Native Language",
+    stars: 4,
+    icon: require("../assets/Italian.gif"),
+    flag: require("../assets/italyFlag.png"),
+  },
+  {
+    name: "English",
+    level: "Professional Level",
+    stars: 3,
+    icon: require("../assets/English.gif"),
+    flag: require("../assets/engFlag.png"),
+  },
+  {
+    name: "Spanish",
+    level: "Basic Level",
+    stars: 1,
+    icon: require("../assets/Spanish.gif"),
+    flag: require("../assets/spainFlag.png"),
+  },
+];
+
+function Star({ isOn }) {
+  return <StarIcon className={isOn ? "languageStar" : "languageStar languageStar--off"} />;
+}
+
+function LanguageCard({ language, ...animation }) {
+  return (
+    <motion.li className="language" {...animation}>
+      <img className="languageMascot" src={language.icon} alt="" />
+      <motion.div
+        className="languageScore"
+        role="img"
+        aria-label={`${language.name}: ${language.stars} stars out of 4`}
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={once}
+        transition={{ ...soft, delay: 0.1 }}
+      >
+        <Star isOn={language.stars >= 1} />
+        <Star isOn={language.stars >= 2} />
+        <img className="languageFlag" src={language.flag} alt="" />
+        <Star isOn={language.stars >= 3} />
+        <Star isOn={language.stars >= 4} />
+      </motion.div>
+      <p className="languageLevel">{language.level}</p>
+    </motion.li>
+  );
+}
+
+// The three languages side by side; one at a time, with two arrows, on small screens.
 function AboutMeLanguages() {
-  let [languageVisible, setLanguageVisible] = useState(0);
-  let [isLess, setIsLess] = useState(false);
+  const { index, isGoingBack, next, previous } = useCarousel(LANGUAGES.length);
   const isSmallScreen = useMediaQuery("(max-width:1000px)");
 
-  const languages = [
-    {
-      id: 1,
-      icon: require("../assets/Italian.gif"),
-      title: [
-        <StarIcon key={0} style={{ color: "var(--red)" }} />,
-        <StarIcon key={1} style={{ color: "var(--red)" }} />,
-        <img
-          key={2}
-          className="LanguageFlag"
-          src={require("../assets/italyFlag.png")}
-          alt="Italian flag"
-        />,
-        <StarIcon key={3} style={{ color: "var(--red)" }} />,
-        <StarIcon key={4} style={{ color: "var(--red)" }} />,
-      ],
-      level: "Native Language",
-    },
-    {
-      id: 2,
-      icon: require("../assets/English.gif"),
-      title: [
-        <StarIcon key={0} style={{ color: "var(--red)" }} />,
-        <StarIcon key={1} style={{ color: "var(--red)" }} />,
-        <img
-          key={2}
-          className="LanguageFlag"
-          src={require("../assets/engFlag.png")}
-          alt="UK flag"
-        />,
-        <StarIcon key={3} style={{ color: "var(--red)" }} />,
-        <StarIcon key={4} style={{ color: "var(--starOff)" }} />,
-      ],
-      level: "Professional Level",
-    },
-    {
-      id: 3,
-      icon: require("../assets/Spanish.gif"),
-      title: [
-        <StarIcon key={0} style={{ color: "var(--red)" }} />,
-        <StarIcon key={1} style={{ color: "var(--starOff)" }} />,
-        <img
-          key={2}
-          className="LanguageFlag"
-          src={require("../assets/spainFlag.png")}
-          alt="Spanish flag"
-        />,
-        <StarIcon key={3} style={{ color: "var(--starOff)" }} />,
-        <StarIcon key={4} style={{ color: "var(--starOff)" }} />,
-      ],
-      level: "Basic Level",
-    },
-  ];
-
-  const langVariants = {
-    lessExit: {
-      opacity: 0,
-      x: [0, -50],
-    },
-
-    lessShow: {
-      opacity: 1,
-      x: [50, 0],
-    },
-
-    lessHide: {
-      opacity: 0,
-      x: 10,
-    },
-
-    moreExit: {
-      opacity: 0,
-      x: [0, 50],
-    },
-
-    moreShow: {
-      opacity: 1,
-      x: [-50, 0],
-    },
-
-    moreHide: {
-      opacity: 0,
-      x: -10,
-    },
-  };
-
-  function handleNext(direction) {
-    direction === "right" ? setIsLess(false) : setIsLess(true);
-    setLanguageVisible((prevVisible) => {
-      const newValue =
-        direction === "right" ? prevVisible + 1 : prevVisible - 1;
-      return newValue > 2 ? 0 : newValue < 0 ? 2 : newValue;
-    });
-  }
-
   return (
-    <div className="LanguagesContainer">
-      <div
-        className="arrowRight pressable"
-        value="right"
-        onClick={() => handleNext("right")}
-      >
-        <ArrowForwardIosIcon
-          style={{ color: "var(--gray)" }}
-          fontSize="small"
-        />
-      </div>
-      <div
-        className="arrowLeft pressable"
-        value="left"
-        onClick={() => handleNext("left")}
-      >
-        <ArrowForwardIosIcon
-          style={{ color: "var(--gray)" }}
-          fontSize="small"
-        />
-      </div>
-      <h1 className="LanguagesTitle">
-        <TranslateIcon
-          style={{
-            fontSize: isSmallScreen ? "2rem" : "4rem",
-            color: "var(--red)",
-          }}
-        />
-        LANGUAGES
-      </h1>
-      <ul className="LanguagesList">
-        {isSmallScreen ? null : (languages.map((item, index) => (
-              <motion.li
-                key={item.id}
-                variants={langVariants}
-                initial={isLess ? "lessHide" : "moreHide"}
-                animate={isLess ? "lessShow" : "moreShow"}
-                exit={isLess ? "lessExit" : "moreExit"}
-                transition={{
-                  opacity: {
-                    duration: 0.2,
-                    ease: "easeInOut",
-                  },
-                  x: {
-                    duration: 0.75,
-                    type: "spring",
-                    bounce: 0.5,
-                  },
-                }}
-                className="LanguagesItem"
-                // style={
-                //   isSmallScreen
-                //     ? languageVisible === index
-                //       ? { display: "flex" }
-                //       : { display: "none" }
-                //     : null
-                // }
-              >
-                <motion.img
-                  alt="language-icon"
-                  className="LanguageIcon"
-                  src={item.icon}
-                  animate={{
-                    rotate: [-5, 5, -5],
-                    x: [-5, 5, -5],
-                  }}
-                  transition={{
-                    duration: 3,
-                    ease: "easeInOut",
-                    times: [0, 0.15, 0.3, 0.45, 0.7, 0.85, 1],
-                    repeat: Infinity,
-                  }}
-                />
-                <motion.div
-                  className="LanguageScore"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                    transition: {
-                      duration: 0.3,
-                      staggerChildren: 0.1,
-                      delayChildren: 0.3,
-                    },
-                  }}
-                >
-                  {item.title}
-                </motion.div>
-                <p className="LanguageContent">{item.level}</p>
-              </motion.li>
-            ))
-        )}
+    <section className="languages">
+      {isSmallScreen && <CarouselArrows item="language" onPrevious={previous} onNext={next} />}
 
+      <h2 className="languagesTitle">
+        <TranslateIcon fontSize="inherit" className="titleSymbol" />
+        LANGUAGES
+      </h2>
+
+      <ul className="languagesList">
         {isSmallScreen ? (
           <AnimatePresence mode="wait">
-                  <motion.li
-                    key={languages[languageVisible].id}
-                    variants={langVariants}
-                    initial={isLess ? "lessHide" : "moreHide"}
-                    animate={isLess ? "lessShow" : "moreShow"}
-                    exit={isLess ? "lessExit" : "moreExit"}
-                    transition={{
-                      opacity: {
-                        duration: 0.2,
-                        ease: "easeInOut",
-                      },
-                      x: {
-                        duration: 0.75,
-                        type: "spring",
-                        bounce: 0.5,
-                      },
-                    }}
-                    className="LanguagesItem"
-                    // style={
-                    //   isSmallScreen
-                    //     ? languageVisible === index
-                    //       ? { display: "flex" }
-                    //       : { display: "none" }
-                    //     : null
-                    // }
-                  >
-                    <motion.img
-                      alt="language-icon"
-                      className="LanguageIcon"
-                      src={languages[languageVisible].icon}
-                      animate={{
-                        rotate: [-5, 5, -5],
-                        x: [-5, 5, -5],
-                      }}
-                      transition={{
-                        duration: 3,
-                        ease: "easeInOut",
-                        times: [0, 0.15, 0.3, 0.45, 0.7, 0.85, 1],
-                        repeat: Infinity,
-                      }}
-                    />
-                    <motion.div
-                      className="LanguageScore"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: 0.3,
-                          staggerChildren: 0.1,
-                          delayChildren: 0.3,
-                        },
-                      }}
-                    >
-                      {languages[languageVisible].title}
-                    </motion.div>
-                    <p className="LanguageContent">{languages[languageVisible].level}</p>
-                  </motion.li>
-                </AnimatePresence>) : null}
+            <LanguageCard key={index} language={LANGUAGES[index]} {...slideIn(isGoingBack)} />
+          </AnimatePresence>
+        ) : (
+          LANGUAGES.map((language) => <LanguageCard key={language.name} language={language} />)
+        )}
       </ul>
-    </div>
+    </section>
   );
 }
 

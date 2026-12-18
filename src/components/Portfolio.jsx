@@ -1,83 +1,64 @@
-import React, { useState, useEffect } from "react";
-import { projects } from "./projects";
-import "./Portfolio.css";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { cardIn, soft } from "../animations";
+import { projects } from "../data/projects";
+import "./Portfolio.css";
 
-// STILL TO DO
-// - Making possible to projects objects to have multiple "Tags" (an array of tags go in conflict with mapping)
-// - Making filter based on multiple factors like adding a "Tools Used" one
+const ALL = "all";
+const FILTERS = [ALL, ...new Set(projects.flatMap((project) => project.tags))];
 
 function Portfolio() {
+  const [filter, setFilter] = useState(null); // nothing is selected until the visitor picks a filter
 
-  const [projectsShown, setProjectsShown] = useState(projects);
-  const [filterActive, setFilterActive] = useState("all");
-
-  useEffect(() => {
-    filterActive === "all"
-      ? setProjectsShown(projects)
-      : setProjectsShown(projects.filter((item) => item.tag.includes(filterActive)));
-  }, [filterActive]);
-
-  function handleClick(event) {
-    setFilterActive(event.target.getAttribute("value"));
-  }
-
-  const allTags = projects.map((item) => item.tag.map((item) => item)).flat();
-
-  const uniqueTags = Array.from(new Set(allTags.map((item) => item)));
-
-  function convertToSlug(Text) {
-    return Text.toLowerCase()
-      .replace(/ /g, "-")
-      .replace(/[^\w-]+/g, "");
-  }
+  const shownProjects =
+    filter && filter !== ALL
+      ? projects.filter((project) => project.tags.includes(filter))
+      : projects;
 
   return (
-    <div className="portfolio" id="portfolio">
-      <h1 className="title">
-      <img alt="logo-img" className="titleIcon" src={require("../assets/Stondato.png")}/>
-      Portfolio
-      </h1>
+    <section className="portfolio" id="portfolio">
+      <h2 className="title">
+        <img className="portfolioTitleIcon" src={require("../assets/Stondato.png")} alt="" />
+        Portfolio
+      </h2>
 
-      <ul className="filtersList">
-        <li tabIndex="0" className="filter" value="all" onClick={handleClick}>
-          ALL
-        </li>
-        {uniqueTags.map((item, index) => (
-          <li
-            tabIndex="0"
-            key={index}
-            className="filter"
-            value={item}
-            onClick={handleClick}
-          >
-            {item.toUpperCase()}
+      <ul className="filters">
+        {FILTERS.map((name) => (
+          <li key={name}>
+            <button
+              type="button"
+              className="plainButton filter"
+              aria-pressed={name === filter}
+              onClick={() => setFilter(name)}
+            >
+              {name.toUpperCase()}
+            </button>
           </li>
         ))}
       </ul>
 
-      <motion.ul className="imagesBox">
+      <ul className="portfolioGrid">
         <AnimatePresence>
-          {projectsShown.map((item, index) => (
-            <Link to={"/project/" + item.url}
-              key={item.id}>
+          {shownProjects.map(({ url, title, cover }) => (
             <motion.li
+              key={url}
               layout
-              className="project"
-              initial={{ x: 5, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -5, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              className="portfolioItem outlineOnTop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={cardIn.gone}
+              transition={soft}
             >
-              <img alt="proj-img" src={item.avatar}></img>
-              <p>{item.title}</p>
+              <Link to={`/project/${url}`}>
+                <img className="outlined" src={cover} alt="" />
+                <p>{title}</p>
+              </Link>
             </motion.li>
-            </Link>
           ))}
         </AnimatePresence>
-      </motion.ul>
-    </div>
+      </ul>
+    </section>
   );
 }
 

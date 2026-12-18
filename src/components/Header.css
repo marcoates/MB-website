@@ -1,273 +1,196 @@
-/* ---------------------------------------> HEADER */
-
-
-
-.headerContentContainer {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-}
-
 .header {
-        width: 100%;
-        height: 75px;
-        color: var(--text);
-        padding: 20px 10%;
-        text-align: center;
-        font-weight: 400;
-        display: flex;
-        justify-content:center;
-        align-items: center;
-        position: fixed;
-        inset: 0px;
-        background-image: linear-gradient(to bottom, var(--headerTop), var(--headerBottom));
-        box-shadow: var(--headerLine);
-        z-index: 5000;
-        transform: translateY(0);
-        transition: transform 0.35s ease, box-shadow 0.25s ease;
+  position: fixed;
+  inset: 0px;
+  z-index: 5000;
+  width: 100%;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10%;
+  font-weight: 400;
+  background-color: var(--headerBg);
+  box-shadow: 0 var(--keylineWidth) 0 0 var(--keyline);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.25s ease;
 }
 
-.header--hide {
-        transform: translateY(-120%);
-        box-shadow: none;
+.header--hidden {
+  transform: translateY(-120%);
+  box-shadow: none;
 }
 
-.hidden {
-    display: none;
+.headerContent {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-header img {
-    padding: 0.5rem;
-   float: left;
-   width: 3em;
-   border-radius: 5px;
+.headerLogo {
+  width: 3em;
+  padding: 0.5rem;
 }
 
 /* Dark theme: the header is red, so the red logo is drawn in white. */
-[data-theme="dark"] header img {
-    filter: brightness(0) invert(1);
+[data-theme="dark"] .headerLogo {
+  filter: brightness(0) invert(1);
 }
 
-header ul {
-    display: flex;
-    flex: auto;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
+.headerMenu {
+  flex: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  font-size: 0.85em;
 }
 
-.menuItem {
-    display: inline;
-    text-decoration: none;
-    font-size: 0.85em;
-    color: var(--text);
-    transition: 0.3s;
+.headerMenu a:hover,
+.headerMenu a:focus,
+.headerMenu a:active {
+  color: var(--headerAccent);
 }
 
-.menuItemPortfolio {
-    background-color: var(--headerChip);
-    padding: 10px 15px;
-    border-radius: 5px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    transition: 0.3s;
-    cursor: pointer;
-    color: var(--text);
-        font-size: 0.85em;
+/* The plate is drawn with a shadow, so nothing moves */
+.headerMenu a:hover,
+.headerMenu a:focus-visible {
+  border-radius: 2px;
+  background-color: var(--headerLinkPlate);
+  box-shadow: 0 0 0 8px var(--headerLinkPlate);
 }
 
-.menuItemPortfolioIcon {
-    color: var(--onTintAccent);
+.portfolioButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 15px;
+  border-radius: 5px;
+  white-space: nowrap;
+  background-color: var(--headerChip);
+  transition: 0.3s;
 }
 
-.menuItemPortfolio:hover {
-    background-color: var(--contrast);
-    color: var(--contrastText);
+.portfolioButtonIcon {
+  color: var(--headerAccent);
+}
+
+.portfolioButton:hover {
+  color: var(--contrastText);
+  background-color: var(--contrast);
 }
 
 /* Under the pointer the chip changes colour: the arrows keep the brand red so they stay visible. */
-.menuItemPortfolio:hover .menuItemPortfolioIcon {
-    color: var(--red);
-}
-
-.menuItem:visited{
-    color: var(--text);
-}
-
-.menuItem:hover{
-    color: var(--onTintHover);
-}
-
-/* The header is a tinted band: its links need their own hover colour on the dark theme. */
-.menuItem a:hover,
-.menuItem a:focus,
-.menuItem a:active {
-    color: var(--onTintHover);
-}
-
-/* Dark theme: red and white are already taken on the red header, so the link under the pointer
-   stays white and gets a soft plate behind it (drawn with a shadow: nothing moves). */
-[data-theme="dark"] .menuItem a:hover,
-[data-theme="dark"] .menuItem a:focus-visible {
-    background-color: #ffffff38;
-    box-shadow: 0 0 0 8px #ffffff38;
-    border-radius: 2px;
-}
-
-.menuItem:focus, .menuItem:active{
-    color: var(--accent);
+.portfolioButton:hover .portfolioButtonIcon {
+  color: var(--red);
 }
 
 .contactButton {
-    float: right;
-    font-family: 'Dosis', sans-serif;
-    color: var(--ctaText);
-    padding: 10px;
-    border: 1px solid var(--ctaBorder);
-    border-radius: 5px;
-    background-color: var(--ctaBg);
-    transition: 0.3s;
-    cursor: pointer;
+  padding: 10px;
+  border: 1px solid var(--headerAccent);
+  border-radius: 5px;
+  font-family: inherit;
+  color: var(--white);
+  background-color: var(--ctaBg);
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-/* After a click the button keeps the focus: it must not take the red of the global :focus rule
-   (red on the red header of the dark theme would hide it). */
-.contactButton:focus {
-    color: var(--ctaText);
+.headerButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 15px;
 }
 
-.contactButton:hover {
+.menuButton,
+.smallMenu {
+  display: none;
+}
+
+/* On touch screens there is no pointer, and the last button pressed would keep this look */
+@media (hover: hover) {
+  .contactButton:hover {
     transform: scale(1.1);
     border-color: var(--ctaHoverBg);
+    color: var(--headerAccentText);
     background-color: var(--ctaHoverBg);
-    color: var(--ctaHoverText);
+  }
 }
-
-.hamburgerButton {
-    display: none;
-}
-
-.menuResponsive {
-    display: none;
-}
-
-.contactButtonResponsive {
-    display: none;
-}
-
-
-/* HEADER [[[[[[[[[[Responsive]]]]]]]]]] */
-
 
 @media only screen and (max-width: 768px) {
-
-header {
-    justify-content: space-between;
-    padding: 20px 10%;
-}
-
-    header ul {
+  .headerMenu {
     display: none;
-}
+  }
 
-.contactButton {
-
-    display: block;
-    font-family: 'Dosis', sans-serif;
-    color: var(--ctaFillText);
-    padding: 10px;
-    border-radius: 5px;
+  .contactButton {
     border: 0;
-    background-image: linear-gradient(to bottom, var(--ctaFillTop), var(--ctaFillBottom));
-    transition: 0.3s;
-    }
+    color: var(--headerAccentText);
+    background-color: var(--headerAccent);
+  }
 
-.contactButton:focus {
-    color: var(--ctaFillText);
-}
+  .headerButtons {
+    margin-left: 0;
+  }
 
-.contactButtonResponsive:active {
-    transform: scale(0.9);
-    color: var(--white);
-}
-
-.contactButtonResponsive:focus {
-    color: var(--white);
-}
-
-.hamburgerButton {
-    background-color: var(--headerChipStrong);
+  .menuButton {
     display: flex;
     align-items: center;
-    float: right;
-    color: var(--onTintAccent);
     padding: 5px;
-    border: 0px;
     border-radius: 5px;
+    color: var(--headerAccent);
+    background-color: var(--headerChipStrong);
     transition: 0.3s;
-}
+  }
 
-.hamburgerButton:active {
-    transition: background-color 0.5s linear;
-    background-color: var(--red);
+  .menuButton:active {
     color: var(--white);
-}
+    background-color: var(--red);
+  }
 
-.menuResponsive {
+  /* The menu that opens under the header. Closed, it is invisible AND out of the way of taps and of the
+     keyboard (the delay lets the closing animation finish first). */
+  .smallMenu {
     position: fixed;
-    width: 100%;
-    height: auto;
-    opacity: .9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1002;
     top: 75px;
-    /* closed: invisible AND out of the way of taps and of the keyboard
-       (the delay lets the closing animation finish first) */
+    z-index: 1002;
+    width: 100%;
+    display: flex;
+    opacity: 0.9;
     pointer-events: none;
     visibility: hidden;
     transition: visibility 0s linear 0.4s;
-}
+  }
 
-.menuResponsiveOpen {
+  .smallMenu--open {
     pointer-events: auto;
     visibility: visible;
     transition-delay: 0s;
-}
+  }
 
-.menuResponsive ul {
+  .smallMenu ul {
     width: 100%;
     padding: 10px;
     border-radius: 0px 0px 10px 10px;
-}
-
-.menuItemResponsive {
-    background-color: var(--contrast);
-    opacity: .9;
-    width: 100%;
-    color: var(--contrastText);
-    padding: 10px 5px;
-    text-decoration: none;
-    text-align: center;
-    list-style-type: none;
+    list-style: none;
     font-size: 0.85em;
-}   
+    text-align: center;
+    background-color: var(--contrast);
+  }
 
-.menuItemLink {
+  .smallMenu li {
+    padding: 10px 5px;
+  }
+
+  .smallMenu a {
     color: var(--contrastText);
-}
+  }
 
-.menuItemLink:hover {
+  .smallMenu a:hover {
     color: var(--red);
-}
-
-.menuItemLink:visited {
-    color: var(--contrastText);
-}
-
+  }
 }

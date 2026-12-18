@@ -1,54 +1,50 @@
-/* Intro Slide */
-
 .introContainer {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .intro {
-    margin: 0px 25px 50px 25px;
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 5%;
+  margin: 0px 25px 50px 25px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
 }
 
-.intro img{
-    width: 350px;
+/* The two texts and the mascot have a short shake every now and then (src/animations.css) */
+.intro img {
+  width: 350px;
+  animation: breathe 8s ease-in-out infinite;
 }
 
-.intro h1{
-    font-size: 12em;
-    text-shadow: .05em .05em var(--titleShadow);
-    color: var(--text);
-    font-weight: 900;
+.intro h1 {
+  font-size: 12em;
+  font-weight: 900;
+  text-shadow: 0.05em 0.05em var(--titleShadow);
+  animation: shake 8s ease-in-out infinite;
 }
 
-.intro h2{
-    text-shadow: .05em .05em var(--titleShadow);
-    font-size: 3em;
-    color: var(--text);
-    font-weight: 500;
+.intro h2 {
+  font-size: 3em;
+  font-weight: 500;
+  text-shadow: 0.05em 0.05em var(--titleShadow);
+  animation: shake 8s ease-in-out infinite;
+  --shake: -5deg; /* the other way round */
 }
-
-/* Intro Slide [[[[[[[[[[Responsive]]]]]]]]]] */
 
 @media only screen and (max-width: 1000px) {
+  .intro {
+    text-align: center;
+    gap: 7%;
+  }
 
-    .intro {
-        margin: 0px 25px 50px 25px;
-        text-align: center;
-        gap: 7%;
-    }
+  .intro h1 {
+    font-size: 8em;
+  }
 
-    .intro h1 {
-        font-size: 8em;
-    }
-
-    .intro img {
-        width: 175px;
-    }
-
+  .intro img {
+    width: 175px;
+  }
 }

@@ -1,159 +1,93 @@
-import React, { useState } from "react";
-import "./FeaturesWithIcons.css";
-import { motion } from "framer-motion";
-import { useMediaQuery } from "@mui/material";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import CreateIcon from "@mui/icons-material/Create";
 import DiamondIcon from "@mui/icons-material/Diamond";
-import CreateIcon from '@mui/icons-material/Create';
-import WebIcon from '@mui/icons-material/Web';
+import WebIcon from "@mui/icons-material/Web";
+import { useMediaQuery } from "@mui/material";
+import { AnimatePresence, motion } from "framer-motion";
+import { once, slideIn, soft } from "../animations";
+import { useCarousel } from "../hooks/useCarousel";
+import CarouselArrows from "./CarouselArrows";
+import "./FeaturesWithIcons.css";
 
-function FeaturesWithIcons() {
-  let [featureVisible, setFeatureVisible] = useState(0);
-  const isSmallScreen = useMediaQuery("(max-width:1000px)");
+const FEATURES = [
+  {
+    title: "CODING",
+    isCoding: true,
+    icon: "🔮",
+    subtitle: "I'm a Front-End Developer",
+    text: "I design interfaces and then I build them, from web apps to company websites. Learn more in the About Me section.",
+  },
+  {
+    title: "BRANDING",
+    icon: <DiamondIcon fontSize="medium" />,
+    subtitle: "I can also design your logo!",
+    text: "Together we can give your brand a look of its own, with a logo that people will remember!",
+  },
+  {
+    title: "ILLUSTRATION",
+    icon: <CreateIcon fontSize="medium" />,
+    subtitle: "What about an illustration?",
+    text: "Have a look at my drawing style and let me turn your ideas into pixels, or even vectors!",
+  },
+  {
+    title: "WEB DESIGN",
+    icon: <WebIcon fontSize="medium" />,
+    subtitle: "Your new online store?",
+    text: "From blogs and portfolios to company websites and online stores: tell me how I can help!",
+  },
+];
 
-  const features = [
-    {
-      id: "features0",
-      icon: "🔮",
-      title: "CODING",
-      content: [
-        "I'm a Front-End Developer",
-        <br />,
-        "I design and build interfaces at Ation Tech, from our products to the company website. Learn more in the About Me section.",
-      ],
-    },
-    {
-      id: "features1",
-      // icon: "👔",
-      icon: <DiamondIcon fontSize="medium" sx={{ color: "var(--chipIcon)" }} />,
-      title: "BRANDING",
-      content: [
-        "I can also design your logo!",
-        <br />,
-        "We can figure out together how to boost up your brand image creating a sign that people will remember!",
-      ],
-    },
-    {
-      id: "features2",
-      // icon: "✏️",
-      icon: <CreateIcon fontSize="medium" sx={{ color: "var(--chipIcon)" }} />,
-      title: "ILLUSTRATION",
-      content: [
-        "What about an illustration?",
-        <br />,
-        "Have a look on my style of drawing and just let me turn your ideas into pixels or even vectors!",
-      ],
-    },
-    { 
-      id: "features3",
-      // icon: "📱",
-      icon: <WebIcon fontSize="medium" sx={{ color: "var(--chipIcon)" }} />,
-      title: "WEB DESIGN",
-      content: [
-        "Your new e-commerce?",
-        <br />,
-        "From blogs, portfolios and corporate to e-commerce, let me know how you want me to help you!",
-      ],
-    },
-  ];
-
-  function handleNext(direction) {
-    setFeatureVisible((prevVisible) => {
-      const newValue =
-        direction === "right" ? prevVisible + 1 : prevVisible - 1;
-      return newValue > 3 ? 0 : newValue < 0 ? 3 : newValue;
-    });
-  }
+function FeatureCard({ feature, ...animation }) {
+  const { title, isCoding, icon, subtitle, text } = feature;
 
   return (
-    <motion.div className="FeaturesWithIconsContainer">
-      <div
-        className="FeaturesWithIconsArrowRight pressable"
-        value="right"
-        onClick={() => handleNext("right")}
-      >
-        <ArrowForwardIosIcon fontSize="small" />
+    <motion.li
+      className={isCoding ? "featureCard featureCard--coding" : "featureCard outlined"}
+      {...animation}
+    >
+      <div className="featureCardBar">
+        <h3>{title}</h3>
       </div>
-      <div
-        className="FeaturesWithIconsArrowLeft pressable"
-        value="left"
-        onClick={() => handleNext("left")}
-      >
-        <ArrowForwardIosIcon fontSize="small" />
+      <div className="featureCardContent">
+        <div className="featureCardChip">
+          <span className="featureCardIcon" aria-hidden="true">
+            {icon}
+          </span>
+          <p>{subtitle}</p>
+        </div>
+        <p>{text}</p>
       </div>
-      {/* {isSmallScreen && (
-          <h1 className="FeaturesWithIconsTitle">What can I do for you?</h1>
-        )} */}
-      <motion.ul
-        className="servicesContainer">
-        {features.map((item, index) => (
-          <motion.li
-            key={item.id}
-            className="titleContainer"
-            initial={{ opacity: 0, x: 0, y: 0 }}
-            whileInView={
-              isSmallScreen
-                ? { opacity: 1, x: [-10, 10, 0] }
-                : index === 0
-                ? {
-                  opacity: [0, 1, 1],
-                    y: [5, -5, 5],
-                    // boxShadow: [
-                    //   "0px 0px 30px #00f7ffad",
-                    //   "0px 0px 10px #00f7ff3d",
-                    //   "0px 0px 30px #00f7ffad",
-                    // ],
-                  }
-                : {
-                    opacity: [0, 1, 1, 1],
-                    y: [10, -10, 10],
-                  }
-            }
-            transition={
-              isSmallScreen
-                ? {
-                    duration: 1.5,
-                    ease: "easeInOut",
-                    times: [0, 0.5, 1],
-                    type: "spring",
-                    bounce: 0.5,
-                  }
-                : {
-                    duration: 1.5,
-                    ease: "easeInOut",
-                    times: [0, 0.5, 1],
-                    type: "spring",
-                    bounce: 0.5,
-                    delay: index === 0 ? index / 3 : index / 5,
-                    y: {
-                      duration: 1.5,
-                      ease: "easeInOut",
-                      times: [0, 0.5, 1],
-                      repeat: index === 0 ? Infinity : 0
-                    }
-                  }
-            }
-            style={
-              isSmallScreen
-                ? featureVisible === index
-                  ? { display: "flex" }
-                  : { display: "none" }
-                : null
-            }
-          >
-          <div className="FeatureTitletopBar">
-            <h3 className="servicesTitle">{item.title} </h3>
-            </div>
-            <div className="FeatureContent">
-            <div className="subtitle"> 
-            <div className="introSubtitleIcon">{item.icon}</div> <p className="subtitleText">{item.content[0]}</p>
-            </div>
-            <p> {item.content[2]} </p>
-            </div>
-          </motion.li>
-        ))}
-      </motion.ul>
-    </motion.div>
+    </motion.li>
+  );
+}
+
+// What I do: four cards that come in one after the other; one at a time, with two arrows, on small screens.
+function FeaturesWithIcons() {
+  const { index: shown, isGoingBack, next, previous } = useCarousel(FEATURES.length);
+  const isSmallScreen = useMediaQuery("(max-width:1000px)");
+
+  return (
+    <section className="features">
+      {isSmallScreen && <CarouselArrows item="card" onPrevious={previous} onNext={next} />}
+
+      <ul className="featureCards">
+        {isSmallScreen ? (
+          <AnimatePresence mode="wait">
+            <FeatureCard key={shown} feature={FEATURES[shown]} {...slideIn(isGoingBack)} />
+          </AnimatePresence>
+        ) : (
+          FEATURES.map((feature, index) => (
+            <FeatureCard
+              key={feature.title}
+              feature={feature}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={once}
+              transition={{ ...soft, delay: index * 0.08 }}
+            />
+          ))
+        )}
+      </ul>
+    </section>
   );
 }
 

@@ -1,10 +1,10 @@
-import { useState } from "react";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import WorkIcon from "@mui/icons-material/Work";
 import { useMediaQuery } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
-import { cardIn, glideToTop, once, popUp } from "../animations";
+import { cardIn, once, popUp } from "../animations";
 import { work } from "../data/work";
+import { useOpenRow } from "../hooks/useOpenRow";
 import Collapsible from "./Collapsible";
 import ItemDetails from "./ItemDetails";
 import "./AboutMeWork.css";
@@ -22,16 +22,9 @@ function JobDetails({ job }) {
 }
 
 function AboutMeWork() {
-  const [openIndex, setOpenIndex] = useState(null);
   const isSmallScreen = useMediaQuery("(max-width:1000px)");
+  const { openIndex, instantIndex, toggleProps } = useOpenRow(isSmallScreen);
   const openJob = work[openIndex];
-
-  const toggle = (event, index) => {
-    // On small screens the details open inside the list, and a second tap closes them
-    const isClosing = isSmallScreen && index === openIndex;
-    setOpenIndex(isClosing ? null : index);
-    if (isSmallScreen && !isClosing) glideToTop(event.currentTarget);
-  };
 
   return (
     <section className="work">
@@ -82,7 +75,7 @@ function AboutMeWork() {
                     type="button"
                     className="plainButton workRow listRowFade"
                     aria-expanded={isOpen}
-                    onClick={(event) => toggle(event, index)}
+                    {...toggleProps(index)}
                   >
                     <span className="workRowStart listRowSlide">
                       <ArrowBackIosIcon fontSize="inherit" className="workArrow" />
@@ -100,7 +93,7 @@ function AboutMeWork() {
                 </div>
 
                 {isSmallScreen && (
-                  <Collapsible isOpen={isOpen}>
+                  <Collapsible isOpen={isOpen} isInstant={index === instantIndex}>
                     <motion.div
                       className="workPanel"
                       initial={false}

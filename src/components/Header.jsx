@@ -37,22 +37,33 @@ function useIsHeaderVisible() {
   useEffect(() => {
     let lastY = 0;
     let frame = null;
+    let isHeld = false; // an open row is gliding to the top of the page: it ends right under the header
 
     const handleScroll = () => {
-      if (frame) return;
+      if (frame || isHeld) return;
 
       frame = requestAnimationFrame(() => {
+        frame = null;
+        if (isHeld) return;
         const y = window.scrollY;
         if (y < ALWAYS_VISIBLE || y < lastY - MIN_SCROLL) setIsVisible(true);
         else if (y > lastY + MIN_SCROLL) setIsVisible(false);
         lastY = y;
-        frame = null;
       });
     };
 
+    // see glideToTop in animations.js
+    const handleGlide = (event) => {
+      isHeld = event.detail;
+      lastY = window.scrollY;
+      if (isHeld) setIsVisible(true);
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("glide", handleGlide);
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("glide", handleGlide);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);

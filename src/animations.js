@@ -42,19 +42,43 @@ export function slideIn(isGoingBack) {
 }
 
 const TOP = 78; // the height of the header, with its line (px)
+let stopGlide = null; // the glide under way, if any
 
 // Small screens: a row opens while the one that was open, perhaps above it, closes. The page follows the
 // two movements, so the row goes softly towards the top instead of being dragged off the screen.
+// Meanwhile nothing else moves the page: the browser does not shift it on its own to make up for what
+// closes above (class isGliding, see animations.css) and the header stays (event "glide", see Header).
+// With three corrections at once the list shook.
 export function glideToTop(row) {
+  if (stopGlide) stopGlide();
+
+  const root = document.documentElement;
   const isStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const glide = animate(row.getBoundingClientRect().top, TOP, {
+  let animation = null;
+  let isOver = false;
+
+  // the visitor who drags the page takes over; a tap does not stop the glide
+  const stop = () => {
+    if (isOver) return;
+    isOver = true;
+    if (animation) animation.stop();
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchmove", stop);
+    root.classList.remove("isGliding");
+    window.dispatchEvent(new CustomEvent("glide", { detail: false }));
+    if (stopGlide === stop) stopGlide = null;
+  };
+
+  stopGlide = stop;
+  root.classList.add("isGliding");
+  window.dispatchEvent(new CustomEvent("glide", { detail: true }));
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchmove", stop, { passive: true });
+
+  animation = animate(row.getBoundingClientRect().top, TOP, {
     ...soft,
     duration: isStill ? 0 : soft.duration,
     onUpdate: (top) => window.scrollBy(0, row.getBoundingClientRect().top - top),
+    onComplete: stop,
   });
-
-  // the visitor who scrolls takes over
-  const stop = () => glide.stop();
-  window.addEventListener("wheel", stop, { once: true, passive: true });
-  window.addEventListener("touchstart", stop, { once: true, passive: true });
 }

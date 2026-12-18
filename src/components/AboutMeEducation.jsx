@@ -1,10 +1,10 @@
-import { useState } from "react";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import SchoolIcon from "@mui/icons-material/School";
 import { useMediaQuery } from "@mui/material";
 import { AnimatePresence, motion } from "framer-motion";
-import { cardIn, glideToTop, once, popUp } from "../animations";
+import { cardIn, once, popUp } from "../animations";
 import { education } from "../data/education";
+import { useOpenRow } from "../hooks/useOpenRow";
 import Collapsible from "./Collapsible";
 import ItemDetails from "./ItemDetails";
 import "./AboutMeEducation.css";
@@ -16,7 +16,7 @@ function Badge({ step, className }) {
   return null;
 }
 
-function StepRow({ step, isOpen, onClick }) {
+function StepRow({ step, isOpen, tapProps }) {
   return (
     <div
       className={step.isLocked ? "educationItem educationItem--locked" : "educationItem listRow"}
@@ -25,7 +25,7 @@ function StepRow({ step, isOpen, onClick }) {
         type="button"
         className="plainButton educationRow listRowFade"
         aria-expanded={isOpen}
-        onClick={onClick}
+        {...tapProps}
       >
         <img className="educationIcon listRowSlide" src={step.avatar} alt="" />
         <span className="educationRowTitle listRowSlide">{step.title}</span>
@@ -45,18 +45,17 @@ function StepRow({ step, isOpen, onClick }) {
   );
 }
 
-function AboutMeEducation() {
-  const [openIndex, setOpenIndex] = useState(null);
-  const isSmallScreen = useMediaQuery("(max-width:1000px)");
-  const openStep = education[openIndex];
+// On small screens the details take the place of the row (and their title closes them again): the whole
+// step glides, and the focus must not stay on the row that disappears.
+function stepOf(button) {
+  button.blur();
+  return button.closest("li");
+}
 
-  const open = (event, index) => {
-    setOpenIndex(index);
-    if (isSmallScreen) {
-      event.currentTarget.blur(); // the details take the place of the row
-      glideToTop(event.currentTarget.closest("li"));
-    }
-  };
+function AboutMeEducation() {
+  const isSmallScreen = useMediaQuery("(max-width:1000px)");
+  const { openIndex, instantIndex, toggleProps } = useOpenRow(isSmallScreen, stepOf);
+  const openStep = education[openIndex];
 
   return (
     <section className="education">
@@ -77,9 +76,9 @@ function AboutMeEducation() {
           <ul className="educationSteps outlined outlineOnTop">
             {education.map((step, index) => {
               const isOpen = index === openIndex;
-              const row = (
-                <StepRow step={step} isOpen={isOpen} onClick={(event) => open(event, index)} />
-              );
+              const isInstant = index === instantIndex;
+              const toggleThis = toggleProps(index);
+              const row = <StepRow step={step} isOpen={isOpen} tapProps={toggleThis} />;
 
               return (
                 <li key={step.title} className={`educationStep educationStep${index}`}>
@@ -88,24 +87,33 @@ function AboutMeEducation() {
                   {/* Small screens: the details take the place of the row */}
                   {isSmallScreen && (
                     <>
-                      <Collapsible isOpen={!isOpen}>{row}</Collapsible>
-                      <Collapsible isOpen={isOpen}>
+                      <Collapsible isOpen={!isOpen} isInstant={isInstant}>
+                        {row}
+                      </Collapsible>
+                      <Collapsible isOpen={isOpen} isInstant={isInstant}>
                         <motion.div
                           className="educationInside"
                           initial={false}
                           animate={isOpen ? "shown" : "hidden"}
                         >
-                          <div className="educationInsideTitle">
-                            <h3>
-                              {step.title} {step.isLocked && "🔒"}
-                            </h3>
-                            <motion.img
-                              className="educationAvatar"
-                              src={step.avatar}
-                              alt=""
-                              variants={popUp}
-                            />
-                          </div>
+                          <h3 className="educationInsideTitle">
+                            <button
+                              type="button"
+                              className="plainButton educationInsideToggle"
+                              aria-expanded={isOpen}
+                              {...toggleThis}
+                            >
+                              <span className="educationInsideName">
+                                {step.title} {step.isLocked && "🔒"}
+                              </span>
+                              <motion.img
+                                className="educationAvatar"
+                                src={step.avatar}
+                                alt=""
+                                variants={popUp}
+                              />
+                            </button>
+                          </h3>
                           <ItemDetails item={step} />
                         </motion.div>
                       </Collapsible>

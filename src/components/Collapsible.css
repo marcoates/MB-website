@@ -21,6 +21,11 @@
     visibility 0s;
 }
 
+/* At once, without the movement (after the rules above, so it wins over them) */
+.collapsible--instant {
+  transition: none;
+}
+
 .collapsibleClip {
   min-height: 0;
   overflow: hidden;

@@ -107,6 +107,23 @@ describe.each([
     click(button(/Photo Retoucher/));
     expect(await screen.findByRole("heading", { name: "Photo Retoucher" })).toBeInTheDocument();
   });
+
+  test("a finger that comes down on one row and lifts on another opens nothing", () => {
+    const [art] = screen.getAllByRole("button", { name: /Art Dreamer/ });
+    const [product] = screen.getAllByRole("button", { name: /Product Designer/ });
+    fireEvent.pointerDown(art);
+    fireEvent.click(product, { detail: 1 });
+    expect(product).toHaveAttribute("aria-expanded", "false");
+  });
+
+  if (isSmall) {
+    test("the title of an open step closes it", async () => {
+      const heading = { level: 3, name: /^Art Dreamer/ };
+      click(screen.getAllByRole("button", { name: /Art Dreamer/ })[0]);
+      click(await screen.findByRole("button", { name: /^Art Dreamer/, expanded: true }));
+      await waitFor(() => expect(screen.queryByRole("heading", heading)).not.toBeInTheDocument());
+    });
+  }
 });
 
 describe("FAQ", () => {

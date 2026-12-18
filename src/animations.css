@@ -52,6 +52,13 @@
   }
 }
 
+/* Small screens: while an open row glides to the top of the page (glideToTop in animations.js), the
+   browser must not shift the page on its own to make up for what closes above it ("scroll anchoring"):
+   the two corrections together made the list shake. */
+html.isGliding {
+  overflow-anchor: none;
+}
+
 /* ---------- Round arrows of the carousels ---------- */
 
 /* They give way under the finger and come back. The colour they take while pressed is in the

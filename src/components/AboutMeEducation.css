@@ -259,13 +259,19 @@
   }
 
   .educationInsideTitle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     padding: 25px 0px;
   }
 
-  .educationInsideTitle h3 {
+  /* The title of an open step is a button: a tap closes the step, as it does on the row of a job */
+  .educationInsideToggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .educationInsideName {
     padding: 10px;
     font-size: 2rem;
     text-shadow: 2px 2px var(--titleShadow);
